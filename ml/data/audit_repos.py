@@ -242,6 +242,7 @@ class Client:
     used: int = 0
     log: list[dict[str, Any]] = field(default_factory=list)
     _last_search: float = 0.0
+    halt: str | None = None
 
     @property
     def total_used(self) -> int:
@@ -252,6 +253,8 @@ class Client:
         return self.max_calls - self.total_used
 
     def get(self, path: str, params: dict[str, Any] | None = None, search: bool = False) -> tuple[int, Any, dict[str, str]]:
+        if self.halt:
+            raise RateLimitLow(self.halt)
         if self.remaining_budget < 1:
             raise BudgetExhausted
         if search:
@@ -285,7 +288,7 @@ class Client:
         remaining = rl["X-RateLimit-Remaining"]
         floor = SEARCH_MIN_REMAINING if search else CORE_MIN_REMAINING
         if remaining is not None and int(remaining) < floor:
-            raise RateLimitLow(f"{rl['X-RateLimit-Resource']} remaining {remaining} < {floor}")
+            self.halt = f"{rl['X-RateLimit-Resource']} remaining {remaining} < {floor}"
         return status, data, headers
 
 
@@ -362,6 +365,7 @@ class Audit:
             try:
                 self.execute(task)
             except RateLimitLow as err:
+                self.queue.insert(0, task)
                 self.stop_reason = f"rate limit floor: {err}"
                 break
             except BudgetExhausted:
