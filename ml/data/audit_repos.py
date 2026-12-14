@@ -98,6 +98,11 @@ def classify_labels(labels: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def final_count(data: dict[str, Any]) -> int | None:
+    """Search total_count, or None when GitHub flags the search as incomplete."""
+    return None if data.get("incomplete_results") else data["total_count"]
+
+
 def quote_label(name: str) -> str:
     return '"' + name.replace('"', '\\"') + '"'
 
@@ -408,7 +413,7 @@ class Audit:
         status, data, _ = self.c.get("/search/issues", {"q": f"repo:{t.repo} is:issue", "sort": "created", "order": "asc", "per_page": 1}, search=True)
         r = self.repo(t.repo)
         if status == 200:
-            r["total_non_pr_issues"] = data["total_count"]
+            r["total_non_pr_issues"] = final_count(data)
             r["search_incomplete_results"] = data.get("incomplete_results")
             r["earliest_issue"] = data["items"][0]["created_at"] if data["items"] else None
         else:
@@ -423,7 +428,7 @@ class Audit:
             return
         status, data, _ = self.c.get("/search/issues", {"q": q, "sort": "created", "order": "asc", "per_page": 1}, search=True)
         if status == 200:
-            r["strict_unique_per_class"][cls] = {"count": data["total_count"], "query": q,
+            r["strict_unique_per_class"][cls] = {"count": final_count(data), "query": q,
                                                  "earliest": data["items"][0]["created_at"] if data["items"] else None,
                                                  "incomplete_results": data.get("incomplete_results")}
             if data["items"]:
@@ -441,7 +446,7 @@ class Audit:
         q = label_query(t.repo, t.params["label"])
         status, data, _ = self.c.get("/search/issues", {"q": q, "per_page": 1}, search=True)
         self.repo(t.repo)["per_label_counts_overlapping"][t.params["label"]] = (
-            data["total_count"] if status == 200 else {"error": status})
+            final_count(data) if status == 200 else {"error": status})
 
     def do_issues_sample(self, t: Task) -> None:
         params = {"state": "all", "sort": "created", "direction": "desc", "per_page": 100}
