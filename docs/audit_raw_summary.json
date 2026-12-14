@@ -1,0 +1,5044 @@
+{
+  "generated_at": "2026-12-14T20:00:04+00:00",
+  "authenticated": true,
+  "budget": {
+    "max_calls": 35,
+    "pre_used_before_script": 3,
+    "script_calls": 32,
+    "total_used": 35,
+    "stop_reason": "hard call cap reached"
+  },
+  "strict_mapping_rules": {
+    "Bug": "^(?:(?:type|kind|t|category|issue[ _-]?type)\\s*[:/_-]\\s*)?(?:bug|bugs|bug report|defect)$",
+    "Feature Request": "^(?:(?:type|kind|t|category|issue[ _-]?type)\\s*[:/_-]\\s*)?(?:feature|features|feature request|feature-request|new feature|enhancement)$",
+    "Documentation": "^(?:(?:type|kind|t|category|issue[ _-]?type)\\s*[:/_-]\\s*)?(?:documentation|docs|doc)$",
+    "Question/Support": "^(?:(?:type|kind|t|category|issue[ _-]?type)\\s*[:/_-]\\s*)?(?:question|support)$"
+  },
+  "repos": {
+    "frappe/erpnext": {
+      "labels": [
+        {
+          "name": "accounts",
+          "description": ""
+        },
+        {
+          "name": "Action Required",
+          "description": "Action Required"
+        },
+        {
+          "name": "agriculture",
+          "description": ""
+        },
+        {
+          "name": "assets",
+          "description": ""
+        },
+        {
+          "name": "auto reviewed",
+          "description": "PR was automatically reviewed by AI agents."
+        },
+        {
+          "name": "auto-merge",
+          "description": "This backport will be auto merged if all required tests pass"
+        },
+        {
+          "name": "auto-merge backports",
+          "description": "Auto merge the backport PRs created"
+        },
+        {
+          "name": "awaiting confirmation",
+          "description": "Awaiting confirmation from user to close the issue"
+        },
+        {
+          "name": "backport develop",
+          "description": "instructs mergify to frontport PR to develop branch"
+        },
+        {
+          "name": "backport version-15-hotfix",
+          "description": ""
+        },
+        {
+          "name": "backport version-16-hotfix",
+          "description": ""
+        },
+        {
+          "name": "bank reco",
+          "description": null
+        },
+        {
+          "name": "blocking release",
+          "description": "This issue is part of a hotfix branch, until this issue is fixed the next release cannot be taken."
+        },
+        {
+          "name": "Breaking Changes",
+          "description": ""
+        },
+        {
+          "name": "bug",
+          "description": null
+        },
+        {
+          "name": "buying",
+          "description": null
+        },
+        {
+          "name": "can't-reproduce",
+          "description": "We are unable to reproduce this bug, provide more information."
+        },
+        {
+          "name": "CI-failing",
+          "description": "Unit tests or patch tests are failing."
+        },
+        {
+          "name": "Communication",
+          "description": ""
+        },
+        {
+          "name": "conflicts",
+          "description": null
+        },
+        {
+          "name": "construction",
+          "description": null
+        },
+        {
+          "name": "critical",
+          "description": null
+        },
+        {
+          "name": "CRM",
+          "description": null
+        },
+        {
+          "name": "Customisations",
+          "description": ""
+        },
+        {
+          "name": "data-table",
+          "description": null
+        },
+        {
+          "name": "debug-gha",
+          "description": ""
+        },
+        {
+          "name": "defer backport",
+          "description": ""
+        },
+        {
+          "name": "dependencies",
+          "description": "Pull requests that update a dependency file"
+        },
+        {
+          "name": "depends-on-frappe",
+          "description": ""
+        },
+        {
+          "name": "dequeued",
+          "description": null
+        },
+        {
+          "name": "Develop",
+          "description": null
+        },
+        {
+          "name": "discussion",
+          "description": null
+        },
+        {
+          "name": "do not backport",
+          "description": ""
+        },
+        {
+          "name": "do not squash",
+          "description": ""
+        },
+        {
+          "name": "documentation",
+          "description": null
+        },
+        {
+          "name": "Domains",
+          "description": null
+        },
+        {
+          "name": "dont auto review",
+          "description": "Scheduled auto review job skips this PR"
+        },
+        {
+          "name": "dont squash",
+          "description": "Don't squash and merge"
+        },
+        {
+          "name": "dont-merge",
+          "description": null
+        },
+        {
+          "name": "downloads",
+          "description": "For issues with respect to downloading frappe content"
+        },
+        {
+          "name": "duplicate",
+          "description": null
+        },
+        {
+          "name": "e-commerce-fix",
+          "description": "E-commerce PRs that need to be front ported to develop"
+        },
+        {
+          "name": "ecommerce",
+          "description": ""
+        },
+        {
+          "name": "education",
+          "description": ""
+        },
+        {
+          "name": "email",
+          "description": null
+        },
+        {
+          "name": "Enhancement",
+          "description": ""
+        },
+        {
+          "name": "enterprise",
+          "description": ""
+        },
+        {
+          "name": "entry-level",
+          "description": ""
+        },
+        {
+          "name": "feature-request",
+          "description": null
+        },
+        {
+          "name": "fix-conflicts",
+          "description": ""
+        },
+        {
+          "name": "fix-linter",
+          "description": ""
+        },
+        {
+          "name": "fixed",
+          "description": ""
+        },
+        {
+          "name": "foundation-funded",
+          "description": ""
+        },
+        {
+          "name": "framework",
+          "description": null
+        },
+        {
+          "name": "framework issue/limitation",
+          "description": "This issue stems from the Frappe Framework and not ERPNext."
+        },
+        {
+          "name": "frappe-chat",
+          "description": null
+        },
+        {
+          "name": "frappe-cloud",
+          "description": ""
+        },
+        {
+          "name": "frappe-support",
+          "description": ""
+        },
+        {
+          "name": "functional query",
+          "description": "Not necessarily a feature request or bug"
+        },
+        {
+          "name": "github Issue",
+          "description": ""
+        },
+        {
+          "name": "github_actions",
+          "description": "Pull requests that update GitHub Actions code"
+        },
+        {
+          "name": "good first issue",
+          "description": "Good issue for beginners."
+        },
+        {
+          "name": "GST (India)",
+          "description": "related to India Global and Sales Taxes"
+        },
+        {
+          "name": "healthcare",
+          "description": null
+        },
+        {
+          "name": "High Priority",
+          "description": ""
+        },
+        {
+          "name": "Hospitality",
+          "description": "hotels"
+        },
+        {
+          "name": "hotfix",
+          "description": null
+        },
+        {
+          "name": "HR",
+          "description": ""
+        },
+        {
+          "name": "hub",
+          "description": null
+        },
+        {
+          "name": "human-resources",
+          "description": null
+        },
+        {
+          "name": "important",
+          "description": ""
+        },
+        {
+          "name": "inactive",
+          "description": ""
+        },
+        {
+          "name": "installation",
+          "description": null
+        },
+        {
+          "name": "integrations",
+          "description": ""
+        },
+        {
+          "name": "internal",
+          "description": "Issue or PR created by an internal or closely related member of Frappe."
+        },
+        {
+          "name": "invalid",
+          "description": ""
+        },
+        {
+          "name": "javascript",
+          "description": "Pull requests that update Javascript code"
+        },
+        {
+          "name": "legal",
+          "description": "Law, License, Contract, Certification management"
+        },
+        {
+          "name": "Loan Management",
+          "description": ""
+        },
+        {
+          "name": "localization",
+          "description": null
+        },
+        {
+          "name": "Low Priority",
+          "description": ""
+        },
+        {
+          "name": "maintenance",
+          "description": null
+        },
+        {
+          "name": "manual-porting-required",
+          "description": ""
+        },
+        {
+          "name": "manufacturing",
+          "description": null
+        },
+        {
+          "name": "Marketing",
+          "description": ""
+        },
+        {
+          "name": "Medium Priority",
+          "description": ""
+        },
+        {
+          "name": "merge-alone",
+          "description": "Run the full test suite on this PR and merge it alone, outside a Mergify batch"
+        },
+        {
+          "name": "meta",
+          "description": "meta discussions"
+        },
+        {
+          "name": "migration",
+          "description": ""
+        },
+        {
+          "name": "misc",
+          "description": "Not necessarily related to a specific module"
+        },
+        {
+          "name": "mobile-app",
+          "description": null
+        },
+        {
+          "name": "mobile-app-challenge",
+          "description": ""
+        },
+        {
+          "name": "module scheduled for deprecation",
+          "description": "Issue or PR refers to a module that is either is or is going to be deprecated soon."
+        },
+        {
+          "name": "need-more-info",
+          "description": "Provide additional context, steps to reproduce this issue."
+        },
+        {
+          "name": "needs-attention",
+          "description": "Triage was unsure; needs a maintainer to look"
+        },
+        {
+          "name": "needs-description",
+          "description": ""
+        },
+        {
+          "name": "needs-docs",
+          "description": ""
+        },
+        {
+          "name": "needs-manual-testing",
+          "description": ""
+        },
+        {
+          "name": "needs-patch",
+          "description": "A patch to fix existing data is required"
+        },
+        {
+          "name": "needs-screenshots",
+          "description": ""
+        },
+        {
+          "name": "needs-semantic-title",
+          "description": ""
+        },
+        {
+          "name": "needs-tests",
+          "description": "This PR needs automated unit-tests."
+        },
+        {
+          "name": "needs-ui-test",
+          "description": ""
+        },
+        {
+          "name": "no-stale",
+          "description": "Excempt from stalebot"
+        },
+        {
+          "name": "non-profit",
+          "description": ""
+        },
+        {
+          "name": "On-hold",
+          "description": ""
+        },
+        {
+          "name": "onboarding-feedback",
+          "description": ""
+        },
+        {
+          "name": "paid development",
+          "description": null
+        },
+        {
+          "name": "payroll",
+          "description": ""
+        },
+        {
+          "name": "Pending (Dev)",
+          "description": ""
+        },
+        {
+          "name": "performance",
+          "description": ""
+        },
+        {
+          "name": "portal",
+          "description": ""
+        },
+        {
+          "name": "POS",
+          "description": null
+        },
+        {
+          "name": "postgres",
+          "description": "issue/pr related to postgres"
+        },
+        {
+          "name": "pre-release-testing",
+          "description": ""
+        },
+        {
+          "name": "Preventive Fix",
+          "description": ""
+        },
+        {
+          "name": "print format",
+          "description": null
+        },
+        {
+          "name": "project",
+          "description": ""
+        },
+        {
+          "name": "project-management",
+          "description": null
+        },
+        {
+          "name": "projects",
+          "description": "projects module related issue / PR"
+        },
+        {
+          "name": "proposal",
+          "description": ""
+        },
+        {
+          "name": "pull-request",
+          "description": null
+        },
+        {
+          "name": "QA",
+          "description": ""
+        },
+        {
+          "name": "quality",
+          "description": "quality module related issue / PR"
+        },
+        {
+          "name": "question",
+          "description": null
+        },
+        {
+          "name": "queued",
+          "description": null
+        },
+        {
+          "name": "Ready For Testing",
+          "description": ""
+        },
+        {
+          "name": "ready to queue",
+          "description": "Checked by a scheduled job; Mihir queues it"
+        },
+        {
+          "name": "redesign",
+          "description": ""
+        },
+        {
+          "name": "refactor",
+          "description": ""
+        },
+        {
+          "name": "regional",
+          "description": ""
+        },
+        {
+          "name": "regression",
+          "description": ""
+        },
+        {
+          "name": "release-candidate",
+          "description": ""
+        },
+        {
+          "name": "released",
+          "description": null
+        },
+        {
+          "name": "replied",
+          "description": null
+        },
+        {
+          "name": "reports",
+          "description": null
+        },
+        {
+          "name": "Restaurant",
+          "description": null
+        },
+        {
+          "name": "reviewed",
+          "description": null
+        },
+        {
+          "name": "reviewing",
+          "description": ""
+        },
+        {
+          "name": "revisit before release",
+          "description": "issues/PR to revisit before release"
+        },
+        {
+          "name": "revisit later",
+          "description": ""
+        },
+        {
+          "name": "run CI",
+          "description": "Run server and patch tests on this PR"
+        },
+        {
+          "name": "safari \ud83d\udca9",
+          "description": ""
+        },
+        {
+          "name": "Sales Feedback",
+          "description": ""
+        },
+        {
+          "name": "security",
+          "description": null
+        },
+        {
+          "name": "selling",
+          "description": null
+        },
+        {
+          "name": "services",
+          "description": null
+        },
+        {
+          "name": "Setup",
+          "description": ""
+        },
+        {
+          "name": "shareholder module",
+          "description": ""
+        },
+        {
+          "name": "shopify",
+          "description": ""
+        },
+        {
+          "name": "shopping-cart",
+          "description": null
+        },
+        {
+          "name": "Shortlisted",
+          "description": null
+        },
+        {
+          "name": "Skip Manual Testing",
+          "description": "The changes in this PR does not require manual testing"
+        },
+        {
+          "name": "skip-release-notes",
+          "description": "This PR should not be mentioned in the release notes"
+        },
+        {
+          "name": "skip-review",
+          "description": ""
+        },
+        {
+          "name": "sponsor",
+          "description": "When there's a sponsor required"
+        },
+        {
+          "name": "squash",
+          "description": "Meant to tell reviewers that this PR should be squashed into a single commit while merging."
+        },
+        {
+          "name": "stale",
+          "description": ""
+        },
+        {
+          "name": "Statutory",
+          "description": "Regulatory requirements"
+        },
+        {
+          "name": "stock",
+          "description": null
+        },
+        {
+          "name": "stretch-goal",
+          "description": ""
+        },
+        {
+          "name": "subcontracting",
+          "description": ""
+        },
+        {
+          "name": "subcontracting inward",
+          "description": ""
+        },
+        {
+          "name": "subscription",
+          "description": ""
+        },
+        {
+          "name": "support",
+          "description": null
+        },
+        {
+          "name": "System",
+          "description": ""
+        },
+        {
+          "name": "tech-debt",
+          "description": "technical debt, long pending issues"
+        },
+        {
+          "name": "testing",
+          "description": null
+        },
+        {
+          "name": "to-validate",
+          "description": "Old issues pending validation"
+        },
+        {
+          "name": "Tools",
+          "description": "Tools module, Notes, Calendar, Activity, Etc."
+        },
+        {
+          "name": "traceback",
+          "description": "For issues which have \"traceback\" error as body content"
+        },
+        {
+          "name": "translation",
+          "description": ""
+        },
+        {
+          "name": "trigger-downstream-ci",
+          "description": "Trigger enlisted downstream CIs"
+        },
+        {
+          "name": "UI",
+          "description": ""
+        },
+        {
+          "name": "Under Review",
+          "description": "The feature request or issue has been seen and is actively being evaluated by the team."
+        },
+        {
+          "name": "Unrelated Test(s) Failing",
+          "description": "Use when the failing test has nothing to do with PR."
+        },
+        {
+          "name": "unsupported version",
+          "description": ""
+        },
+        {
+          "name": "usability",
+          "description": null
+        },
+        {
+          "name": "User Permission",
+          "description": ""
+        },
+        {
+          "name": "UX",
+          "description": ""
+        },
+        {
+          "name": "UX Review Required",
+          "description": ""
+        },
+        {
+          "name": "V10",
+          "description": null
+        },
+        {
+          "name": "V12",
+          "description": ""
+        },
+        {
+          "name": "V14 Pre Merge",
+          "description": ""
+        },
+        {
+          "name": "v15",
+          "description": ""
+        },
+        {
+          "name": "v16",
+          "description": ""
+        },
+        {
+          "name": "v16.50",
+          "description": "Shipped in v16.50 through the version-16-polished backport"
+        },
+        {
+          "name": "v16.60",
+          "description": "Shipped in v16.60 through the version-16-60-nov backport"
+        },
+        {
+          "name": "v17",
+          "description": null
+        },
+        {
+          "name": "valid",
+          "description": ""
+        },
+        {
+          "name": "version 15 only",
+          "description": "This bug exists only on version 15"
+        },
+        {
+          "name": "version-11",
+          "description": ""
+        },
+        {
+          "name": "version-12",
+          "description": null
+        },
+        {
+          "name": "version-13",
+          "description": ""
+        },
+        {
+          "name": "version-13-release",
+          "description": ""
+        },
+        {
+          "name": "waiting on another PR",
+          "description": "This PR is waiting on/depends on a different PR to merge."
+        },
+        {
+          "name": "waiting-for-fixes",
+          "description": null
+        },
+        {
+          "name": "website",
+          "description": null
+        },
+        {
+          "name": "WIP",
+          "description": ""
+        },
+        {
+          "name": "wontfix",
+          "description": null
+        },
+        {
+          "name": "work-in-progress",
+          "description": null
+        }
+      ],
+      "label_classes": {
+        "strict": {
+          "Bug": [
+            "bug"
+          ],
+          "Feature Request": [
+            "Enhancement",
+            "feature-request"
+          ],
+          "Documentation": [
+            "documentation"
+          ],
+          "Question/Support": [
+            "question",
+            "support"
+          ]
+        },
+        "ambiguous_taxonomy_like": [
+          "debug-gha",
+          "frappe-support",
+          "needs-docs",
+          "unsupported version"
+        ],
+        "priority_like": [
+          "critical",
+          "High Priority",
+          "Low Priority",
+          "Medium Priority"
+        ],
+        "duplicate_like": [
+          "duplicate"
+        ],
+        "excluded_other": [
+          "accounts",
+          "Action Required",
+          "agriculture",
+          "assets",
+          "auto reviewed",
+          "auto-merge",
+          "auto-merge backports",
+          "awaiting confirmation",
+          "backport develop",
+          "backport version-15-hotfix",
+          "backport version-16-hotfix",
+          "bank reco",
+          "blocking release",
+          "Breaking Changes",
+          "buying",
+          "can't-reproduce",
+          "CI-failing",
+          "Communication",
+          "conflicts",
+          "construction",
+          "CRM",
+          "Customisations",
+          "data-table",
+          "defer backport",
+          "dependencies",
+          "depends-on-frappe",
+          "dequeued",
+          "Develop",
+          "discussion",
+          "do not backport",
+          "do not squash",
+          "Domains",
+          "dont auto review",
+          "dont squash",
+          "dont-merge",
+          "downloads",
+          "e-commerce-fix",
+          "ecommerce",
+          "education",
+          "email",
+          "enterprise",
+          "entry-level",
+          "fix-conflicts",
+          "fix-linter",
+          "fixed",
+          "foundation-funded",
+          "framework",
+          "framework issue/limitation",
+          "frappe-chat",
+          "frappe-cloud",
+          "functional query",
+          "github Issue",
+          "github_actions",
+          "good first issue",
+          "GST (India)",
+          "healthcare",
+          "Hospitality",
+          "hotfix",
+          "HR",
+          "hub",
+          "human-resources",
+          "important",
+          "inactive",
+          "installation",
+          "integrations",
+          "internal",
+          "invalid",
+          "javascript",
+          "legal",
+          "Loan Management",
+          "localization",
+          "maintenance",
+          "manual-porting-required",
+          "manufacturing",
+          "Marketing",
+          "merge-alone",
+          "meta",
+          "migration",
+          "misc",
+          "mobile-app",
+          "mobile-app-challenge",
+          "module scheduled for deprecation",
+          "need-more-info",
+          "needs-attention",
+          "needs-description",
+          "needs-manual-testing",
+          "needs-patch",
+          "needs-screenshots",
+          "needs-semantic-title",
+          "needs-tests",
+          "needs-ui-test",
+          "no-stale",
+          "non-profit",
+          "On-hold",
+          "onboarding-feedback",
+          "paid development",
+          "payroll",
+          "Pending (Dev)",
+          "performance",
+          "portal",
+          "POS",
+          "postgres",
+          "pre-release-testing",
+          "Preventive Fix",
+          "print format",
+          "project",
+          "project-management",
+          "projects",
+          "proposal",
+          "pull-request",
+          "QA",
+          "quality",
+          "queued",
+          "Ready For Testing",
+          "ready to queue",
+          "redesign",
+          "refactor",
+          "regional",
+          "regression",
+          "release-candidate",
+          "released",
+          "replied",
+          "reports",
+          "Restaurant",
+          "reviewed",
+          "reviewing",
+          "revisit before release",
+          "revisit later",
+          "run CI",
+          "safari \ud83d\udca9",
+          "Sales Feedback",
+          "security",
+          "selling",
+          "services",
+          "Setup",
+          "shareholder module",
+          "shopify",
+          "shopping-cart",
+          "Shortlisted",
+          "Skip Manual Testing",
+          "skip-release-notes",
+          "skip-review",
+          "sponsor",
+          "squash",
+          "stale",
+          "Statutory",
+          "stock",
+          "stretch-goal",
+          "subcontracting",
+          "subcontracting inward",
+          "subscription",
+          "System",
+          "tech-debt",
+          "testing",
+          "to-validate",
+          "Tools",
+          "traceback",
+          "translation",
+          "trigger-downstream-ci",
+          "UI",
+          "Under Review",
+          "Unrelated Test(s) Failing",
+          "usability",
+          "User Permission",
+          "UX",
+          "UX Review Required",
+          "V10",
+          "V12",
+          "V14 Pre Merge",
+          "v15",
+          "v16",
+          "v16.50",
+          "v16.60",
+          "v17",
+          "valid",
+          "version 15 only",
+          "version-11",
+          "version-12",
+          "version-13",
+          "version-13-release",
+          "waiting on another PR",
+          "waiting-for-fixes",
+          "website",
+          "WIP",
+          "wontfix",
+          "work-in-progress"
+        ]
+      },
+      "total_non_pr_issues": 20230,
+      "earliest_issue": "2011-06-08T09:14:17Z",
+      "strict_unique_per_class": {
+        "Bug": {
+          "count": 8640,
+          "query": "repo:frappe/erpnext is:issue label:\"bug\" -label:\"Enhancement\" -label:\"feature-request\" -label:\"documentation\" -label:\"question\" -label:\"support\"",
+          "earliest": "2013-06-05T07:45:29Z",
+          "incomplete_results": false
+        },
+        "Feature Request": {
+          "count": 2935,
+          "query": "repo:frappe/erpnext is:issue label:\"Enhancement\",\"feature-request\" -label:\"bug\" -label:\"documentation\" -label:\"question\" -label:\"support\"",
+          "earliest": "2013-06-20T07:58:34Z",
+          "incomplete_results": false
+        },
+        "Documentation": {
+          "count": 52,
+          "query": "repo:frappe/erpnext is:issue label:\"documentation\" -label:\"bug\" -label:\"Enhancement\" -label:\"feature-request\" -label:\"question\" -label:\"support\"",
+          "earliest": "2014-06-06T03:15:47Z",
+          "incomplete_results": false
+        },
+        "Question/Support": {
+          "count": 163,
+          "query": "repo:frappe/erpnext is:issue label:\"question\",\"support\" -label:\"bug\" -label:\"Enhancement\" -label:\"feature-request\" -label:\"documentation\"",
+          "earliest": "2014-09-27T06:13:32Z",
+          "incomplete_results": false
+        }
+      },
+      "per_label_counts_overlapping": {},
+      "sample": {
+        "params": {
+          "state": "all",
+          "sort": "created",
+          "direction": "desc",
+          "per_page": 100
+        },
+        "items_in_page": 100,
+        "pull_requests_in_page": 94,
+        "non_pr_issues": 6,
+        "empty_body": 0,
+        "empty_body_pct": 0.0,
+        "short_body_lt_50": 0,
+        "short_body_lt_50_pct": 0.0,
+        "zero_labels": 0,
+        "zero_labels_pct": 0.0,
+        "labelled_but_unmappable": 0,
+        "labelled_but_unmappable_pct": 0.0,
+        "multi_class_conflicts": 0,
+        "unique_strict_class_counts": {
+          "Bug": 6,
+          "Feature Request": 0,
+          "Documentation": 0,
+          "Question/Support": 0
+        },
+        "per_label_counts_overlapping": {
+          "bug": 6,
+          "valid": 4,
+          "manufacturing": 2,
+          "assets": 2,
+          "blocking release": 2,
+          "portal": 1,
+          "stock": 1
+        },
+        "duplicate_labelled": 0,
+        "issue_reference_hash_number": 4,
+        "duplicate_of_phrase": 0,
+        "created_at_min": "2026-12-14T10:15:02Z",
+        "created_at_max": "2026-12-14T17:06:51Z",
+        "issue_numbers": [
+          71791,
+          71789,
+          71755,
+          71754,
+          71753,
+          71752
+        ]
+      },
+      "search_incomplete_results": false
+    },
+    "frappe/frappe": {
+      "labels": [
+        {
+          "name": "accessibility",
+          "description": ""
+        },
+        {
+          "name": "add-description",
+          "description": "Details or Reason for the change. Also add screenshots and animated GIF if applicable"
+        },
+        {
+          "name": "add-docs",
+          "description": "New feature should be have an entry in documentation to increase the discoverability"
+        },
+        {
+          "name": "add-test-cases",
+          "description": "Add test case to validate fix or enhancement"
+        },
+        {
+          "name": "add-visuals",
+          "description": "add before and after images/ gifs to describe the fix/ feature"
+        },
+        {
+          "name": "API design",
+          "description": ""
+        },
+        {
+          "name": "auto reviewed",
+          "description": null
+        },
+        {
+          "name": "backport develop",
+          "description": "port port to develop branch"
+        },
+        {
+          "name": "backport version-15-hotfix",
+          "description": "Backport the PR to v15"
+        },
+        {
+          "name": "backport version-16-hotfix",
+          "description": "Backporting to version 16"
+        },
+        {
+          "name": "blocking",
+          "description": "a release blocker"
+        },
+        {
+          "name": "breaking change",
+          "description": ""
+        },
+        {
+          "name": "browser-support",
+          "description": ""
+        },
+        {
+          "name": "bug",
+          "description": null
+        },
+        {
+          "name": "buying",
+          "description": null
+        },
+        {
+          "name": "cant-reproduce",
+          "description": "Bug can't be reproduced on another machine"
+        },
+        {
+          "name": "complexity: high",
+          "description": ""
+        },
+        {
+          "name": "conflicts",
+          "description": null
+        },
+        {
+          "name": "critical",
+          "description": null
+        },
+        {
+          "name": "data import",
+          "description": ""
+        },
+        {
+          "name": "Database",
+          "description": "Issues related to Database"
+        },
+        {
+          "name": "datatable",
+          "description": null
+        },
+        {
+          "name": "db-replica",
+          "description": null
+        },
+        {
+          "name": "debug-gha",
+          "description": ""
+        },
+        {
+          "name": "deep-review",
+          "description": ""
+        },
+        {
+          "name": "defer backport",
+          "description": "Backports for some PR are deferred for a week or two to test them properly before releasing"
+        },
+        {
+          "name": "dependencies",
+          "description": "Pull requests that update a dependency file"
+        },
+        {
+          "name": "deprecations",
+          "description": ""
+        },
+        {
+          "name": "dequeued",
+          "description": null
+        },
+        {
+          "name": "design",
+          "description": null
+        },
+        {
+          "name": "desk-beta",
+          "description": ""
+        },
+        {
+          "name": "desk-v2",
+          "description": null
+        },
+        {
+          "name": "discussion",
+          "description": null
+        },
+        {
+          "name": "do not backport",
+          "description": ""
+        },
+        {
+          "name": "do not squash",
+          "description": ""
+        },
+        {
+          "name": "docs-pending",
+          "description": "Feature was merged without docs for some reason"
+        },
+        {
+          "name": "docs-required",
+          "description": null
+        },
+        {
+          "name": "documentation",
+          "description": null
+        },
+        {
+          "name": "dont-merge",
+          "description": ""
+        },
+        {
+          "name": "DX",
+          "description": "Developer experience"
+        },
+        {
+          "name": "email",
+          "description": null
+        },
+        {
+          "name": "experimental",
+          "description": ""
+        },
+        {
+          "name": "feature-request",
+          "description": null
+        },
+        {
+          "name": "fix-frappe-linter",
+          "description": ""
+        },
+        {
+          "name": "fix-sider-issues",
+          "description": "Check and fix issues listed by Sider"
+        },
+        {
+          "name": "fix-tests",
+          "description": ""
+        },
+        {
+          "name": "fixed",
+          "description": ""
+        },
+        {
+          "name": "fixes-develop",
+          "description": "Fix for a failing develop: can merge while develop is red, runs the failing suite in full"
+        },
+        {
+          "name": "foundation-funded",
+          "description": ""
+        },
+        {
+          "name": "framework",
+          "description": null
+        },
+        {
+          "name": "frappe-chat",
+          "description": null
+        },
+        {
+          "name": "frappe-support",
+          "description": ""
+        },
+        {
+          "name": "github_actions",
+          "description": "Pull requests that update GitHub Actions code"
+        },
+        {
+          "name": "github-externship",
+          "description": ""
+        },
+        {
+          "name": "global search",
+          "description": null
+        },
+        {
+          "name": "good first issue",
+          "description": ""
+        },
+        {
+          "name": "hacktoberfest",
+          "description": "Curated issues for hacktoberfest participants, for first timer & for open source contributors!"
+        },
+        {
+          "name": "hacktoberfest-accepted",
+          "description": ""
+        },
+        {
+          "name": "help-wanted",
+          "description": ""
+        },
+        {
+          "name": "High Priority",
+          "description": ""
+        },
+        {
+          "name": "hotfix",
+          "description": null
+        },
+        {
+          "name": "how-to",
+          "description": ""
+        },
+        {
+          "name": "i18n",
+          "description": "Related to problems of Internationalization and localization"
+        },
+        {
+          "name": "ignore-flaky-test",
+          "description": "Failing tests seem to be flaky. It can be ignored."
+        },
+        {
+          "name": "inactive",
+          "description": ""
+        },
+        {
+          "name": "invalid",
+          "description": "Question about using Frappe apps or bench"
+        },
+        {
+          "name": "ios safari \ud83d\udca9",
+          "description": "Problems related to Safari: https://infrequently.org/2021/04/progress-delayed/"
+        },
+        {
+          "name": "javascript",
+          "description": "Pull requests that update Javascript code"
+        },
+        {
+          "name": "localization",
+          "description": null
+        },
+        {
+          "name": "Low priority",
+          "description": ""
+        },
+        {
+          "name": "major",
+          "description": ""
+        },
+        {
+          "name": "Medium priority",
+          "description": ""
+        },
+        {
+          "name": "meta",
+          "description": ""
+        },
+        {
+          "name": "minor",
+          "description": ""
+        },
+        {
+          "name": "mobile",
+          "description": ""
+        },
+        {
+          "name": "Multi-DB Support",
+          "description": "Issues related to Multi-Database Support"
+        },
+        {
+          "name": "need-more-info",
+          "description": ""
+        },
+        {
+          "name": "needs-backport",
+          "description": ""
+        },
+        {
+          "name": "needs-design-discussion",
+          "description": "Proposed solution might require some implementation changes, need to discuss"
+        },
+        {
+          "name": "needs-detailed-design",
+          "description": null
+        },
+        {
+          "name": "needs-semantic-title",
+          "description": ""
+        },
+        {
+          "name": "no-docs",
+          "description": null
+        },
+        {
+          "name": "no-reply",
+          "description": "No response from the issue author"
+        },
+        {
+          "name": "no-stale",
+          "description": "Exempt from stalebot"
+        },
+        {
+          "name": "onboarding-feedback",
+          "description": ""
+        },
+        {
+          "name": "paid-development",
+          "description": null
+        },
+        {
+          "name": "performance",
+          "description": ""
+        },
+        {
+          "name": "portal",
+          "description": ""
+        },
+        {
+          "name": "postgres",
+          "description": "postgres db related issue/PRs"
+        },
+        {
+          "name": "Preventive Fix",
+          "description": ""
+        },
+        {
+          "name": "print",
+          "description": ""
+        },
+        {
+          "name": "Print Format",
+          "description": "Issues related to Print Format"
+        },
+        {
+          "name": "Print formayt",
+          "description": null
+        },
+        {
+          "name": "project-management",
+          "description": null
+        },
+        {
+          "name": "proposal",
+          "description": ""
+        },
+        {
+          "name": "pull-request",
+          "description": null
+        },
+        {
+          "name": "python",
+          "description": "Pull requests that update Python code"
+        },
+        {
+          "name": "python:uv",
+          "description": "Pull requests that update python:uv code"
+        },
+        {
+          "name": "QA",
+          "description": ""
+        },
+        {
+          "name": "queued",
+          "description": null
+        },
+        {
+          "name": "Ready for Testing",
+          "description": ""
+        },
+        {
+          "name": "rebase",
+          "description": "rebase while merging"
+        },
+        {
+          "name": "record-video",
+          "description": "Add this label to record the Cypress video."
+        },
+        {
+          "name": "refactor",
+          "description": null
+        },
+        {
+          "name": "release",
+          "description": "merging this PR will create a release"
+        },
+        {
+          "name": "released",
+          "description": null
+        },
+        {
+          "name": "requires manual test",
+          "description": ""
+        },
+        {
+          "name": "requires security review",
+          "description": ""
+        },
+        {
+          "name": "resolve-conflicts",
+          "description": "There seems to be conflict due to changes in current branch. Please resolve it to get your PR merged"
+        },
+        {
+          "name": "resolve-failing-checks",
+          "description": ""
+        },
+        {
+          "name": "resolved",
+          "description": ""
+        },
+        {
+          "name": "review-codacy",
+          "description": ""
+        },
+        {
+          "name": "Run Server Tests",
+          "description": "Runs Server CI builds even if backend changes not detected."
+        },
+        {
+          "name": "Run UI Tests",
+          "description": "Runs Server CI builds even if frontend changes not detected."
+        },
+        {
+          "name": "run-full-ci",
+          "description": "Run the full server and UI suites on this PR"
+        },
+        {
+          "name": "security",
+          "description": null
+        },
+        {
+          "name": "selling",
+          "description": null
+        },
+        {
+          "name": "Shortlisted",
+          "description": ""
+        },
+        {
+          "name": "Skip CI",
+          "description": "Skip CI Run for this PR."
+        },
+        {
+          "name": "Skip Manual Testing",
+          "description": "The changes in this PR does not require manual testing."
+        },
+        {
+          "name": "skip-greptile",
+          "description": "Skips Review from Greptile"
+        },
+        {
+          "name": "skip-release-notes",
+          "description": "This PR should not be mentioned in the release notes"
+        },
+        {
+          "name": "sqlite",
+          "description": ""
+        },
+        {
+          "name": "squash",
+          "description": ""
+        },
+        {
+          "name": "System",
+          "description": null
+        },
+        {
+          "name": "test-required",
+          "description": "Python test is required for the proposed feature/fix."
+        },
+        {
+          "name": "tests-failing",
+          "description": "Automated tests are failing. Please resolve if it is due to the changes in current PR."
+        },
+        {
+          "name": "to-be-backported",
+          "description": ""
+        },
+        {
+          "name": "to-validate",
+          "description": ""
+        },
+        {
+          "name": "translation",
+          "description": null
+        },
+        {
+          "name": "travis-failing",
+          "description": ""
+        },
+        {
+          "name": "trigger-downstream-ci",
+          "description": "Trigger enlisted downstream CIs"
+        },
+        {
+          "name": "ui-test-pending",
+          "description": ""
+        },
+        {
+          "name": "ui-test-required",
+          "description": ""
+        },
+        {
+          "name": "UI/UX",
+          "description": ""
+        },
+        {
+          "name": "Under Design Review",
+          "description": "Designers are reviewing the solution and may come up with a different solution"
+        },
+        {
+          "name": "update-branch",
+          "description": "Reviewer does not have permission to update your branch."
+        },
+        {
+          "name": "update-docs",
+          "description": ""
+        },
+        {
+          "name": "urgent",
+          "description": "The fix is urgent. So the test cases or docs can wait."
+        },
+        {
+          "name": "user-interface",
+          "description": null
+        },
+        {
+          "name": "v13.19.0",
+          "description": ""
+        },
+        {
+          "name": "V14 Pre Merge",
+          "description": null
+        },
+        {
+          "name": "v14 Pre release",
+          "description": ""
+        },
+        {
+          "name": "v15",
+          "description": ""
+        },
+        {
+          "name": "v16",
+          "description": ""
+        },
+        {
+          "name": "v16.50",
+          "description": "Shipped in v16.50 through the version-16-polished backport"
+        },
+        {
+          "name": "v16.60",
+          "description": "Shipped in v16.60 through the version-16-60-nov backport"
+        },
+        {
+          "name": "valid",
+          "description": ""
+        },
+        {
+          "name": "validated",
+          "description": ""
+        },
+        {
+          "name": "version-11",
+          "description": ""
+        },
+        {
+          "name": "version-12",
+          "description": ""
+        },
+        {
+          "name": "waiting-for-suggested-changes",
+          "description": ""
+        },
+        {
+          "name": "wayfinder:grilling",
+          "description": "Ticket: a decision reached by conversation"
+        },
+        {
+          "name": "wayfinder:map",
+          "description": "A wayfinder map \u2014 destination + index of its child tickets"
+        },
+        {
+          "name": "wayfinder:prototype",
+          "description": "Ticket: a cheap rough artifact to react to"
+        },
+        {
+          "name": "wayfinder:research",
+          "description": "Ticket: reading docs/APIs to surface a fact a decision waits on"
+        },
+        {
+          "name": "wayfinder:task",
+          "description": "Ticket: manual work that unblocks a decision"
+        },
+        {
+          "name": "web-form",
+          "description": null
+        },
+        {
+          "name": "website",
+          "description": null
+        },
+        {
+          "name": "will-backport-to-16",
+          "description": "PRs you want to backport to v16 but are waiting for them to be stable"
+        },
+        {
+          "name": "WIP",
+          "description": "Work In Progress, do not review"
+        },
+        {
+          "name": "wontfix",
+          "description": "Fix for this won't be attempted"
+        },
+        {
+          "name": "workflow",
+          "description": null
+        }
+      ],
+      "label_classes": {
+        "strict": {
+          "Bug": [
+            "bug"
+          ],
+          "Feature Request": [
+            "feature-request"
+          ],
+          "Documentation": [
+            "documentation"
+          ],
+          "Question/Support": []
+        },
+        "ambiguous_taxonomy_like": [
+          "add-docs",
+          "browser-support",
+          "debug-gha",
+          "docs-pending",
+          "docs-required",
+          "frappe-support",
+          "help-wanted",
+          "Multi-DB Support",
+          "no-docs",
+          "update-docs"
+        ],
+        "priority_like": [
+          "complexity: high",
+          "critical",
+          "High Priority",
+          "Low priority",
+          "Medium priority",
+          "urgent"
+        ],
+        "duplicate_like": [],
+        "excluded_other": [
+          "accessibility",
+          "add-description",
+          "add-test-cases",
+          "add-visuals",
+          "API design",
+          "auto reviewed",
+          "backport develop",
+          "backport version-15-hotfix",
+          "backport version-16-hotfix",
+          "blocking",
+          "breaking change",
+          "buying",
+          "cant-reproduce",
+          "conflicts",
+          "data import",
+          "Database",
+          "datatable",
+          "db-replica",
+          "deep-review",
+          "defer backport",
+          "dependencies",
+          "deprecations",
+          "dequeued",
+          "design",
+          "desk-beta",
+          "desk-v2",
+          "discussion",
+          "do not backport",
+          "do not squash",
+          "dont-merge",
+          "DX",
+          "email",
+          "experimental",
+          "fix-frappe-linter",
+          "fix-sider-issues",
+          "fix-tests",
+          "fixed",
+          "fixes-develop",
+          "foundation-funded",
+          "framework",
+          "frappe-chat",
+          "github_actions",
+          "github-externship",
+          "global search",
+          "good first issue",
+          "hacktoberfest",
+          "hacktoberfest-accepted",
+          "hotfix",
+          "how-to",
+          "i18n",
+          "ignore-flaky-test",
+          "inactive",
+          "invalid",
+          "ios safari \ud83d\udca9",
+          "javascript",
+          "localization",
+          "major",
+          "meta",
+          "minor",
+          "mobile",
+          "need-more-info",
+          "needs-backport",
+          "needs-design-discussion",
+          "needs-detailed-design",
+          "needs-semantic-title",
+          "no-reply",
+          "no-stale",
+          "onboarding-feedback",
+          "paid-development",
+          "performance",
+          "portal",
+          "postgres",
+          "Preventive Fix",
+          "print",
+          "Print Format",
+          "Print formayt",
+          "project-management",
+          "proposal",
+          "pull-request",
+          "python",
+          "python:uv",
+          "QA",
+          "queued",
+          "Ready for Testing",
+          "rebase",
+          "record-video",
+          "refactor",
+          "release",
+          "released",
+          "requires manual test",
+          "requires security review",
+          "resolve-conflicts",
+          "resolve-failing-checks",
+          "resolved",
+          "review-codacy",
+          "Run Server Tests",
+          "Run UI Tests",
+          "run-full-ci",
+          "security",
+          "selling",
+          "Shortlisted",
+          "Skip CI",
+          "Skip Manual Testing",
+          "skip-greptile",
+          "skip-release-notes",
+          "sqlite",
+          "squash",
+          "System",
+          "test-required",
+          "tests-failing",
+          "to-be-backported",
+          "to-validate",
+          "translation",
+          "travis-failing",
+          "trigger-downstream-ci",
+          "ui-test-pending",
+          "ui-test-required",
+          "UI/UX",
+          "Under Design Review",
+          "update-branch",
+          "user-interface",
+          "v13.19.0",
+          "V14 Pre Merge",
+          "v14 Pre release",
+          "v15",
+          "v16",
+          "v16.50",
+          "v16.60",
+          "valid",
+          "validated",
+          "version-11",
+          "version-12",
+          "waiting-for-suggested-changes",
+          "wayfinder:grilling",
+          "wayfinder:map",
+          "wayfinder:prototype",
+          "wayfinder:research",
+          "wayfinder:task",
+          "web-form",
+          "website",
+          "will-backport-to-16",
+          "WIP",
+          "wontfix",
+          "workflow"
+        ]
+      },
+      "total_non_pr_issues": 10575,
+      "earliest_issue": "2011-08-03T08:37:40Z",
+      "strict_unique_per_class": {
+        "Question/Support": {
+          "count": 0,
+          "earliest": null,
+          "note": "no strict label in repo; no call needed"
+        },
+        "Bug": {
+          "count": 4605,
+          "query": "repo:frappe/frappe is:issue label:\"bug\" -label:\"feature-request\" -label:\"documentation\"",
+          "earliest": "2013-06-11T14:33:03Z",
+          "incomplete_results": false
+        },
+        "Feature Request": {
+          "count": 1779,
+          "query": "repo:frappe/frappe is:issue label:\"feature-request\" -label:\"bug\" -label:\"documentation\"",
+          "earliest": "2013-12-04T13:56:50Z",
+          "incomplete_results": false
+        },
+        "Documentation": {
+          "count": 19,
+          "query": "repo:frappe/frappe is:issue label:\"documentation\" -label:\"bug\" -label:\"feature-request\"",
+          "earliest": "2016-04-20T12:58:17Z",
+          "incomplete_results": false
+        }
+      },
+      "per_label_counts_overlapping": {},
+      "sample": null,
+      "search_incomplete_results": false
+    },
+    "frappe/helpdesk": {
+      "labels": [
+        {
+          "name": "backport main",
+          "description": "Retired. Use backport version-15/16-hotfix"
+        },
+        {
+          "name": "backport main-hotfix",
+          "description": "Retired. Use backport version-15/16-hotfix"
+        },
+        {
+          "name": "backport version-15",
+          "description": "Urgent: backport straight to v15 stable. Add the hotfix label too"
+        },
+        {
+          "name": "backport version-15-hotfix",
+          "description": "Backport to the v15 hotfix branch"
+        },
+        {
+          "name": "backport version-16",
+          "description": "Urgent: backport straight to v16 stable. Add the hotfix label too"
+        },
+        {
+          "name": "backport version-16-hotfix",
+          "description": "Backport to the v16 hotfix branch"
+        },
+        {
+          "name": "backported",
+          "description": "Already backported to main-hotfix"
+        },
+        {
+          "name": "breaking-change",
+          "description": ""
+        },
+        {
+          "name": "bug",
+          "description": "Something isn't working"
+        },
+        {
+          "name": "bug-fix",
+          "description": ""
+        },
+        {
+          "name": "conflicts",
+          "description": null
+        },
+        {
+          "name": "customization",
+          "description": null
+        },
+        {
+          "name": "defer-backport",
+          "description": ""
+        },
+        {
+          "name": "design",
+          "description": ""
+        },
+        {
+          "name": "documentation",
+          "description": "Improvements or additions to documentation"
+        },
+        {
+          "name": "dont-merge",
+          "description": ""
+        },
+        {
+          "name": "duplicate",
+          "description": "This issue or pull request already exists"
+        },
+        {
+          "name": "enhancement",
+          "description": "New feature or request"
+        },
+        {
+          "name": "epic",
+          "description": ""
+        },
+        {
+          "name": "feature",
+          "description": ""
+        },
+        {
+          "name": "good first issue",
+          "description": ""
+        },
+        {
+          "name": "hacky",
+          "description": "Things that may be considered bad (but works), or short-term"
+        },
+        {
+          "name": "high priority",
+          "description": ""
+        },
+        {
+          "name": "icebox",
+          "description": ""
+        },
+        {
+          "name": "important",
+          "description": ""
+        },
+        {
+          "name": "inactive",
+          "description": ""
+        },
+        {
+          "name": "Integration",
+          "description": null
+        },
+        {
+          "name": "invalid",
+          "description": "This doesn't seem right"
+        },
+        {
+          "name": "less-important",
+          "description": ""
+        },
+        {
+          "name": "low priority",
+          "description": ""
+        },
+        {
+          "name": "nitpicking",
+          "description": ""
+        },
+        {
+          "name": "non-reproducible",
+          "description": ""
+        },
+        {
+          "name": "onboarding",
+          "description": ""
+        },
+        {
+          "name": "priority",
+          "description": ""
+        },
+        {
+          "name": "question",
+          "description": "Further information is requested"
+        },
+        {
+          "name": "refactor",
+          "description": ""
+        },
+        {
+          "name": "release",
+          "description": ""
+        },
+        {
+          "name": "released",
+          "description": null
+        },
+        {
+          "name": "security",
+          "description": ""
+        },
+        {
+          "name": "socket",
+          "description": ""
+        },
+        {
+          "name": "studio",
+          "description": "Studio-built customer portal"
+        },
+        {
+          "name": "TBR",
+          "description": "To be reviewed"
+        },
+        {
+          "name": "Test Coverage",
+          "description": ""
+        },
+        {
+          "name": "to be backported",
+          "description": "Backport to the v16 branch once it exists; not automated by Mergify"
+        },
+        {
+          "name": "translation",
+          "description": null
+        },
+        {
+          "name": "ui",
+          "description": ""
+        },
+        {
+          "name": "urgent",
+          "description": ""
+        },
+        {
+          "name": "UX",
+          "description": ""
+        },
+        {
+          "name": "v14",
+          "description": ""
+        },
+        {
+          "name": "v15",
+          "description": ""
+        },
+        {
+          "name": "WIP",
+          "description": ""
+        },
+        {
+          "name": "wontfix",
+          "description": "This will not be worked on"
+        }
+      ],
+      "label_classes": {
+        "strict": {
+          "Bug": [
+            "bug"
+          ],
+          "Feature Request": [
+            "enhancement",
+            "feature"
+          ],
+          "Documentation": [
+            "documentation"
+          ],
+          "Question/Support": [
+            "question"
+          ]
+        },
+        "ambiguous_taxonomy_like": [
+          "bug-fix"
+        ],
+        "priority_like": [
+          "high priority",
+          "low priority",
+          "priority",
+          "urgent"
+        ],
+        "duplicate_like": [
+          "duplicate"
+        ],
+        "excluded_other": [
+          "backport main",
+          "backport main-hotfix",
+          "backport version-15",
+          "backport version-15-hotfix",
+          "backport version-16",
+          "backport version-16-hotfix",
+          "backported",
+          "breaking-change",
+          "conflicts",
+          "customization",
+          "defer-backport",
+          "design",
+          "dont-merge",
+          "epic",
+          "good first issue",
+          "hacky",
+          "icebox",
+          "important",
+          "inactive",
+          "Integration",
+          "invalid",
+          "less-important",
+          "nitpicking",
+          "non-reproducible",
+          "onboarding",
+          "refactor",
+          "release",
+          "released",
+          "security",
+          "socket",
+          "studio",
+          "TBR",
+          "Test Coverage",
+          "to be backported",
+          "translation",
+          "ui",
+          "UX",
+          "v14",
+          "v15",
+          "WIP",
+          "wontfix"
+        ]
+      },
+      "total_non_pr_issues": 1352,
+      "earliest_issue": "2022-01-27T09:45:20Z",
+      "strict_unique_per_class": {
+        "Bug": {
+          "count": 362,
+          "query": "repo:frappe/helpdesk is:issue label:\"bug\" -label:\"enhancement\" -label:\"feature\" -label:\"documentation\" -label:\"question\"",
+          "earliest": "2022-02-23T06:43:15Z",
+          "incomplete_results": false
+        },
+        "Feature Request": {
+          "count": 206,
+          "query": "repo:frappe/helpdesk is:issue label:\"enhancement\",\"feature\" -label:\"bug\" -label:\"documentation\" -label:\"question\"",
+          "earliest": "2022-02-23T07:10:50Z",
+          "incomplete_results": false
+        },
+        "Documentation": {
+          "count": 1,
+          "query": "repo:frappe/helpdesk is:issue label:\"documentation\" -label:\"bug\" -label:\"enhancement\" -label:\"feature\" -label:\"question\"",
+          "earliest": "2022-09-27T11:39:23Z",
+          "incomplete_results": false
+        },
+        "Question/Support": {
+          "count": 3,
+          "query": "repo:frappe/helpdesk is:issue label:\"question\" -label:\"bug\" -label:\"enhancement\" -label:\"feature\" -label:\"documentation\"",
+          "earliest": "2022-03-21T07:09:24Z",
+          "incomplete_results": false
+        }
+      },
+      "per_label_counts_overlapping": {},
+      "sample": null,
+      "search_incomplete_results": false
+    },
+    "vitejs/vite": {
+      "labels": [
+        {
+          "name": "bot: likely",
+          "description": "Likely a bot, LLM, or agent. Automatically comments and closes the issue or PR"
+        },
+        {
+          "name": "bot: maybe",
+          "description": "Maybe a bot, LLM, or agent"
+        },
+        {
+          "name": "bot: skip",
+          "description": "Skip AgentScan analysis"
+        },
+        {
+          "name": "breaking change",
+          "description": ""
+        },
+        {
+          "name": "bug: upstream",
+          "description": "Bug in a dependency of Vite"
+        },
+        {
+          "name": "cannot reproduce",
+          "description": "The bug cannot be reproduced"
+        },
+        {
+          "name": "clarity: high",
+          "description": ""
+        },
+        {
+          "name": "clarity: low",
+          "description": ""
+        },
+        {
+          "name": "clarity: medium",
+          "description": ""
+        },
+        {
+          "name": "contribution welcome",
+          "description": ""
+        },
+        {
+          "name": "dependencies",
+          "description": "Pull requests that update a dependency file"
+        },
+        {
+          "name": "documentation",
+          "description": "Improvements or additions to documentation"
+        },
+        {
+          "name": "duplicate",
+          "description": "This issue or pull request already exists"
+        },
+        {
+          "name": "enhancement",
+          "description": "New feature or request"
+        },
+        {
+          "name": "enhancement: pending triage",
+          "description": ""
+        },
+        {
+          "name": "experimental",
+          "description": "Experimental feature"
+        },
+        {
+          "name": "feat: build",
+          "description": ""
+        },
+        {
+          "name": "feat: bundled-dev",
+          "description": ""
+        },
+        {
+          "name": "feat: chunk import map",
+          "description": ""
+        },
+        {
+          "name": "feat: commonjs",
+          "description": "@rollup/plugin-commonjs issue"
+        },
+        {
+          "name": "feat: create-vite",
+          "description": "create-vite package"
+        },
+        {
+          "name": "feat: css",
+          "description": ""
+        },
+        {
+          "name": "feat: deps optimizer",
+          "description": "Dependencies Optimization"
+        },
+        {
+          "name": "feat: dev",
+          "description": "dev server"
+        },
+        {
+          "name": "feat: environment API",
+          "description": "Vite Environment API"
+        },
+        {
+          "name": "feat: hmr",
+          "description": ""
+        },
+        {
+          "name": "feat: html",
+          "description": ""
+        },
+        {
+          "name": "feat: library mode",
+          "description": ""
+        },
+        {
+          "name": "feat: preview",
+          "description": "vite preview"
+        },
+        {
+          "name": "feat: sourcemap",
+          "description": "Sourcemap support"
+        },
+        {
+          "name": "feat: ssr",
+          "description": ""
+        },
+        {
+          "name": "feat: wasm",
+          "description": ""
+        },
+        {
+          "name": "feat: watcher",
+          "description": ""
+        },
+        {
+          "name": "feat: web workers",
+          "description": ""
+        },
+        {
+          "name": "good first issue",
+          "description": "Good for newcomers"
+        },
+        {
+          "name": "has workaround",
+          "description": ""
+        },
+        {
+          "name": "help wanted",
+          "description": "Extra attention is needed"
+        },
+        {
+          "name": "inconsistency",
+          "description": "Inconsistency between dev & build"
+        },
+        {
+          "name": "invalid",
+          "description": "This doesn't seem right"
+        },
+        {
+          "name": "javascript",
+          "description": "Pull requests that update javascript code"
+        },
+        {
+          "name": "needs documentation",
+          "description": "Documentations are needed"
+        },
+        {
+          "name": "needs reproduction",
+          "description": ""
+        },
+        {
+          "name": "needs test",
+          "description": ""
+        },
+        {
+          "name": "on hold",
+          "description": ""
+        },
+        {
+          "name": "p1-chore",
+          "description": "Doesn't change code behavior (priority)"
+        },
+        {
+          "name": "p2-edge-case",
+          "description": "Bug, but has workaround or limited in scope (priority)"
+        },
+        {
+          "name": "p2-nice-to-have",
+          "description": "Not breaking anything but nice to have (priority)"
+        },
+        {
+          "name": "p2-to-be-discussed",
+          "description": "Enhancement under consideration (priority)"
+        },
+        {
+          "name": "p3-downstream-blocker",
+          "description": "Blocking the downstream ecosystem to work properly (priority)"
+        },
+        {
+          "name": "p3-minor-bug",
+          "description": "An edge case that only affects very specific usage (priority)"
+        },
+        {
+          "name": "p3-significant",
+          "description": "High priority enhancement (priority)"
+        },
+        {
+          "name": "p4-important",
+          "description": "Violate documented behavior or significantly improves performance (priority)"
+        },
+        {
+          "name": "p5-urgent",
+          "description": "Fix build-breaking bugs affecting most users, should be released ASAP (priority)"
+        },
+        {
+          "name": "pending triage",
+          "description": ""
+        },
+        {
+          "name": "performance",
+          "description": "Performance related enhancement"
+        },
+        {
+          "name": "plugin: legacy",
+          "description": ""
+        },
+        {
+          "name": "regression",
+          "description": "The issue only appears after a new release"
+        },
+        {
+          "name": "rollup plugin compat",
+          "description": ""
+        },
+        {
+          "name": "security",
+          "description": ""
+        },
+        {
+          "name": "test",
+          "description": ""
+        },
+        {
+          "name": "trigger: preview",
+          "description": ""
+        },
+        {
+          "name": "windows only",
+          "description": ""
+        },
+        {
+          "name": "wontfix",
+          "description": "This will not be worked on"
+        },
+        {
+          "name": "YAO",
+          "description": "Yet another option..."
+        }
+      ],
+      "label_classes": {
+        "strict": {
+          "Bug": [],
+          "Feature Request": [
+            "enhancement"
+          ],
+          "Documentation": [
+            "documentation"
+          ],
+          "Question/Support": []
+        },
+        "ambiguous_taxonomy_like": [
+          "bug: upstream",
+          "enhancement: pending triage",
+          "feat: build",
+          "feat: bundled-dev",
+          "feat: chunk import map",
+          "feat: commonjs",
+          "feat: create-vite",
+          "feat: css",
+          "feat: deps optimizer",
+          "feat: dev",
+          "feat: environment API",
+          "feat: hmr",
+          "feat: html",
+          "feat: library mode",
+          "feat: preview",
+          "feat: sourcemap",
+          "feat: ssr",
+          "feat: wasm",
+          "feat: watcher",
+          "feat: web workers",
+          "help wanted",
+          "needs documentation"
+        ],
+        "priority_like": [
+          "clarity: high",
+          "clarity: low",
+          "clarity: medium",
+          "p1-chore",
+          "p2-edge-case",
+          "p2-nice-to-have",
+          "p2-to-be-discussed",
+          "p3-downstream-blocker",
+          "p3-minor-bug",
+          "p3-significant",
+          "p4-important",
+          "p5-urgent"
+        ],
+        "duplicate_like": [
+          "duplicate"
+        ],
+        "excluded_other": [
+          "bot: likely",
+          "bot: maybe",
+          "bot: skip",
+          "breaking change",
+          "cannot reproduce",
+          "contribution welcome",
+          "dependencies",
+          "experimental",
+          "good first issue",
+          "has workaround",
+          "inconsistency",
+          "invalid",
+          "javascript",
+          "needs reproduction",
+          "needs test",
+          "on hold",
+          "pending triage",
+          "performance",
+          "plugin: legacy",
+          "regression",
+          "rollup plugin compat",
+          "security",
+          "test",
+          "trigger: preview",
+          "windows only",
+          "wontfix",
+          "YAO"
+        ]
+      },
+      "total_non_pr_issues": null,
+      "earliest_issue": null,
+      "strict_unique_per_class": {
+        "Bug": {
+          "count": 0,
+          "earliest": null,
+          "note": "no strict label in repo; no call needed"
+        },
+        "Question/Support": {
+          "count": 0,
+          "earliest": null,
+          "note": "no strict label in repo; no call needed"
+        },
+        "Feature Request": {
+          "count": 332,
+          "query": "repo:vitejs/vite is:issue label:\"enhancement\" -label:\"documentation\"",
+          "earliest": "2020-04-24T04:34:16Z",
+          "incomplete_results": false
+        },
+        "Documentation": {
+          "count": 281,
+          "query": "repo:vitejs/vite is:issue label:\"documentation\" -label:\"enhancement\"",
+          "earliest": "2020-08-06T17:58:13Z",
+          "incomplete_results": false
+        }
+      },
+      "per_label_counts_overlapping": {},
+      "sample": null
+    },
+    "scikit-learn/scikit-learn": {
+      "labels": [
+        {
+          "name": "agentscan:automated-account",
+          "description": null
+        },
+        {
+          "name": "agentscan:mixed-signals",
+          "description": null
+        },
+        {
+          "name": "API",
+          "description": null
+        },
+        {
+          "name": "arch:arm",
+          "description": "ARM related issues"
+        },
+        {
+          "name": "Array API",
+          "description": ""
+        },
+        {
+          "name": "autoclose",
+          "description": "PR automatically closed 14 days after setting the label"
+        },
+        {
+          "name": "Blocker",
+          "description": null
+        },
+        {
+          "name": "Breaking Change",
+          "description": "Issue resolution would not be easily handled by the usual deprecation cycle."
+        },
+        {
+          "name": "Bug",
+          "description": null
+        },
+        {
+          "name": "Build / CI",
+          "description": null
+        },
+        {
+          "name": "C/C++",
+          "description": ""
+        },
+        {
+          "name": "Callbacks",
+          "description": ""
+        },
+        {
+          "name": "CI:Linter failure",
+          "description": "The linter CI is failing on this PR"
+        },
+        {
+          "name": "Closing candidate",
+          "description": "indicating we might close this one soon / at a later review"
+        },
+        {
+          "name": "contributor:early",
+          "description": null
+        },
+        {
+          "name": "contributor:first-time",
+          "description": null
+        },
+        {
+          "name": "contributor:seasoned",
+          "description": null
+        },
+        {
+          "name": "contributor:team-member",
+          "description": null
+        },
+        {
+          "name": "CUDA CI",
+          "description": ""
+        },
+        {
+          "name": "cython",
+          "description": ""
+        },
+        {
+          "name": "dependencies",
+          "description": "Pull requests that update a dependency file"
+        },
+        {
+          "name": "Developer API",
+          "description": "Third party developer API related"
+        },
+        {
+          "name": "Documentation",
+          "description": null
+        },
+        {
+          "name": "Easy",
+          "description": "Well-defined and straightforward way to resolve"
+        },
+        {
+          "name": "Enhancement",
+          "description": null
+        },
+        {
+          "name": "float32",
+          "description": "Issues related to support for 32bit data"
+        },
+        {
+          "name": "free-threading",
+          "description": "PRs and issues related to support for free-threaded CPython (a.k.a. nogil or no-GIL, PEP 703)"
+        },
+        {
+          "name": "frontend",
+          "description": ""
+        },
+        {
+          "name": "good first issue",
+          "description": "Easy with clear instructions to resolve"
+        },
+        {
+          "name": "good first PR to review",
+          "description": "Simple atomic PR to review"
+        },
+        {
+          "name": "Hard",
+          "description": "Hard level of difficulty"
+        },
+        {
+          "name": "help wanted",
+          "description": null
+        },
+        {
+          "name": "High Priority",
+          "description": "High priority issues and pull requests"
+        },
+        {
+          "name": "Large Scale",
+          "description": null
+        },
+        {
+          "name": "linked issue not ready",
+          "description": "PR opened before its linked issue reached consensus"
+        },
+        {
+          "name": "Lock files",
+          "description": ""
+        },
+        {
+          "name": "Low Priority",
+          "description": "Low priority issues and pull requests"
+        },
+        {
+          "name": "Meta-issue",
+          "description": "General issue associated to an identified list of tasks"
+        },
+        {
+          "name": "Metadata Routing",
+          "description": "all issues related to metadata routing, slep006, sample props"
+        },
+        {
+          "name": "Moderate",
+          "description": "Anything that requires some knowledge of conventions and best practices"
+        },
+        {
+          "name": "module:base",
+          "description": ""
+        },
+        {
+          "name": "module:calibration",
+          "description": ""
+        },
+        {
+          "name": "module:cluster",
+          "description": ""
+        },
+        {
+          "name": "module:common",
+          "description": ""
+        },
+        {
+          "name": "module:compose",
+          "description": ""
+        },
+        {
+          "name": "module:covariance",
+          "description": ""
+        },
+        {
+          "name": "module:cross_decomposition",
+          "description": ""
+        },
+        {
+          "name": "module:datasets",
+          "description": ""
+        },
+        {
+          "name": "module:decomposition",
+          "description": ""
+        },
+        {
+          "name": "module:discriminant_analysis",
+          "description": ""
+        },
+        {
+          "name": "module:ensemble",
+          "description": ""
+        },
+        {
+          "name": "module:feature_extraction",
+          "description": ""
+        },
+        {
+          "name": "module:feature_selection",
+          "description": ""
+        },
+        {
+          "name": "module:gaussian_process",
+          "description": ""
+        },
+        {
+          "name": "module:impute",
+          "description": ""
+        },
+        {
+          "name": "module:inspection",
+          "description": ""
+        },
+        {
+          "name": "module:isotonic",
+          "description": ""
+        },
+        {
+          "name": "module:kernel_approximation",
+          "description": ""
+        },
+        {
+          "name": "module:linear_model",
+          "description": ""
+        },
+        {
+          "name": "module:manifold",
+          "description": ""
+        },
+        {
+          "name": "module:metrics",
+          "description": ""
+        },
+        {
+          "name": "module:mixture",
+          "description": ""
+        },
+        {
+          "name": "module:model_selection",
+          "description": ""
+        },
+        {
+          "name": "module:multiclass",
+          "description": ""
+        },
+        {
+          "name": "module:multioutput",
+          "description": ""
+        },
+        {
+          "name": "module:naive_bayes",
+          "description": ""
+        },
+        {
+          "name": "module:neighbors",
+          "description": ""
+        },
+        {
+          "name": "module:neural_network",
+          "description": ""
+        },
+        {
+          "name": "module:pipeline",
+          "description": ""
+        },
+        {
+          "name": "module:preprocessing",
+          "description": ""
+        },
+        {
+          "name": "module:random_projection",
+          "description": ""
+        },
+        {
+          "name": "module:semi_supervised",
+          "description": ""
+        },
+        {
+          "name": "module:svm",
+          "description": ""
+        },
+        {
+          "name": "module:test-suite",
+          "description": "everything related to our tests"
+        },
+        {
+          "name": "module:tree",
+          "description": ""
+        },
+        {
+          "name": "module:utils",
+          "description": ""
+        },
+        {
+          "name": "Move to scikit-learn-extra",
+          "description": "This PR should be moved to the scikit-learn-extras repository"
+        },
+        {
+          "name": "Needs Benchmarks",
+          "description": "A tag for the issues and PRs which require some benchmarks"
+        },
+        {
+          "name": "Needs Decision",
+          "description": "Requires decision"
+        },
+        {
+          "name": "Needs Decision - Close",
+          "description": "Requires decision for closing"
+        },
+        {
+          "name": "Needs Decision - Include Feature",
+          "description": "Requires decision regarding including feature"
+        },
+        {
+          "name": "Needs Info",
+          "description": ""
+        },
+        {
+          "name": "Needs Investigation",
+          "description": "Issue requires investigation"
+        },
+        {
+          "name": "Needs Reproducible Code",
+          "description": "Issue requires reproducible code"
+        },
+        {
+          "name": "Needs Triage",
+          "description": "Issue requires triage"
+        },
+        {
+          "name": "Needs work",
+          "description": ""
+        },
+        {
+          "name": "New Feature",
+          "description": null
+        },
+        {
+          "name": "No Changelog Needed",
+          "description": ""
+        },
+        {
+          "name": "Numerical Stability",
+          "description": ""
+        },
+        {
+          "name": "OS:Linux",
+          "description": "Problem specific to Linux"
+        },
+        {
+          "name": "OS:macOS",
+          "description": "Problem specific to macOS (aka OSX or OS X)"
+        },
+        {
+          "name": "OS:Windows",
+          "description": "Problem specific to Windows"
+        },
+        {
+          "name": "Packaging",
+          "description": ""
+        },
+        {
+          "name": "Pandas compatibility",
+          "description": ""
+        },
+        {
+          "name": "Parallelism and scalability",
+          "description": "All things related to efficient handling of cores via thread-based or process-based parallelism."
+        },
+        {
+          "name": "Performance",
+          "description": null
+        },
+        {
+          "name": "pypy",
+          "description": ""
+        },
+        {
+          "name": "Question",
+          "description": null
+        },
+        {
+          "name": "Quick Review",
+          "description": "For PRs that are quick to review"
+        },
+        {
+          "name": "Refactor",
+          "description": "Code refactor"
+        },
+        {
+          "name": "Regression",
+          "description": null
+        },
+        {
+          "name": "RFC",
+          "description": ""
+        },
+        {
+          "name": "segfault",
+          "description": ""
+        },
+        {
+          "name": "size/L",
+          "description": null
+        },
+        {
+          "name": "size/M",
+          "description": null
+        },
+        {
+          "name": "size/S",
+          "description": null
+        },
+        {
+          "name": "size/XL",
+          "description": null
+        },
+        {
+          "name": "size/XS",
+          "description": null
+        },
+        {
+          "name": "spam",
+          "description": "spam PR and issues"
+        },
+        {
+          "name": "Sprint",
+          "description": null
+        },
+        {
+          "name": "Stalled",
+          "description": null
+        },
+        {
+          "name": "Superseded",
+          "description": "PR has been replace by a newer PR"
+        },
+        {
+          "name": "To backport",
+          "description": "PR merged in master that need a backport to a release branch defined based on the milestone."
+        },
+        {
+          "name": "upstream bug",
+          "description": ""
+        },
+        {
+          "name": "Validation",
+          "description": "related to input validation"
+        },
+        {
+          "name": "Waiting for Reviewer",
+          "description": ""
+        },
+        {
+          "name": "Waiting for Second Reviewer",
+          "description": "First reviewer is done, need a second one!"
+        },
+        {
+          "name": "wasm",
+          "description": null
+        },
+        {
+          "name": "wontfix",
+          "description": "We won't be fixing this issue"
+        },
+        {
+          "name": "workflow",
+          "description": "Development workflow changes"
+        }
+      ],
+      "label_classes": {
+        "strict": {
+          "Bug": [
+            "Bug"
+          ],
+          "Feature Request": [
+            "Enhancement",
+            "New Feature"
+          ],
+          "Documentation": [
+            "Documentation"
+          ],
+          "Question/Support": [
+            "Question"
+          ]
+        },
+        "ambiguous_taxonomy_like": [
+          "help wanted",
+          "module:feature_extraction",
+          "module:feature_selection",
+          "Needs Decision - Include Feature",
+          "upstream bug"
+        ],
+        "priority_like": [
+          "Blocker",
+          "High Priority",
+          "Low Priority"
+        ],
+        "duplicate_like": [],
+        "excluded_other": [
+          "agentscan:automated-account",
+          "agentscan:mixed-signals",
+          "API",
+          "arch:arm",
+          "Array API",
+          "autoclose",
+          "Breaking Change",
+          "Build / CI",
+          "C/C++",
+          "Callbacks",
+          "CI:Linter failure",
+          "Closing candidate",
+          "contributor:early",
+          "contributor:first-time",
+          "contributor:seasoned",
+          "contributor:team-member",
+          "CUDA CI",
+          "cython",
+          "dependencies",
+          "Developer API",
+          "Easy",
+          "float32",
+          "free-threading",
+          "frontend",
+          "good first issue",
+          "good first PR to review",
+          "Hard",
+          "Large Scale",
+          "linked issue not ready",
+          "Lock files",
+          "Meta-issue",
+          "Metadata Routing",
+          "Moderate",
+          "module:base",
+          "module:calibration",
+          "module:cluster",
+          "module:common",
+          "module:compose",
+          "module:covariance",
+          "module:cross_decomposition",
+          "module:datasets",
+          "module:decomposition",
+          "module:discriminant_analysis",
+          "module:ensemble",
+          "module:gaussian_process",
+          "module:impute",
+          "module:inspection",
+          "module:isotonic",
+          "module:kernel_approximation",
+          "module:linear_model",
+          "module:manifold",
+          "module:metrics",
+          "module:mixture",
+          "module:model_selection",
+          "module:multiclass",
+          "module:multioutput",
+          "module:naive_bayes",
+          "module:neighbors",
+          "module:neural_network",
+          "module:pipeline",
+          "module:preprocessing",
+          "module:random_projection",
+          "module:semi_supervised",
+          "module:svm",
+          "module:test-suite",
+          "module:tree",
+          "module:utils",
+          "Move to scikit-learn-extra",
+          "Needs Benchmarks",
+          "Needs Decision",
+          "Needs Decision - Close",
+          "Needs Info",
+          "Needs Investigation",
+          "Needs Reproducible Code",
+          "Needs Triage",
+          "Needs work",
+          "No Changelog Needed",
+          "Numerical Stability",
+          "OS:Linux",
+          "OS:macOS",
+          "OS:Windows",
+          "Packaging",
+          "Pandas compatibility",
+          "Parallelism and scalability",
+          "Performance",
+          "pypy",
+          "Quick Review",
+          "Refactor",
+          "Regression",
+          "RFC",
+          "segfault",
+          "size/L",
+          "size/M",
+          "size/S",
+          "size/XL",
+          "size/XS",
+          "spam",
+          "Sprint",
+          "Stalled",
+          "Superseded",
+          "To backport",
+          "Validation",
+          "Waiting for Reviewer",
+          "Waiting for Second Reviewer",
+          "wasm",
+          "wontfix",
+          "workflow"
+        ]
+      },
+      "total_non_pr_issues": null,
+      "earliest_issue": null,
+      "strict_unique_per_class": {},
+      "per_label_counts_overlapping": {},
+      "sample": null
+    },
+    "fastapi/fastapi": {
+      "labels": [
+        {
+          "name": "answered",
+          "description": ""
+        },
+        {
+          "name": "approved-1",
+          "description": null
+        },
+        {
+          "name": "approved-2",
+          "description": ""
+        },
+        {
+          "name": "awaiting-review",
+          "description": ""
+        },
+        {
+          "name": "breaking",
+          "description": ""
+        },
+        {
+          "name": "bug",
+          "description": "Something isn't working"
+        },
+        {
+          "name": "ci",
+          "description": ""
+        },
+        {
+          "name": "community-feedback",
+          "description": "Community feedback required"
+        },
+        {
+          "name": "confirmed",
+          "description": ""
+        },
+        {
+          "name": "conflicts",
+          "description": "Automatically generated when a PR has a merge conflict"
+        },
+        {
+          "name": "dependencies",
+          "description": "Pull requests that update a dependency file"
+        },
+        {
+          "name": "docs",
+          "description": "Documentation about how to use FastAPI"
+        },
+        {
+          "name": "duplicate",
+          "description": "This issue or pull request already exists"
+        },
+        {
+          "name": "easy close",
+          "description": ""
+        },
+        {
+          "name": "enhancement",
+          "description": ""
+        },
+        {
+          "name": "fastapi",
+          "description": "Work on FastAPI."
+        },
+        {
+          "name": "feature",
+          "description": "New feature or request"
+        },
+        {
+          "name": "github_actions",
+          "description": "Pull requests that update GitHub Actions code"
+        },
+        {
+          "name": "good first issue",
+          "description": "Good for newcomers"
+        },
+        {
+          "name": "hacktoberfest-accepted",
+          "description": ""
+        },
+        {
+          "name": "help wanted",
+          "description": "Extra attention is needed"
+        },
+        {
+          "name": "info missing",
+          "description": "Info missing"
+        },
+        {
+          "name": "internal",
+          "description": "Internal changes"
+        },
+        {
+          "name": "invalid",
+          "description": "This doesn't seem right"
+        },
+        {
+          "name": "investigate",
+          "description": ""
+        },
+        {
+          "name": "lang-all",
+          "description": "Translations"
+        },
+        {
+          "name": "lang-ar",
+          "description": "Arabic translations"
+        },
+        {
+          "name": "lang-az",
+          "description": "Azerbaijani translations"
+        },
+        {
+          "name": "lang-bn",
+          "description": "Bengali translations"
+        },
+        {
+          "name": "lang-by",
+          "description": "Belarusian Translations"
+        },
+        {
+          "name": "lang-ca",
+          "description": "Catalan translations"
+        },
+        {
+          "name": "lang-cs",
+          "description": "Czech translations"
+        },
+        {
+          "name": "lang-cy",
+          "description": "Welsh translations"
+        },
+        {
+          "name": "lang-de",
+          "description": "German translations"
+        },
+        {
+          "name": "lang-es",
+          "description": "Spanish translations"
+        },
+        {
+          "name": "lang-fa",
+          "description": "Persian translations"
+        },
+        {
+          "name": "lang-fr",
+          "description": "French translations"
+        },
+        {
+          "name": "lang-he",
+          "description": "Hebrew translations"
+        },
+        {
+          "name": "lang-hi",
+          "description": "Hindi translations"
+        },
+        {
+          "name": "lang-hu",
+          "description": "Hungarian translations"
+        },
+        {
+          "name": "lang-hy",
+          "description": "Armenian translations"
+        },
+        {
+          "name": "lang-id",
+          "description": "Indonesian translations"
+        },
+        {
+          "name": "lang-it",
+          "description": "Italian translations"
+        },
+        {
+          "name": "lang-ja",
+          "description": "Japanese translations"
+        },
+        {
+          "name": "lang-ka",
+          "description": "Georgian translations"
+        },
+        {
+          "name": "lang-ko",
+          "description": "Korean translations"
+        },
+        {
+          "name": "lang-lo",
+          "description": "Lao translations"
+        },
+        {
+          "name": "lang-ml",
+          "description": "Malayalam translations"
+        },
+        {
+          "name": "lang-mn",
+          "description": "Mongolian translations"
+        },
+        {
+          "name": "lang-nl",
+          "description": "Dutch translations"
+        },
+        {
+          "name": "lang-pl",
+          "description": "Polish translations"
+        },
+        {
+          "name": "lang-pt",
+          "description": "Portuguese translations"
+        },
+        {
+          "name": "lang-ro",
+          "description": "Romanian translations"
+        },
+        {
+          "name": "lang-ru",
+          "description": "Russian translations"
+        },
+        {
+          "name": "lang-sq",
+          "description": "Albanian translations"
+        },
+        {
+          "name": "lang-sv",
+          "description": "Swedish translations"
+        },
+        {
+          "name": "lang-ta",
+          "description": "Tamil translations"
+        },
+        {
+          "name": "lang-tr",
+          "description": "Turkish translations"
+        },
+        {
+          "name": "lang-uk",
+          "description": "Ukrainian translations"
+        },
+        {
+          "name": "lang-ur",
+          "description": "Urdu translations"
+        },
+        {
+          "name": "lang-uz",
+          "description": "Uzbek translations"
+        },
+        {
+          "name": "lang-vi",
+          "description": "Vietnamese translations"
+        },
+        {
+          "name": "lang-yo",
+          "description": "Yoruba translations"
+        },
+        {
+          "name": "lang-zh",
+          "description": "Chinese translations"
+        },
+        {
+          "name": "lang-zh-hant",
+          "description": "Traditional Chinese translations"
+        },
+        {
+          "name": "maybe-ai",
+          "description": ""
+        },
+        {
+          "name": "p1",
+          "description": ""
+        },
+        {
+          "name": "p2",
+          "description": ""
+        },
+        {
+          "name": "p3",
+          "description": ""
+        },
+        {
+          "name": "p4",
+          "description": ""
+        },
+        {
+          "name": "p5",
+          "description": ""
+        },
+        {
+          "name": "pre-commit",
+          "description": "Pull requests that update pre-commit hooks"
+        },
+        {
+          "name": "python",
+          "description": "Pull requests that update Python code"
+        },
+        {
+          "name": "python:uv",
+          "description": "Pull requests that update python:uv code"
+        },
+        {
+          "name": "question",
+          "description": "Question or problem"
+        },
+        {
+          "name": "question-migrate",
+          "description": null
+        },
+        {
+          "name": "refactor",
+          "description": ""
+        },
+        {
+          "name": "release",
+          "description": ""
+        },
+        {
+          "name": "reviewed",
+          "description": ""
+        },
+        {
+          "name": "spam",
+          "description": ""
+        },
+        {
+          "name": "upgrade",
+          "description": ""
+        },
+        {
+          "name": "waiting",
+          "description": ""
+        },
+        {
+          "name": "wontfix",
+          "description": "This will not be worked on"
+        }
+      ],
+      "label_classes": {
+        "strict": {
+          "Bug": [
+            "bug"
+          ],
+          "Feature Request": [
+            "enhancement",
+            "feature"
+          ],
+          "Documentation": [
+            "docs"
+          ],
+          "Question/Support": [
+            "question"
+          ]
+        },
+        "ambiguous_taxonomy_like": [
+          "help wanted",
+          "question-migrate"
+        ],
+        "priority_like": [
+          "p1",
+          "p2",
+          "p3",
+          "p4"
+        ],
+        "duplicate_like": [
+          "duplicate"
+        ],
+        "excluded_other": [
+          "answered",
+          "approved-1",
+          "approved-2",
+          "awaiting-review",
+          "breaking",
+          "ci",
+          "community-feedback",
+          "confirmed",
+          "conflicts",
+          "dependencies",
+          "easy close",
+          "fastapi",
+          "github_actions",
+          "good first issue",
+          "hacktoberfest-accepted",
+          "info missing",
+          "internal",
+          "invalid",
+          "investigate",
+          "lang-all",
+          "lang-ar",
+          "lang-az",
+          "lang-bn",
+          "lang-by",
+          "lang-ca",
+          "lang-cs",
+          "lang-cy",
+          "lang-de",
+          "lang-es",
+          "lang-fa",
+          "lang-fr",
+          "lang-he",
+          "lang-hi",
+          "lang-hu",
+          "lang-hy",
+          "lang-id",
+          "lang-it",
+          "lang-ja",
+          "lang-ka",
+          "lang-ko",
+          "lang-lo",
+          "lang-ml",
+          "lang-mn",
+          "lang-nl",
+          "lang-pl",
+          "lang-pt",
+          "lang-ro",
+          "lang-ru",
+          "lang-sq",
+          "lang-sv",
+          "lang-ta",
+          "lang-tr",
+          "lang-uk",
+          "lang-ur",
+          "lang-uz",
+          "lang-vi",
+          "lang-yo",
+          "lang-zh",
+          "lang-zh-hant",
+          "maybe-ai",
+          "p5",
+          "pre-commit",
+          "python",
+          "python:uv",
+          "refactor",
+          "release",
+          "reviewed",
+          "spam",
+          "upgrade",
+          "waiting",
+          "wontfix"
+        ]
+      },
+      "total_non_pr_issues": null,
+      "earliest_issue": null,
+      "strict_unique_per_class": {
+        "Bug": {
+          "count": 114,
+          "query": "repo:fastapi/fastapi is:issue label:\"bug\" -label:\"enhancement\" -label:\"feature\" -label:\"docs\" -label:\"question\"",
+          "earliest": "2019-01-05T05:07:49Z",
+          "incomplete_results": false
+        }
+      },
+      "per_label_counts_overlapping": {},
+      "sample": null
+    }
+  },
+  "templates": {
+    "repo": "frappe/erpnext",
+    "directory": {
+      "status": 200,
+      "entries": [
+        {
+          "name": "bug_report.yaml",
+          "type": "file"
+        },
+        {
+          "name": "config.yml",
+          "type": "file"
+        },
+        {
+          "name": "feature_request.md",
+          "type": "file"
+        }
+      ]
+    },
+    "files": {
+      "bug_report.yaml": {
+        "status": 200,
+        "path": ".github/ISSUE_TEMPLATE/bug_report.yaml",
+        "format": "issue_form",
+        "name": "Bug Report",
+        "description": "Report a bug encountered while using ERPNext",
+        "auto_labels": [
+          "bug"
+        ],
+        "fields": [
+          {
+            "type": "markdown",
+            "id": null,
+            "label": null,
+            "required": false
+          },
+          {
+            "type": "textarea",
+            "id": "bug-info",
+            "label": "Information about bug",
+            "required": true
+          },
+          {
+            "type": "dropdown",
+            "id": "module",
+            "label": "Module",
+            "required": true
+          },
+          {
+            "type": "textarea",
+            "id": "exact-version",
+            "label": "Version",
+            "required": true
+          },
+          {
+            "type": "dropdown",
+            "id": "install-method",
+            "label": "Installation method",
+            "required": false
+          },
+          {
+            "type": "textarea",
+            "id": "logs",
+            "label": "Relevant log output / Stack trace / Full Error Message.",
+            "required": false
+          },
+          {
+            "type": "markdown",
+            "id": null,
+            "label": null,
+            "required": false
+          }
+        ],
+        "raw": "name: Bug Report\ndescription: Report a bug encountered while using ERPNext\nlabels: [\"bug\"]\n\nbody:\n  - type: markdown\n    attributes:\n      value: |\n        Welcome to ERPNext issue tracker! Before creating an issue, please heed the following:\n\n        1. This tracker should only be used to report bugs and request features / enhancements to ERPNext\n            - For questions and general support, checkout the [user manual](https://docs.erpnext.com/) or use [forum](https://discuss.frappe.io/c/erpnext/6)\n            - For documentation issues, propose edit on [documentation site](https://docs.erpnext.com/) directly.\n        2. When making a bug report, make sure you provide all required information. The easier it is for\n           maintainers to reproduce, the faster it'll be fixed.\n        3. If you think you know what the reason for the bug is, share it with us. Maybe put in a PR \ud83d\ude09\n\n  - type: textarea\n    id: bug-info\n    attributes:\n      label: Information about bug\n      description: Also tell us, what did you expect to happen?\n      placeholder: Please provide as much information as possible.\n    validations:\n      required: true\n\n  - type: dropdown\n    id: module\n    attributes:\n      label: Module\n      description: Select affected module of ERPNext.\n      multiple: true\n      options:\n        - accounts\n        - stock\n        - buying\n        - selling\n        - ecommerce\n        - manufacturing\n        - HR\n        - projects\n        - support\n        - CRM\n        - assets\n        - integrations\n        - quality\n        - regional\n        - portal\n        - agriculture\n        - education\n        - non-profit\n        - other\n    validations:\n      required: true\n\n  - type: textarea\n    id: exact-version\n    attributes:\n      label: Version\n      description: Share exact version number of Frappe and ERPNext you are using.\n      placeholder: |\n        Frappe version -\n        ERPNext version -\n    validations:\n      required: true\n\n  - type: dropdown\n    id: install-method\n    attributes:\n      label: Installation method\n      options:\n        - docker\n        - easy-install\n        - manual install\n        - FrappeCloud\n    validations:\n      required: false\n\n  - type: textarea\n    id: logs\n    attributes:\n      label: Relevant log output / Stack trace / Full Error Message.\n      description: Please copy and paste any relevant log output. This will be automatically formatted.\n      render: shell\n\n  - type: markdown\n    attributes:\n      value: |\n        By submitting this issue, you agree to follow our [Code of Conduct](https://github.com/frappe/erpnext/blob/develop/CODE_OF_CONDUCT.md)\n"
+      },
+      "config.yml": {
+        "status": 200,
+        "path": ".github/ISSUE_TEMPLATE/config.yml",
+        "format": "chooser_config",
+        "blank_issues_enabled": "false",
+        "contact_links": [
+          "Community Forum"
+        ],
+        "raw": "blank_issues_enabled: false\ncontact_links:\n  - name: Community Forum\n    url: https://discuss.frappe.io/c/erpnext/6\n    about: For general QnA, discussions and community help.\n"
+      },
+      "feature_request.md": {
+        "status": 200,
+        "path": ".github/ISSUE_TEMPLATE/feature_request.md",
+        "format": "markdown",
+        "front_matter": {
+          "name": "Feature request",
+          "about": "Suggest an idea or enhancement for ERPNext",
+          "title": "",
+          "labels": "feature-request",
+          "assignees": ""
+        },
+        "headings": [
+          "Before Submitting"
+        ],
+        "bold_prompts": [
+          "Is your feature request related to a problem? Please describe.",
+          "Describe the solution you'd like",
+          "Describe alternatives you've considered",
+          "Impact",
+          "Additional context",
+          "Environment"
+        ],
+        "raw": "---\nname: Feature request\nabout: Suggest an idea or enhancement for ERPNext\ntitle: ''\nlabels: feature-request\nassignees: ''\n\n---\n\n<!--\nWelcome to ERPNext issue tracker! Before creating an issue, please heed the following:\n\n1. This tracker should only be used to report bugs and request features / enhancements to ERPNext\n    - For questions and general support, checkout the manual https://docs.erpnext.com or use https://discuss.frappe.io/c/erpnext/6\n2. Use the search function before creating a new issue. Duplicates will be closed and directed to\n   the original discussion.\n3. When making a feature request, make sure to be as verbose as possible. The better you convey your message, the greater the drive to make it happen.\n\n\nPlease keep in mind that we get many requests and we can't possibly work on all of them, we prioritize development based on the goals of the product and organization. Feature requests are still welcome as it helps us in research when we do decide to work on the requested feature. \n\nIf you're in urgent need of a feature, please try the following channels to get paid developments done quickly:\n1. Certified ERPNext partners: https://erpnext.com/partners \n2. Developer community on ERPNext forums: https://discuss.frappe.io/c/framework/5  \n3. Telegram group for ERPNext/Frappe development work: https://t.me/erpnext_opps \n\n-->\n## Before Submitting\n- [ ] I searched existing issues and confirmed this is not a duplicate\n- [ ] This is a feature request, not a bug or support question\n- [ ] For support: https://discuss.frappe.io/c/erpnext/6\n\n**Is your feature request related to a problem? Please describe.**\nA clear and concise description of what the problem is. Ex. As a [role], I have to [painful task] because [missing feature].\n\n**Describe the solution you'd like**\nA clear and concise description of what you want to happen.\n\n**Describe alternatives you've considered**\nA clear and concise description of any alternative solutions or features you've considered.\n\n**Impact**\n<!-- Check one: -->\n- [ ] Blocks critical workflow \u2014 no viable workaround\n- [ ] Significant friction \u2014 workaround exists but is painful\n- [ ] Nice to have \u2014 minor improvement\n\n**Additional context**\nAdd any other context or screenshots about the feature request here.\n\n**Environment**\n- ERPNext Version: <!-- Find this in Help > About, e.g. v15.12.0 -->\n- Frappe Version: <!-- Find this in Help > About, e.g. v15.10.0 -->\n- Deployment: <!-- Frappe Cloud / Self-hosted / ERPNext Cloud -->\n\n"
+      }
+    }
+  },
+  "fallback": {
+    "triggered": true,
+    "reason": "classes below 100 unique strict-mapped issues: ['Documentation']",
+    "trio_unique_strict_combined": {
+      "Bug": 13607,
+      "Feature Request": 4920,
+      "Documentation": 72,
+      "Question/Support": 166
+    }
+  },
+  "split_sufficiency": {
+    "frappe/erpnext": {
+      "per_class": {
+        "Bug": {
+          "unique_strict": 8640,
+          "expected_val": 1296,
+          "expected_test": 1296,
+          "sufficient": true
+        },
+        "Feature Request": {
+          "unique_strict": 2935,
+          "expected_val": 440,
+          "expected_test": 440,
+          "sufficient": true
+        },
+        "Documentation": {
+          "unique_strict": 52,
+          "expected_val": 7,
+          "expected_test": 7,
+          "sufficient": false
+        },
+        "Question/Support": {
+          "unique_strict": 163,
+          "expected_val": 24,
+          "expected_test": 24,
+          "sufficient": false
+        }
+      },
+      "split_70_15_15_viable": false
+    },
+    "frappe_trio": {
+      "per_class": {
+        "Bug": {
+          "unique_strict": 13607,
+          "expected_val": 2041,
+          "expected_test": 2041,
+          "sufficient": true
+        },
+        "Feature Request": {
+          "unique_strict": 4920,
+          "expected_val": 738,
+          "expected_test": 738,
+          "sufficient": true
+        },
+        "Documentation": {
+          "unique_strict": 72,
+          "expected_val": 10,
+          "expected_test": 10,
+          "sufficient": false
+        },
+        "Question/Support": {
+          "unique_strict": 166,
+          "expected_val": 24,
+          "expected_test": 24,
+          "sufficient": false
+        }
+      },
+      "split_70_15_15_viable": false
+    },
+    "rule": "70/15/15 proposed only if every class has >= 30 issues in each of val and test, i.e. >= 201 unique strict-mapped issues; assumes classes are spread over time, which must be re-checked on the full chronological dump in Phase 1."
+  },
+  "plans": [
+    {
+      "stage": "initial (class/label probes added after label inventory)",
+      "planned_calls": 9,
+      "remaining_budget": 32,
+      "calls_used_so_far": 3,
+      "will_not_fit": 0,
+      "tasks": [
+        "labels frappe/erpnext",
+        "issues_sample frappe/erpnext",
+        "template_dir frappe/erpnext",
+        "repo_total frappe/erpnext",
+        "labels frappe/frappe",
+        "labels frappe/helpdesk",
+        "repo_total frappe/frappe",
+        "repo_total frappe/helpdesk",
+        "issues_sample frappe/frappe"
+      ]
+    },
+    {
+      "stage": "after label inventory of frappe/erpnext",
+      "planned_calls": 23,
+      "remaining_budget": 29,
+      "calls_used_so_far": 6,
+      "will_not_fit": 0,
+      "tasks": [
+        "issues_sample frappe/erpnext",
+        "template_dir frappe/erpnext",
+        "repo_total frappe/erpnext",
+        "strict_class frappe/erpnext Bug",
+        "strict_class frappe/erpnext Feature Request",
+        "strict_class frappe/erpnext Documentation",
+        "strict_class frappe/erpnext Question/Support",
+        "labels frappe/frappe",
+        "labels frappe/helpdesk",
+        "repo_total frappe/frappe",
+        "repo_total frappe/helpdesk",
+        "label_count frappe/erpnext bug",
+        "label_count frappe/erpnext Enhancement",
+        "label_count frappe/erpnext feature-request",
+        "label_count frappe/erpnext documentation",
+        "label_count frappe/erpnext question",
+        "label_count frappe/erpnext support",
+        "label_count frappe/erpnext critical",
+        "label_count frappe/erpnext High Priority",
+        "label_count frappe/erpnext Low Priority",
+        "label_count frappe/erpnext Medium Priority",
+        "label_count frappe/erpnext duplicate",
+        "issues_sample frappe/frappe"
+      ]
+    },
+    {
+      "stage": "after template directory listing",
+      "planned_calls": 24,
+      "remaining_budget": 27,
+      "calls_used_so_far": 8,
+      "will_not_fit": 0,
+      "tasks": [
+        "template_file frappe/erpnext .github/ISSUE_TEMPLATE/bug_report.yaml",
+        "template_file frappe/erpnext .github/ISSUE_TEMPLATE/config.yml",
+        "template_file frappe/erpnext .github/ISSUE_TEMPLATE/feature_request.md",
+        "repo_total frappe/erpnext",
+        "strict_class frappe/erpnext Bug",
+        "strict_class frappe/erpnext Feature Request",
+        "strict_class frappe/erpnext Documentation",
+        "strict_class frappe/erpnext Question/Support",
+        "labels frappe/frappe",
+        "labels frappe/helpdesk",
+        "repo_total frappe/frappe",
+        "repo_total frappe/helpdesk",
+        "label_count frappe/erpnext bug",
+        "label_count frappe/erpnext Enhancement",
+        "label_count frappe/erpnext feature-request",
+        "label_count frappe/erpnext documentation",
+        "label_count frappe/erpnext question",
+        "label_count frappe/erpnext support",
+        "label_count frappe/erpnext critical",
+        "label_count frappe/erpnext High Priority",
+        "label_count frappe/erpnext Low Priority",
+        "label_count frappe/erpnext Medium Priority",
+        "label_count frappe/erpnext duplicate",
+        "issues_sample frappe/frappe"
+      ]
+    },
+    {
+      "stage": "after label inventory of frappe/helpdesk",
+      "planned_calls": 33,
+      "remaining_budget": 17,
+      "calls_used_so_far": 18,
+      "will_not_fit": 16,
+      "tasks": [
+        "labels frappe/frappe",
+        "repo_total frappe/frappe",
+        "repo_total frappe/helpdesk",
+        "strict_class frappe/helpdesk Bug",
+        "strict_class frappe/helpdesk Feature Request",
+        "strict_class frappe/helpdesk Documentation",
+        "strict_class frappe/helpdesk Question/Support",
+        "label_count frappe/erpnext bug",
+        "label_count frappe/erpnext Enhancement",
+        "label_count frappe/erpnext feature-request",
+        "label_count frappe/erpnext documentation",
+        "label_count frappe/erpnext question",
+        "label_count frappe/erpnext support",
+        "label_count frappe/erpnext critical",
+        "label_count frappe/erpnext High Priority",
+        "label_count frappe/erpnext Low Priority",
+        "label_count frappe/erpnext Medium Priority",
+        "label_count frappe/erpnext duplicate",
+        "label_count frappe/helpdesk bug",
+        "label_count frappe/helpdesk enhancement",
+        "label_count frappe/helpdesk feature",
+        "label_count frappe/helpdesk documentation",
+        "label_count frappe/helpdesk question",
+        "label_count frappe/helpdesk high priority",
+        "label_count frappe/helpdesk low priority",
+        "label_count frappe/helpdesk priority",
+        "label_count frappe/helpdesk urgent",
+        "label_count frappe/helpdesk duplicate",
+        "issues_sample frappe/frappe",
+        "class_latest frappe/erpnext Bug",
+        "class_latest frappe/erpnext Feature Request",
+        "class_latest frappe/erpnext Documentation",
+        "class_latest frappe/erpnext Question/Support"
+      ]
+    },
+    {
+      "stage": "after label inventory of frappe/frappe",
+      "planned_calls": 44,
+      "remaining_budget": 16,
+      "calls_used_so_far": 19,
+      "will_not_fit": 28,
+      "tasks": [
+        "repo_total frappe/frappe",
+        "repo_total frappe/helpdesk",
+        "strict_class frappe/helpdesk Bug",
+        "strict_class frappe/helpdesk Feature Request",
+        "strict_class frappe/helpdesk Documentation",
+        "strict_class frappe/helpdesk Question/Support",
+        "strict_class frappe/frappe Bug",
+        "strict_class frappe/frappe Feature Request",
+        "strict_class frappe/frappe Documentation",
+        "label_count frappe/erpnext bug",
+        "label_count frappe/erpnext Enhancement",
+        "label_count frappe/erpnext feature-request",
+        "label_count frappe/erpnext documentation",
+        "label_count frappe/erpnext question",
+        "label_count frappe/erpnext support",
+        "label_count frappe/erpnext critical",
+        "label_count frappe/erpnext High Priority",
+        "label_count frappe/erpnext Low Priority",
+        "label_count frappe/erpnext Medium Priority",
+        "label_count frappe/erpnext duplicate",
+        "label_count frappe/helpdesk bug",
+        "label_count frappe/helpdesk enhancement",
+        "label_count frappe/helpdesk feature",
+        "label_count frappe/helpdesk documentation",
+        "label_count frappe/helpdesk question",
+        "label_count frappe/helpdesk high priority",
+        "label_count frappe/helpdesk low priority",
+        "label_count frappe/helpdesk priority",
+        "label_count frappe/helpdesk urgent",
+        "label_count frappe/helpdesk duplicate",
+        "label_count frappe/frappe bug",
+        "label_count frappe/frappe feature-request",
+        "label_count frappe/frappe documentation",
+        "label_count frappe/frappe complexity: high",
+        "label_count frappe/frappe critical",
+        "label_count frappe/frappe High Priority",
+        "label_count frappe/frappe Low priority",
+        "label_count frappe/frappe Medium priority",
+        "label_count frappe/frappe urgent",
+        "issues_sample frappe/frappe",
+        "class_latest frappe/erpnext Bug",
+        "class_latest frappe/erpnext Feature Request",
+        "class_latest frappe/erpnext Documentation",
+        "class_latest frappe/erpnext Question/Support"
+      ]
+    },
+    {
+      "stage": "fallback triggered",
+      "planned_calls": 48,
+      "remaining_budget": 7,
+      "calls_used_so_far": 28,
+      "will_not_fit": 41,
+      "tasks": [
+        "labels vitejs/vite",
+        "labels scikit-learn/scikit-learn",
+        "labels fastapi/fastapi",
+        "repo_total vitejs/vite",
+        "repo_total scikit-learn/scikit-learn",
+        "repo_total fastapi/fastapi",
+        "label_count frappe/erpnext bug",
+        "label_count frappe/erpnext Enhancement",
+        "label_count frappe/erpnext feature-request",
+        "label_count frappe/erpnext documentation",
+        "label_count frappe/erpnext question",
+        "label_count frappe/erpnext support",
+        "label_count frappe/erpnext critical",
+        "label_count frappe/erpnext High Priority",
+        "label_count frappe/erpnext Low Priority",
+        "label_count frappe/erpnext Medium Priority",
+        "label_count frappe/erpnext duplicate",
+        "label_count frappe/helpdesk bug",
+        "label_count frappe/helpdesk enhancement",
+        "label_count frappe/helpdesk feature",
+        "label_count frappe/helpdesk documentation",
+        "label_count frappe/helpdesk question",
+        "label_count frappe/helpdesk high priority",
+        "label_count frappe/helpdesk low priority",
+        "label_count frappe/helpdesk priority",
+        "label_count frappe/helpdesk urgent",
+        "label_count frappe/helpdesk duplicate",
+        "label_count frappe/frappe bug",
+        "label_count frappe/frappe feature-request",
+        "label_count frappe/frappe documentation",
+        "label_count frappe/frappe complexity: high",
+        "label_count frappe/frappe critical",
+        "label_count frappe/frappe High Priority",
+        "label_count frappe/frappe Low priority",
+        "label_count frappe/frappe Medium priority",
+        "label_count frappe/frappe urgent",
+        "issues_sample frappe/frappe",
+        "class_latest frappe/erpnext Bug",
+        "class_latest frappe/erpnext Feature Request",
+        "class_latest frappe/erpnext Documentation",
+        "class_latest frappe/erpnext Question/Support",
+        "class_latest frappe/helpdesk Bug",
+        "class_latest frappe/helpdesk Feature Request",
+        "class_latest frappe/helpdesk Documentation",
+        "class_latest frappe/helpdesk Question/Support",
+        "class_latest frappe/frappe Bug",
+        "class_latest frappe/frappe Feature Request",
+        "class_latest frappe/frappe Documentation"
+      ]
+    },
+    {
+      "stage": "after label inventory of vitejs/vite",
+      "planned_calls": 64,
+      "remaining_budget": 6,
+      "calls_used_so_far": 29,
+      "will_not_fit": 58,
+      "tasks": [
+        "labels scikit-learn/scikit-learn",
+        "labels fastapi/fastapi",
+        "strict_class vitejs/vite Feature Request",
+        "strict_class vitejs/vite Documentation",
+        "repo_total vitejs/vite",
+        "repo_total scikit-learn/scikit-learn",
+        "repo_total fastapi/fastapi",
+        "label_count frappe/erpnext bug",
+        "label_count frappe/erpnext Enhancement",
+        "label_count frappe/erpnext feature-request",
+        "label_count frappe/erpnext documentation",
+        "label_count frappe/erpnext question",
+        "label_count frappe/erpnext support",
+        "label_count frappe/erpnext critical",
+        "label_count frappe/erpnext High Priority",
+        "label_count frappe/erpnext Low Priority",
+        "label_count frappe/erpnext Medium Priority",
+        "label_count frappe/erpnext duplicate",
+        "label_count frappe/helpdesk bug",
+        "label_count frappe/helpdesk enhancement",
+        "label_count frappe/helpdesk feature",
+        "label_count frappe/helpdesk documentation",
+        "label_count frappe/helpdesk question",
+        "label_count frappe/helpdesk high priority",
+        "label_count frappe/helpdesk low priority",
+        "label_count frappe/helpdesk priority",
+        "label_count frappe/helpdesk urgent",
+        "label_count frappe/helpdesk duplicate",
+        "label_count frappe/frappe bug",
+        "label_count frappe/frappe feature-request",
+        "label_count frappe/frappe documentation",
+        "label_count frappe/frappe complexity: high",
+        "label_count frappe/frappe critical",
+        "label_count frappe/frappe High Priority",
+        "label_count frappe/frappe Low priority",
+        "label_count frappe/frappe Medium priority",
+        "label_count frappe/frappe urgent",
+        "issues_sample frappe/frappe",
+        "label_count vitejs/vite enhancement",
+        "label_count vitejs/vite documentation",
+        "label_count vitejs/vite clarity: high",
+        "label_count vitejs/vite clarity: low",
+        "label_count vitejs/vite clarity: medium",
+        "label_count vitejs/vite p1-chore",
+        "label_count vitejs/vite p2-edge-case",
+        "label_count vitejs/vite p2-nice-to-have",
+        "label_count vitejs/vite p2-to-be-discussed",
+        "label_count vitejs/vite p3-downstream-blocker",
+        "label_count vitejs/vite p3-minor-bug",
+        "label_count vitejs/vite p3-significant",
+        "label_count vitejs/vite p4-important",
+        "label_count vitejs/vite p5-urgent",
+        "label_count vitejs/vite duplicate",
+        "class_latest frappe/erpnext Bug",
+        "class_latest frappe/erpnext Feature Request",
+        "class_latest frappe/erpnext Documentation",
+        "class_latest frappe/erpnext Question/Support",
+        "class_latest frappe/helpdesk Bug",
+        "class_latest frappe/helpdesk Feature Request",
+        "class_latest frappe/helpdesk Documentation",
+        "class_latest frappe/helpdesk Question/Support",
+        "class_latest frappe/frappe Bug",
+        "class_latest frappe/frappe Feature Request",
+        "class_latest frappe/frappe Documentation"
+      ]
+    },
+    {
+      "stage": "after label inventory of fastapi/fastapi",
+      "planned_calls": 77,
+      "remaining_budget": 4,
+      "calls_used_so_far": 31,
+      "will_not_fit": 73,
+      "tasks": [
+        "labels scikit-learn/scikit-learn",
+        "strict_class vitejs/vite Feature Request",
+        "strict_class vitejs/vite Documentation",
+        "strict_class fastapi/fastapi Bug",
+        "strict_class fastapi/fastapi Feature Request",
+        "strict_class fastapi/fastapi Documentation",
+        "strict_class fastapi/fastapi Question/Support",
+        "repo_total vitejs/vite",
+        "repo_total scikit-learn/scikit-learn",
+        "repo_total fastapi/fastapi",
+        "label_count frappe/erpnext bug",
+        "label_count frappe/erpnext Enhancement",
+        "label_count frappe/erpnext feature-request",
+        "label_count frappe/erpnext documentation",
+        "label_count frappe/erpnext question",
+        "label_count frappe/erpnext support",
+        "label_count frappe/erpnext critical",
+        "label_count frappe/erpnext High Priority",
+        "label_count frappe/erpnext Low Priority",
+        "label_count frappe/erpnext Medium Priority",
+        "label_count frappe/erpnext duplicate",
+        "label_count frappe/helpdesk bug",
+        "label_count frappe/helpdesk enhancement",
+        "label_count frappe/helpdesk feature",
+        "label_count frappe/helpdesk documentation",
+        "label_count frappe/helpdesk question",
+        "label_count frappe/helpdesk high priority",
+        "label_count frappe/helpdesk low priority",
+        "label_count frappe/helpdesk priority",
+        "label_count frappe/helpdesk urgent",
+        "label_count frappe/helpdesk duplicate",
+        "label_count frappe/frappe bug",
+        "label_count frappe/frappe feature-request",
+        "label_count frappe/frappe documentation",
+        "label_count frappe/frappe complexity: high",
+        "label_count frappe/frappe critical",
+        "label_count frappe/frappe High Priority",
+        "label_count frappe/frappe Low priority",
+        "label_count frappe/frappe Medium priority",
+        "label_count frappe/frappe urgent",
+        "issues_sample frappe/frappe",
+        "label_count vitejs/vite enhancement",
+        "label_count vitejs/vite documentation",
+        "label_count vitejs/vite clarity: high",
+        "label_count vitejs/vite clarity: low",
+        "label_count vitejs/vite clarity: medium",
+        "label_count vitejs/vite p1-chore",
+        "label_count vitejs/vite p2-edge-case",
+        "label_count vitejs/vite p2-nice-to-have",
+        "label_count vitejs/vite p2-to-be-discussed",
+        "label_count vitejs/vite p3-downstream-blocker",
+        "label_count vitejs/vite p3-minor-bug",
+        "label_count vitejs/vite p3-significant",
+        "label_count vitejs/vite p4-important",
+        "label_count vitejs/vite p5-urgent",
+        "label_count vitejs/vite duplicate",
+        "label_count fastapi/fastapi bug",
+        "label_count fastapi/fastapi enhancement",
+        "label_count fastapi/fastapi feature",
+        "label_count fastapi/fastapi docs",
+        "label_count fastapi/fastapi question",
+        "label_count fastapi/fastapi p1",
+        "label_count fastapi/fastapi p2",
+        "label_count fastapi/fastapi p3",
+        "label_count fastapi/fastapi p4",
+        "label_count fastapi/fastapi duplicate",
+        "class_latest frappe/erpnext Bug",
+        "class_latest frappe/erpnext Feature Request",
+        "class_latest frappe/erpnext Documentation",
+        "class_latest frappe/erpnext Question/Support",
+        "class_latest frappe/helpdesk Bug",
+        "class_latest frappe/helpdesk Feature Request",
+        "class_latest frappe/helpdesk Documentation",
+        "class_latest frappe/helpdesk Question/Support",
+        "class_latest frappe/frappe Bug",
+        "class_latest frappe/frappe Feature Request",
+        "class_latest frappe/frappe Documentation"
+      ]
+    },
+    {
+      "stage": "after label inventory of scikit-learn/scikit-learn",
+      "planned_calls": 88,
+      "remaining_budget": 3,
+      "calls_used_so_far": 32,
+      "will_not_fit": 85,
+      "tasks": [
+        "strict_class vitejs/vite Feature Request",
+        "strict_class vitejs/vite Documentation",
+        "strict_class fastapi/fastapi Bug",
+        "strict_class fastapi/fastapi Feature Request",
+        "strict_class fastapi/fastapi Documentation",
+        "strict_class fastapi/fastapi Question/Support",
+        "strict_class scikit-learn/scikit-learn Bug",
+        "strict_class scikit-learn/scikit-learn Feature Request",
+        "strict_class scikit-learn/scikit-learn Documentation",
+        "strict_class scikit-learn/scikit-learn Question/Support",
+        "repo_total vitejs/vite",
+        "repo_total scikit-learn/scikit-learn",
+        "repo_total fastapi/fastapi",
+        "label_count frappe/erpnext bug",
+        "label_count frappe/erpnext Enhancement",
+        "label_count frappe/erpnext feature-request",
+        "label_count frappe/erpnext documentation",
+        "label_count frappe/erpnext question",
+        "label_count frappe/erpnext support",
+        "label_count frappe/erpnext critical",
+        "label_count frappe/erpnext High Priority",
+        "label_count frappe/erpnext Low Priority",
+        "label_count frappe/erpnext Medium Priority",
+        "label_count frappe/erpnext duplicate",
+        "label_count frappe/helpdesk bug",
+        "label_count frappe/helpdesk enhancement",
+        "label_count frappe/helpdesk feature",
+        "label_count frappe/helpdesk documentation",
+        "label_count frappe/helpdesk question",
+        "label_count frappe/helpdesk high priority",
+        "label_count frappe/helpdesk low priority",
+        "label_count frappe/helpdesk priority",
+        "label_count frappe/helpdesk urgent",
+        "label_count frappe/helpdesk duplicate",
+        "label_count frappe/frappe bug",
+        "label_count frappe/frappe feature-request",
+        "label_count frappe/frappe documentation",
+        "label_count frappe/frappe complexity: high",
+        "label_count frappe/frappe critical",
+        "label_count frappe/frappe High Priority",
+        "label_count frappe/frappe Low priority",
+        "label_count frappe/frappe Medium priority",
+        "label_count frappe/frappe urgent",
+        "issues_sample frappe/frappe",
+        "label_count vitejs/vite enhancement",
+        "label_count vitejs/vite documentation",
+        "label_count vitejs/vite clarity: high",
+        "label_count vitejs/vite clarity: low",
+        "label_count vitejs/vite clarity: medium",
+        "label_count vitejs/vite p1-chore",
+        "label_count vitejs/vite p2-edge-case",
+        "label_count vitejs/vite p2-nice-to-have",
+        "label_count vitejs/vite p2-to-be-discussed",
+        "label_count vitejs/vite p3-downstream-blocker",
+        "label_count vitejs/vite p3-minor-bug",
+        "label_count vitejs/vite p3-significant",
+        "label_count vitejs/vite p4-important",
+        "label_count vitejs/vite p5-urgent",
+        "label_count vitejs/vite duplicate",
+        "label_count fastapi/fastapi bug",
+        "label_count fastapi/fastapi enhancement",
+        "label_count fastapi/fastapi feature",
+        "label_count fastapi/fastapi docs",
+        "label_count fastapi/fastapi question",
+        "label_count fastapi/fastapi p1",
+        "label_count fastapi/fastapi p2",
+        "label_count fastapi/fastapi p3",
+        "label_count fastapi/fastapi p4",
+        "label_count fastapi/fastapi duplicate",
+        "label_count scikit-learn/scikit-learn Bug",
+        "label_count scikit-learn/scikit-learn Enhancement",
+        "label_count scikit-learn/scikit-learn New Feature",
+        "label_count scikit-learn/scikit-learn Documentation",
+        "label_count scikit-learn/scikit-learn Question",
+        "label_count scikit-learn/scikit-learn Blocker",
+        "label_count scikit-learn/scikit-learn High Priority",
+        "label_count scikit-learn/scikit-learn Low Priority",
+        "class_latest frappe/erpnext Bug",
+        "class_latest frappe/erpnext Feature Request",
+        "class_latest frappe/erpnext Documentation",
+        "class_latest frappe/erpnext Question/Support",
+        "class_latest frappe/helpdesk Bug",
+        "class_latest frappe/helpdesk Feature Request",
+        "class_latest frappe/helpdesk Documentation",
+        "class_latest frappe/helpdesk Question/Support",
+        "class_latest frappe/frappe Bug",
+        "class_latest frappe/frappe Feature Request",
+        "class_latest frappe/frappe Documentation"
+      ]
+    }
+  ],
+  "incomplete_checks": [
+    {
+      "task": "strict_class fastapi/fastapi Feature Request",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "strict_class fastapi/fastapi Documentation",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "strict_class fastapi/fastapi Question/Support",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "strict_class scikit-learn/scikit-learn Bug",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "strict_class scikit-learn/scikit-learn Feature Request",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "strict_class scikit-learn/scikit-learn Documentation",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "strict_class scikit-learn/scikit-learn Question/Support",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "repo_total vitejs/vite",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "repo_total scikit-learn/scikit-learn",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "repo_total fastapi/fastapi",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/erpnext bug",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/erpnext Enhancement",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/erpnext feature-request",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/erpnext documentation",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/erpnext question",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/erpnext support",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/erpnext critical",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/erpnext High Priority",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/erpnext Low Priority",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/erpnext Medium Priority",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/erpnext duplicate",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/helpdesk bug",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/helpdesk enhancement",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/helpdesk feature",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/helpdesk documentation",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/helpdesk question",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/helpdesk high priority",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/helpdesk low priority",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/helpdesk priority",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/helpdesk urgent",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/helpdesk duplicate",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/frappe bug",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/frappe feature-request",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/frappe documentation",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/frappe complexity: high",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/frappe critical",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/frappe High Priority",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/frappe Low priority",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/frappe Medium priority",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count frappe/frappe urgent",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "issues_sample frappe/frappe",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count vitejs/vite enhancement",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count vitejs/vite documentation",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count vitejs/vite clarity: high",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count vitejs/vite clarity: low",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count vitejs/vite clarity: medium",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count vitejs/vite p1-chore",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count vitejs/vite p2-edge-case",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count vitejs/vite p2-nice-to-have",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count vitejs/vite p2-to-be-discussed",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count vitejs/vite p3-downstream-blocker",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count vitejs/vite p3-minor-bug",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count vitejs/vite p3-significant",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count vitejs/vite p4-important",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count vitejs/vite p5-urgent",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count vitejs/vite duplicate",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count fastapi/fastapi bug",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count fastapi/fastapi enhancement",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count fastapi/fastapi feature",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count fastapi/fastapi docs",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count fastapi/fastapi question",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count fastapi/fastapi p1",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count fastapi/fastapi p2",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count fastapi/fastapi p3",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count fastapi/fastapi p4",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count fastapi/fastapi duplicate",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count scikit-learn/scikit-learn Bug",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count scikit-learn/scikit-learn Enhancement",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count scikit-learn/scikit-learn New Feature",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count scikit-learn/scikit-learn Documentation",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count scikit-learn/scikit-learn Question",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count scikit-learn/scikit-learn Blocker",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count scikit-learn/scikit-learn High Priority",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "label_count scikit-learn/scikit-learn Low Priority",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "class_latest frappe/erpnext Bug",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "class_latest frappe/erpnext Feature Request",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "class_latest frappe/erpnext Documentation",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "class_latest frappe/erpnext Question/Support",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "class_latest frappe/helpdesk Bug",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "class_latest frappe/helpdesk Feature Request",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "class_latest frappe/helpdesk Documentation",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "class_latest frappe/helpdesk Question/Support",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "class_latest frappe/frappe Bug",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "class_latest frappe/frappe Feature Request",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "class_latest frappe/frappe Documentation",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "class_latest vitejs/vite Feature Request",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "class_latest vitejs/vite Documentation",
+      "status": "not executed (budget)"
+    },
+    {
+      "task": "class_latest fastapi/fastapi Bug",
+      "status": "not executed (budget)"
+    }
+  ],
+  "call_log": [
+    {
+      "n": 4,
+      "url": "https://api.github.com/repos/frappe/erpnext/labels?per_page=100&page=1",
+      "status": 200,
+      "X-RateLimit-Resource": "core",
+      "X-RateLimit-Remaining": "4861",
+      "X-RateLimit-Reset": "1797280122"
+    },
+    {
+      "n": 5,
+      "url": "https://api.github.com/repos/frappe/erpnext/labels?per_page=100&page=2",
+      "status": 200,
+      "X-RateLimit-Resource": "core",
+      "X-RateLimit-Remaining": "4860",
+      "X-RateLimit-Reset": "1797280122"
+    },
+    {
+      "n": 6,
+      "url": "https://api.github.com/repos/frappe/erpnext/labels?per_page=100&page=3",
+      "status": 200,
+      "X-RateLimit-Resource": "core",
+      "X-RateLimit-Remaining": "4859",
+      "X-RateLimit-Reset": "1797280122"
+    },
+    {
+      "n": 7,
+      "url": "https://api.github.com/repos/frappe/erpnext/issues?state=all&sort=created&direction=desc&per_page=100",
+      "status": 200,
+      "X-RateLimit-Resource": "core",
+      "X-RateLimit-Remaining": "4992",
+      "X-RateLimit-Reset": "1797280160"
+    },
+    {
+      "n": 8,
+      "url": "https://api.github.com/repos/frappe/erpnext/contents/.github/ISSUE_TEMPLATE",
+      "status": 200,
+      "X-RateLimit-Resource": "core",
+      "X-RateLimit-Remaining": "4858",
+      "X-RateLimit-Reset": "1797280122"
+    },
+    {
+      "n": 9,
+      "url": "https://api.github.com/repos/frappe/erpnext/contents/.github/ISSUE_TEMPLATE/bug_report.yaml",
+      "status": 200,
+      "X-RateLimit-Resource": "core",
+      "X-RateLimit-Remaining": "4857",
+      "X-RateLimit-Reset": "1797280122"
+    },
+    {
+      "n": 10,
+      "url": "https://api.github.com/repos/frappe/erpnext/contents/.github/ISSUE_TEMPLATE/config.yml",
+      "status": 200,
+      "X-RateLimit-Resource": "core",
+      "X-RateLimit-Remaining": "4856",
+      "X-RateLimit-Reset": "1797280122"
+    },
+    {
+      "n": 11,
+      "url": "https://api.github.com/repos/frappe/erpnext/contents/.github/ISSUE_TEMPLATE/feature_request.md",
+      "status": 200,
+      "X-RateLimit-Resource": "core",
+      "X-RateLimit-Remaining": "4855",
+      "X-RateLimit-Reset": "1797280122"
+    },
+    {
+      "n": 12,
+      "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue&sort=created&order=asc&per_page=1",
+      "status": 200,
+      "X-RateLimit-Resource": "search",
+      "X-RateLimit-Remaining": "29",
+      "X-RateLimit-Reset": "1797278417"
+    },
+    {
+      "n": 13,
+      "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22bug%22+-label%3A%22Enhancement%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22&sort=created&order=asc&per_page=1",
+      "status": 200,
+      "X-RateLimit-Resource": "search",
+      "X-RateLimit-Remaining": "28",
+      "X-RateLimit-Reset": "1797278417"
+    },
+    {
+      "n": 14,
+      "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22Enhancement%22%2C%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22&sort=created&order=asc&per_page=1",
+      "status": 200,
+      "X-RateLimit-Resource": "search",
+      "X-RateLimit-Remaining": "27",
+      "X-RateLimit-Reset": "1797278417"
+    },
+    {
+      "n": 15,
+      "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22documentation%22+-label%3A%22bug%22+-label%3A%22Enhancement%22+-label%3A%22feature-request%22+-label%3A%22question%22+-label%3A%22support%22&sort=created&order=asc&per_page=1",
+      "status": 200,
+      "X-RateLimit-Resource": "search",
+      "X-RateLimit-Remaining": "26",
+      "X-RateLimit-Reset": "1797278417"
+    },
+    {
+      "n": 16,
+      "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22question%22%2C%22support%22+-label%3A%22bug%22+-label%3A%22Enhancement%22+-label%3A%22feature-request%22+-label%3A%22documentation%22&sort=created&order=asc&per_page=1",
+      "status": 200,
+      "X-RateLimit-Resource": "search",
+      "X-RateLimit-Remaining": "25",
+      "X-RateLimit-Reset": "1797278417"
+    },
+    {
+      "n": 17,
+      "url": "https://api.github.com/repos/frappe/frappe/labels?per_page=100&page=1",
+      "status": 200,
+      "X-RateLimit-Resource": "core",
+      "X-RateLimit-Remaining": "4854",
+      "X-RateLimit-Reset": "1797280122"
+    },
+    {
+      "n": 18,
+      "url": "https://api.github.com/repos/frappe/helpdesk/labels?per_page=100&page=1",
+      "status": 200,
+      "X-RateLimit-Resource": "core",
+      "X-RateLimit-Remaining": "4853",
+      "X-RateLimit-Reset": "1797280122"
+    },
+    {
+      "n": 19,
+      "url": "https://api.github.com/repos/frappe/frappe/labels?per_page=100&page=2",
+      "status": 200,
+      "X-RateLimit-Resource": "core",
+      "X-RateLimit-Remaining": "4852",
+      "X-RateLimit-Reset": "1797280122"
+    },
+    {
+      "n": 20,
+      "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue&sort=created&order=asc&per_page=1",
+      "status": 200,
+      "X-RateLimit-Resource": "search",
+      "X-RateLimit-Remaining": "24",
+      "X-RateLimit-Reset": "1797278417"
+    },
+    {
+      "n": 21,
+      "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Fhelpdesk+is%3Aissue&sort=created&order=asc&per_page=1",
+      "status": 200,
+      "X-RateLimit-Resource": "search",
+      "X-RateLimit-Remaining": "23",
+      "X-RateLimit-Reset": "1797278417"
+    },
+    {
+      "n": 22,
+      "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Fhelpdesk+is%3Aissue+label%3A%22bug%22+-label%3A%22enhancement%22+-label%3A%22feature%22+-label%3A%22documentation%22+-label%3A%22question%22&sort=created&order=asc&per_page=1",
+      "status": 200,
+      "X-RateLimit-Resource": "search",
+      "X-RateLimit-Remaining": "22",
+      "X-RateLimit-Reset": "1797278417"
+    },
+    {
+      "n": 23,
+      "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Fhelpdesk+is%3Aissue+label%3A%22enhancement%22%2C%22feature%22+-label%3A%22bug%22+-label%3A%22documentation%22+-label%3A%22question%22&sort=created&order=asc&per_page=1",
+      "status": 200,
+      "X-RateLimit-Resource": "search",
+      "X-RateLimit-Remaining": "21",
+      "X-RateLimit-Reset": "1797278417"
+    },
+    {
+      "n": 24,
+      "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Fhelpdesk+is%3Aissue+label%3A%22documentation%22+-label%3A%22bug%22+-label%3A%22enhancement%22+-label%3A%22feature%22+-label%3A%22question%22&sort=created&order=asc&per_page=1",
+      "status": 200,
+      "X-RateLimit-Resource": "search",
+      "X-RateLimit-Remaining": "20",
+      "X-RateLimit-Reset": "1797278417"
+    },
+    {
+      "n": 25,
+      "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Fhelpdesk+is%3Aissue+label%3A%22question%22+-label%3A%22bug%22+-label%3A%22enhancement%22+-label%3A%22feature%22+-label%3A%22documentation%22&sort=created&order=asc&per_page=1",
+      "status": 200,
+      "X-RateLimit-Resource": "search",
+      "X-RateLimit-Remaining": "19",
+      "X-RateLimit-Reset": "1797278417"
+    },
+    {
+      "n": 26,
+      "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22bug%22+-label%3A%22feature-request%22+-label%3A%22documentation%22&sort=created&order=asc&per_page=1",
+      "status": 200,
+      "X-RateLimit-Resource": "search",
+      "X-RateLimit-Remaining": "18",
+      "X-RateLimit-Reset": "1797278417"
+    },
+    {
+      "n": 27,
+      "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22&sort=created&order=asc&per_page=1",
+      "status": 200,
+      "X-RateLimit-Resource": "search",
+      "X-RateLimit-Remaining": "17",
+      "X-RateLimit-Reset": "1797278417"
+    },
+    {
+      "n": 28,
+      "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22documentation%22+-label%3A%22bug%22+-label%3A%22feature-request%22&sort=created&order=asc&per_page=1",
+      "status": 200,
+      "X-RateLimit-Resource": "search",
+      "X-RateLimit-Remaining": "16",
+      "X-RateLimit-Reset": "1797278417"
+    },
+    {
+      "n": 29,
+      "url": "https://api.github.com/repos/vitejs/vite/labels?per_page=100&page=1",
+      "status": 200,
+      "X-RateLimit-Resource": "core",
+      "X-RateLimit-Remaining": "4851",
+      "X-RateLimit-Reset": "1797280122"
+    },
+    {
+      "n": 30,
+      "url": "https://api.github.com/repos/scikit-learn/scikit-learn/labels?per_page=100&page=1",
+      "status": 200,
+      "X-RateLimit-Resource": "core",
+      "X-RateLimit-Remaining": "4850",
+      "X-RateLimit-Reset": "1797280122"
+    },
+    {
+      "n": 31,
+      "url": "https://api.github.com/repos/fastapi/fastapi/labels?per_page=100&page=1",
+      "status": 200,
+      "X-RateLimit-Resource": "core",
+      "X-RateLimit-Remaining": "4849",
+      "X-RateLimit-Reset": "1797280122"
+    },
+    {
+      "n": 32,
+      "url": "https://api.github.com/repos/scikit-learn/scikit-learn/labels?per_page=100&page=2",
+      "status": 200,
+      "X-RateLimit-Resource": "core",
+      "X-RateLimit-Remaining": "4848",
+      "X-RateLimit-Reset": "1797280122"
+    },
+    {
+      "n": 33,
+      "url": "https://api.github.com/search/issues?q=repo%3Avitejs%2Fvite+is%3Aissue+label%3A%22enhancement%22+-label%3A%22documentation%22&sort=created&order=asc&per_page=1",
+      "status": 200,
+      "X-RateLimit-Resource": "search",
+      "X-RateLimit-Remaining": "15",
+      "X-RateLimit-Reset": "1797278417"
+    },
+    {
+      "n": 34,
+      "url": "https://api.github.com/search/issues?q=repo%3Avitejs%2Fvite+is%3Aissue+label%3A%22documentation%22+-label%3A%22enhancement%22&sort=created&order=asc&per_page=1",
+      "status": 200,
+      "X-RateLimit-Resource": "search",
+      "X-RateLimit-Remaining": "14",
+      "X-RateLimit-Reset": "1797278417"
+    },
+    {
+      "n": 35,
+      "url": "https://api.github.com/search/issues?q=repo%3Afastapi%2Ffastapi+is%3Aissue+label%3A%22bug%22+-label%3A%22enhancement%22+-label%3A%22feature%22+-label%3A%22docs%22+-label%3A%22question%22&sort=created&order=asc&per_page=1",
+      "status": 200,
+      "X-RateLimit-Resource": "search",
+      "X-RateLimit-Remaining": "13",
+      "X-RateLimit-Reset": "1797278417"
+    }
+  ]
+}
