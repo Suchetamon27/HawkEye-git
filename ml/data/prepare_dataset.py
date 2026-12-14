@@ -57,7 +57,7 @@ TITLE_PREFIX = re.compile(
     re.I,
 )
 TOKEN = re.compile(r"[^\W\d_]\w+")
-FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
+FENCE = re.compile(r"^\s*(?:[-*+]\s+|\d+[.)]\s+)?(`{3,}|~{3,})")
 
 
 def norm_line(line: str) -> str:
