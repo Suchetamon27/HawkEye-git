@@ -94,6 +94,13 @@ def test_code_fence_lines_are_kept_verbatim():
     assert stats["headings"] == 1
 
 
+def test_nested_fence_closes_only_on_matching_marker():
+    body = "````md\n```python\n# comment\n```\n# still code\n````\n# Heading"
+    lines, stats = p.structural_clean(body)
+    assert [x for x, c in lines if c] == ["````md", "```python", "# comment", "```", "# still code", "````"]
+    assert stats["headings"] == 1
+
+
 def test_enforce_cap_keeps_time_spread():
     rows = [{"repo": "r", "target": "Bug", "number": i, "created_at": f"2020-01-{i + 1:02d}", "excluded": None} for i in range(10)]
     rows.append({"repo": "r", "target": "Bug", "number": 99, "created_at": "2020-02-01", "excluded": "bot_author"})

@@ -57,7 +57,7 @@ TITLE_PREFIX = re.compile(
     re.I,
 )
 TOKEN = re.compile(r"[^\W\d_]\w+")
-FENCE = re.compile(r"^\s*(```|~~~)")
+FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
 
 
 def norm_line(line: str) -> str:
@@ -84,12 +84,15 @@ def structural_clean(body: str) -> tuple[list[tuple[str, bool]], Counter]:
     stats["html_comments"] += n_comments
     text = HTML_COMMENT.sub("", text)
     kept: list[tuple[str, bool]] = []
-    in_code = False
+    fence = ""
     for line in text.replace("\r\n", "\n").split("\n"):
-        if FENCE.match(line):
-            in_code = not in_code
+        m = FENCE.match(line)
+        if fence:
             kept.append((line, True))
-        elif in_code:
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence) and not line[m.end():].strip():
+                fence = ""
+        elif m:
+            fence = m.group(1)
             kept.append((line, True))
         elif HEADING_LINE.match(line):
             stats["headings"] += 1
