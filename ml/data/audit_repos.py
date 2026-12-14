@@ -5,7 +5,7 @@ counted against a hard cap; the full plan is printed before execution and any
 planned call that would exceed the cap is recorded as ``not executed (budget)``.
 
 Usage:
-    python ml/data/audit_repos.py --max-calls 35 --pre-used 0
+    python ml/data/audit_repos.py --max-calls 150
 """
 
 from __future__ import annotations
@@ -28,14 +28,18 @@ from typing import Any, Callable
 API = "https://api.github.com"
 PRIMARY = "frappe/erpnext"
 SUPPLEMENTS = ["frappe/frappe", "frappe/helpdesk"]
-FALLBACKS = ["vitejs/vite", "scikit-learn/scikit-learn", "fastapi/fastapi"]
+FALLBACKS = ["vitejs/vite", "scikit-learn/scikit-learn", "fastapi/fastapi", "pandas-dev/pandas"]
 CLASSES = ["Bug", "Feature Request", "Documentation", "Question/Support"]
 FALLBACK_MIN_UNIQUE = 100
 SPLIT = (0.70, 0.15, 0.15)
 MIN_PER_CLASS_PER_EVAL_SPLIT = 30
 SHORT_BODY_CHARS = 50
 CORE_MIN_REMAINING = 10
-SEARCH_MIN_REMAINING = 2
+SEARCH_MIN_REMAINING = 10
+SEARCH_GAP_AUTH = 3.0  # 20 req/min, leaving >= 10 of the 30/min authenticated Search quota
+SEARCH_GAP_ANON = 6.5
+MAX_RATE_WAIT = 90.0
+SAMPLE_EXAMPLES = 15
 TEMPLATE_DIR = ".github/ISSUE_TEMPLATE"
 
 _PREFIX = r"(?:(?:type|kind|t|category|issue[ _-]?type)\s*[:/_-]\s*)?"
@@ -59,6 +63,8 @@ PRIORITY = re.compile(
 DUPLICATE = re.compile(r"duplicate|\bdupe?\b", re.I)
 ISSUE_REF = re.compile(r"(?<![\w/])#\d+\b")
 DUP_REF = re.compile(r"duplicate\s+of\s+(?:\S+)?#\d+", re.I)
+CLOSES_REF = re.compile(r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+(?:\S+)?#\d+", re.I)
+HEADING = re.compile(r"^#{1,6}\s+(.+?)\s*$", re.M)
 
 
 def normalise(label: str) -> str:
@@ -185,7 +191,9 @@ def sample_quality(items: list[dict[str, Any]]) -> dict[str, Any]:
     zero_labels = sum(1 for i in issues if not i.get("labels"))
     label_counts: dict[str, int] = {}
     strict_counts = {c: 0 for c in CLASSES}
-    unmappable = conflicts = dup_labelled = ref_any = dup_phrase = 0
+    unmappable = conflicts = dup_labelled = ref_any = dup_phrase = closes_phrase = 0
+    non_taxonomy_only = with_heading = 0
+    headings: dict[str, int] = {}
     for i in issues:
         names = [lab["name"] for lab in i.get("labels", [])]
         for name in names:
@@ -204,6 +212,17 @@ def sample_quality(items: list[dict[str, Any]]) -> dict[str, Any]:
             ref_any += 1
         if DUP_REF.search(text):
             dup_phrase += 1
+        if CLOSES_REF.search(text):
+            closes_phrase += 1
+        if names:
+            lc = classify_labels([{"name": x} for x in names])
+            if len(lc["excluded_other"]) == len(names):
+                non_taxonomy_only += 1
+        found = set(HEADING.findall(i.get("body") or ""))
+        if found:
+            with_heading += 1
+        for h in found:
+            headings[h] = headings.get(h, 0) + 1
     created = sorted(i["created_at"] for i in issues)
     return {
         "items_in_page": len(items),
@@ -223,6 +242,14 @@ def sample_quality(items: list[dict[str, Any]]) -> dict[str, Any]:
         "duplicate_labelled": dup_labelled,
         "issue_reference_hash_number": ref_any,
         "duplicate_of_phrase": dup_phrase,
+        "closes_fixes_resolves_ref": closes_phrase,
+        "labels_all_non_taxonomy": non_taxonomy_only,
+        "labels_all_non_taxonomy_pct": pct(non_taxonomy_only),
+        "body_has_markdown_heading": with_heading,
+        "body_has_markdown_heading_pct": pct(with_heading),
+        "top_body_headings": dict(sorted(headings.items(), key=lambda kv: -kv[1])[:15]),
+        "examples": [{"number": i["number"], "created_at": i["created_at"], "title": i.get("title"),
+                      "labels": [lab["name"] for lab in i.get("labels", [])]} for i in issues[:SAMPLE_EXAMPLES]],
         "created_at_min": created[0] if created else None,
         "created_at_max": created[-1] if created else None,
         "issue_numbers": [i["number"] for i in issues],
@@ -246,8 +273,12 @@ class Client:
     sleep: Callable[[float], None] = time.sleep
     used: int = 0
     log: list[dict[str, Any]] = field(default_factory=list)
+    clock: Callable[[], float] = time.time
     _last_search: float = 0.0
     halt: str | None = None
+    search_remaining: int | None = None
+    search_reset: int | None = None
+    retries: int = 0
 
     @property
     def total_used(self) -> int:
@@ -258,15 +289,49 @@ class Client:
         return self.max_calls - self.total_used
 
     def get(self, path: str, params: dict[str, Any] | None = None, search: bool = False) -> tuple[int, Any, dict[str, str]]:
-        if self.halt:
-            raise RateLimitLow(self.halt)
-        if self.remaining_budget < 1:
-            raise BudgetExhausted
-        if search:
-            gap = 2.2 if self.token else 6.5
-            wait = self._last_search + gap - time.monotonic()
+        for attempt in (0, 1):
+            if self.halt:
+                raise RateLimitLow(self.halt)
+            if self.remaining_budget < 1:
+                raise BudgetExhausted
+            if search:
+                self._pace_search()
+            status, data, headers = self._request(path, params, search)
+            wait = self._retry_wait(status, headers)
+            if wait is None or attempt == 1:
+                return status, data, headers
+            if wait > MAX_RATE_WAIT:
+                self.halt = f"HTTP {status} rate limited; retry wait {wait:.0f}s > {MAX_RATE_WAIT:.0f}s"
+                return status, data, headers
+            print(f"  HTTP {status} rate limited; sleeping {wait:.0f}s then retrying once")
+            self.retries += 1
+            self.sleep(wait)
+        raise AssertionError("unreachable")
+
+    def _pace_search(self) -> None:
+        gap = SEARCH_GAP_AUTH if self.token else SEARCH_GAP_ANON
+        wait = self._last_search + gap - time.monotonic()
+        if wait > 0:
+            self.sleep(wait)
+        if self.search_remaining is not None and self.search_remaining < SEARCH_MIN_REMAINING:
+            wait = (self.search_reset or 0) - self.clock() + 1
+            if wait > MAX_RATE_WAIT:
+                raise RateLimitLow(f"search remaining {self.search_remaining} < {SEARCH_MIN_REMAINING}; reset in {wait:.0f}s")
             if wait > 0:
+                print(f"  search remaining {self.search_remaining} < {SEARCH_MIN_REMAINING}; sleeping {wait:.0f}s to reset")
                 self.sleep(wait)
+            self.search_remaining = None
+
+    def _retry_wait(self, status: int, headers: dict[str, str]) -> float | None:
+        if status not in (403, 429):
+            return None
+        if headers.get("retry-after"):
+            return float(headers["retry-after"]) + 1
+        if headers.get("x-ratelimit-remaining") == "0" and headers.get("x-ratelimit-reset"):
+            return max(0.0, int(headers["x-ratelimit-reset"]) - self.clock()) + 1
+        return None
+
+    def _request(self, path: str, params: dict[str, Any] | None, search: bool) -> tuple[int, Any, dict[str, str]]:
         url = API + path + ("?" + urllib.parse.urlencode(params) if params else "")
         req = urllib.request.Request(url)
         req.add_header("Accept", "application/vnd.github+json")
@@ -291,9 +356,11 @@ class Client:
         except json.JSONDecodeError:
             data = None
         remaining = rl["X-RateLimit-Remaining"]
-        floor = SEARCH_MIN_REMAINING if search else CORE_MIN_REMAINING
-        if remaining is not None and int(remaining) < floor:
-            self.halt = f"{rl['X-RateLimit-Resource']} remaining {remaining} < {floor}"
+        if search:
+            self.search_remaining = None if remaining is None else int(remaining)
+            self.search_reset = None if rl["X-RateLimit-Reset"] is None else int(rl["X-RateLimit-Reset"])
+        elif remaining is not None and int(remaining) < CORE_MIN_REMAINING and rl["X-RateLimit-Resource"] != "search":
+            self.halt = f"{rl['X-RateLimit-Resource']} remaining {remaining} < {CORE_MIN_REMAINING}"
         return status, data, headers
 
 
@@ -324,6 +391,14 @@ class Audit:
         self.plans: list[dict[str, Any]] = []
         self.stop_reason: str | None = None
         self.fallback: dict[str, Any] = {"triggered": None, "reason": None}
+        self.preflight_info: dict[str, Any] | None = None
+
+    def tier(self, repo: str) -> dict[str, int]:
+        if repo == self.primary:
+            return {"strict": 21, "label": 22, "priority_label": 22, "phrase": 23, "latest": 24}
+        if repo in self.trio:
+            return {"strict": 32, "label": 33, "priority_label": 33, "phrase": 34, "latest": 35}
+        return {"strict": 41, "label": 45, "priority_label": 70, "phrase": 46, "latest": 44}
 
     def add(self, priority: int, kind: str, repo: str, **params: Any) -> None:
         self.seq += 1
@@ -333,7 +408,8 @@ class Audit:
         return self.repos.setdefault(
             name,
             {"labels": [], "label_classes": None, "total_non_pr_issues": None, "earliest_issue": None,
-             "strict_unique_per_class": {}, "per_label_counts_overlapping": {}, "sample": None},
+             "strict_unique_per_class": {}, "per_label_counts_overlapping": {}, "duplicate_of_phrase_issues": None,
+             "sample": None},
         )
 
     def print_plan(self, stage: str) -> None:
@@ -350,15 +426,32 @@ class Audit:
             mark = "" if i < fits else "  [over budget]"
             print(f"  p{t.priority:<3} {t.describe()}{mark}")
 
+    def preflight(self) -> None:
+        print(f"PREFLIGHT: GITHUB_TOKEN present: {bool(self.c.token)}; hard cap {self.c.max_calls}; "
+              f"pre-used {self.c.pre_used}; budget remaining {self.c.remaining_budget}")
+        try:
+            status, data, _ = self.c.get("/rate_limit")
+        except (BudgetExhausted, RateLimitLow) as err:
+            self.preflight_info = {"error": repr(err)}
+            return
+        res = data.get("resources", {}) if status == 200 and isinstance(data, dict) else {}
+        self.preflight_info = {"status": status, **{k: {f: res.get(k, {}).get(f) for f in ("limit", "remaining", "reset")}
+                                                     for k in ("core", "search")}}
+        print(f"PREFLIGHT rate limits: {self.preflight_info}")
+
     def run(self) -> None:
+        self.preflight()
         self.add(10, "labels", self.primary, page=1)
         self.add(11, "issues_sample", self.primary)
         self.add(12, "template_dir", self.primary)
         self.add(20, "repo_total", self.primary)
-        for i, r in enumerate(self.trio[1:]):
+        self.add(self.tier(self.primary)["phrase"], "dup_phrase", self.primary)
+        for r in self.trio[1:]:
             self.add(30, "labels", r, page=1)
             self.add(31, "repo_total", r)
-        self.add(60, "issues_sample", self.trio[1] if len(self.trio) > 1 else self.primary)
+            self.add(self.tier(r)["phrase"], "dup_phrase", r)
+        if len(self.trio) > 1:
+            self.add(36, "issues_sample", self.trio[1])
         self.print_plan("initial (class/label probes added after label inventory)")
         while self.queue:
             self.queue.sort()
@@ -397,16 +490,16 @@ class Audit:
             self.add(t.priority, "labels", t.repo, page=t.params["page"] + 1)
             return
         r["label_classes"] = lc = classify_labels(r["labels"])
-        base = {self.primary: (21, 22)}.get(t.repo)
-        if base is None:
-            base = (32, 33) if t.repo in self.trio else (41, 70)
+        tier = self.tier(t.repo)
         for cls in CLASSES:
             if lc["strict"][cls]:
-                self.add(base[0], "strict_class", t.repo, cls=cls)
+                self.add(tier["strict"], "strict_class", t.repo, cls=cls)
             else:
                 r["strict_unique_per_class"][cls] = {"count": 0, "earliest": None, "note": "no strict label in repo; no call needed"}
-        for name in [n for c in CLASSES for n in lc["strict"][c]] + lc["priority_like"] + lc["duplicate_like"]:
-            self.add(base[1], "label_count", t.repo, label=name)
+        for name in [n for c in CLASSES for n in lc["strict"][c]] + lc["duplicate_like"]:
+            self.add(tier["label"], "label_count", t.repo, label=name)
+        for name in lc["priority_like"]:
+            self.add(tier["priority_label"], "label_count", t.repo, label=name)
         self.print_plan(f"after label inventory of {t.repo}")
 
     def do_repo_total(self, t: Task) -> None:
@@ -432,15 +525,25 @@ class Audit:
                                                  "earliest": data["items"][0]["created_at"] if data["items"] else None,
                                                  "incomplete_results": data.get("incomplete_results")}
             if data["items"]:
-                self.add(80, "class_latest", t.repo, cls=cls, q=q)
+                self.add(self.tier(t.repo)["latest"], "class_latest", t.repo, cls=cls, q=q)
         else:
             r["strict_unique_per_class"][cls] = {"count": None, "query": q, "error": status,
                                                  "message": (data or {}).get("message")}
 
     def do_class_latest(self, t: Task) -> None:
         status, data, _ = self.c.get("/search/issues", {"q": t.params["q"], "sort": "created", "order": "desc", "per_page": 1}, search=True)
+        entry = self.repo(t.repo)["strict_unique_per_class"][t.params["cls"]]
         if status == 200 and data["items"]:
-            self.repo(t.repo)["strict_unique_per_class"][t.params["cls"]]["latest"] = data["items"][0]["created_at"]
+            entry["latest"] = data["items"][0]["created_at"]
+        elif status != 200:
+            entry["latest_error"] = status
+
+    def do_dup_phrase(self, t: Task) -> None:
+        q = f'repo:{t.repo} is:issue "duplicate of"'
+        status, data, _ = self.c.get("/search/issues", {"q": q, "per_page": 1}, search=True)
+        self.repo(t.repo)["duplicate_of_phrase_issues"] = (
+            {"count": final_count(data), "query": q, "incomplete_results": data.get("incomplete_results")}
+            if status == 200 else {"count": None, "query": q, "error": status})
 
     def do_label_count(self, t: Task) -> None:
         q = label_query(t.repo, t.params["label"])
@@ -449,9 +552,11 @@ class Audit:
             final_count(data) if status == 200 else {"error": status})
 
     def do_issues_sample(self, t: Task) -> None:
-        params = {"state": "all", "sort": "created", "direction": "desc", "per_page": 100}
-        status, data, _ = self.c.get(f"/repos/{t.repo}/issues", params)
-        self.repo(t.repo)["sample"] = ({"params": params, **sample_quality(data)} if status == 200 else {"error": status})
+        params = {"q": f"repo:{t.repo} is:issue", "sort": "created", "order": "desc", "per_page": 100}
+        status, data, _ = self.c.get("/search/issues", params, search=True)
+        self.repo(t.repo)["sample"] = (
+            {"endpoint": "/search/issues", "params": params, "incomplete_results": data.get("incomplete_results"),
+             **sample_quality(data["items"])} if status == 200 else {"error": status})
 
     def do_template_dir(self, t: Task) -> None:
         status, data, _ = self.c.get(f"/repos/{t.repo}/contents/{TEMPLATE_DIR}")
@@ -507,6 +612,8 @@ class Audit:
             for r in self.fallbacks:
                 self.add(40, "labels", r, page=1)
                 self.add(42, "repo_total", r)
+                self.add(43, "issues_sample", r)
+                self.add(self.tier(r)["phrase"], "dup_phrase", r)
             self.print_plan("fallback triggered")
         else:
             self.fallback.update(triggered=False, reason="all classes >= threshold")
@@ -530,17 +637,32 @@ class Audit:
                        "which must be re-checked on the full chronological dump in Phase 1.")
         return out
 
+    def cross_class_coverage(self) -> dict[str, Any]:
+        need = -(-MIN_PER_CLASS_PER_EVAL_SPLIT * 100 // round(SPLIT[2] * 100))
+        out: dict[str, Any] = {"threshold_unique_strict": need, "repos": {}}
+        for name, r in self.repos.items():
+            counts = {c: r["strict_unique_per_class"].get(c, {}).get("count") for c in CLASSES}
+            out["repos"][name] = {
+                "counts": counts,
+                "classes_at_threshold": [c for c, v in counts.items() if v is not None and v >= need],
+                "classes_unknown": [c for c, v in counts.items() if v is None],
+            }
+        return out
+
     def summary(self) -> dict[str, Any]:
         return {
             "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "authenticated": bool(self.c.token),
+            "preflight": self.preflight_info,
             "budget": {"max_calls": self.c.max_calls, "pre_used_before_script": self.c.pre_used,
-                       "script_calls": self.c.used, "total_used": self.c.total_used, "stop_reason": self.stop_reason},
+                       "script_calls": self.c.used, "total_used": self.c.total_used, "rate_limit_retries": self.c.retries,
+                       "stop_reason": self.stop_reason},
             "strict_mapping_rules": {k: v.pattern for k, v in STRICT_PATTERNS.items()},
             "repos": self.repos,
             "templates": {"repo": self.primary, **self.templates},
             "fallback": self.fallback,
             "split_sufficiency": self.split_sufficiency(),
+            "cross_class_coverage": self.cross_class_coverage(),
             "plans": self.plans,
             "incomplete_checks": self.skipped,
             "call_log": self.c.log,
@@ -557,7 +679,6 @@ def main(argv: list[str] | None = None) -> int:
     cap = args.max_calls if args.max_calls is not None else (35 if token else 20)
     if cap < 0 or args.pre_used < 0:
         ap.error("--max-calls and --pre-used must be >= 0")
-    print(f"GITHUB_TOKEN present: {bool(token)}; hard cap {cap}; pre-used {args.pre_used}")
     audit = Audit(Client(max_calls=cap, pre_used=args.pre_used, token=token))
     audit.run()
     out = Path(args.out)

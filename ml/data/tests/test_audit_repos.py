@@ -96,7 +96,7 @@ def fake_opener(req):
     if "/labels" in url:
         return FakeResp([{"name": "bug"}, {"name": "enhancement"}, {"name": "documentation"}, {"name": "question"}])
     if "/search/issues" in url:
-        return FakeResp({"total_count": 7, "incomplete_results": False, "items": [{"created_at": "2020-01-01T00:00:00Z"}]})
+        return FakeResp({"total_count": 7, "incomplete_results": False, "items": [{"number": 1, "title": "t", "created_at": "2020-01-01T00:00:00Z"}]})
     if "/issues" in url:
         return FakeResp([])
     if url.endswith("ISSUE_TEMPLATE"):
@@ -129,6 +129,8 @@ def test_lowercase_headers_paginate_and_floor_keeps_result():
     pages = []
 
     def opener(req):
+        if "/rate_limit" in req.full_url:
+            return FakeResp({"resources": {"core": {"limit": 5000, "remaining": 4000, "reset": 0}}})
         resp = FakeResp([{"name": f"l{len(pages)}"}], link='<x>; rel="next"' if not pages else "")
         resp.headers = {k.lower(): v for k, v in resp.headers.items()}
         resp.headers["x-ratelimit-remaining"] = "5" if pages else "4000"
@@ -151,3 +153,73 @@ def test_incomplete_search_count_is_unknown():
 def test_max_calls_zero_makes_no_requests(tmp_path, monkeypatch):
     monkeypatch.setattr(a.urllib.request, "urlopen", lambda req: (_ for _ in ()).throw(AssertionError("called")))
     assert a.main(["--max-calls", "0", "--out", str(tmp_path / "s.json")]) == 0
+
+
+def test_preflight_and_sample_use_search_is_issue():
+    urls = []
+
+    def opener(req):
+        urls.append(req.full_url)
+        if "/rate_limit" in req.full_url:
+            return FakeResp({"resources": {"core": {"limit": 5000, "remaining": 4999, "reset": 1},
+                                           "search": {"limit": 30, "remaining": 30, "reset": 1}}})
+        if "/search/issues" in req.full_url and "per_page=100" in req.full_url:
+            return FakeResp({"total_count": 1, "incomplete_results": False, "items": [
+                {"number": 5, "created_at": "2024-01-01T00:00:00Z", "title": "Crash", "body": "### Steps\ncloses #4",
+                 "labels": [{"name": "accounts"}]}]})
+        return fake_opener(req)
+
+    audit = a.Audit(a.Client(max_calls=3, token="t", opener=opener, sleep=lambda s: None), supplements=[], fallbacks=[])
+    audit.run()
+    assert "/rate_limit" in urls[0]
+    assert audit.preflight_info["search"]["remaining"] == 30
+    sample = audit.repo(a.PRIMARY)["sample"]
+    assert sample["params"]["q"] == "repo:frappe/erpnext is:issue"
+    assert sample["params"]["order"] == "desc" and sample["params"]["per_page"] == 100
+    assert sample["examples"][0]["title"] == "Crash"
+    assert sample["body_has_markdown_heading"] == 1
+    assert sample["closes_fixes_resolves_ref"] == 1
+    assert sample["labels_all_non_taxonomy"] == 1
+
+
+class RateLimited(FakeResp):
+    def __init__(self, headers):
+        super().__init__({"message": "secondary rate limit"})
+        self.status = 403
+        self.headers = headers
+
+
+def test_retry_after_is_honoured_once():
+    slept, calls = [], []
+
+    def opener(req):
+        calls.append(1)
+        if len(calls) == 1:
+            return RateLimited({"Retry-After": "7"})
+        return FakeResp({"total_count": 3, "incomplete_results": False, "items": []})
+
+    client = a.Client(max_calls=5, token="t", opener=opener, sleep=slept.append)
+    status, data, _ = client.get("/search/issues", {"q": "x"}, search=True)
+    assert status == 200 and data["total_count"] == 3
+    assert 8.0 in slept and client.retries == 1 and client.used == 2
+
+
+def test_search_waits_for_reset_when_remaining_below_floor():
+    slept = []
+    client = a.Client(max_calls=5, token="t", opener=fake_opener, sleep=slept.append, clock=lambda: 100.0)
+    client.search_remaining, client.search_reset = a.SEARCH_MIN_REMAINING - 1, 130
+    client.get("/search/issues", {"q": "x"}, search=True)
+    assert 31.0 in slept
+    client.search_remaining, client.search_reset = 0, 100 + 10_000
+    import pytest
+    with pytest.raises(a.RateLimitLow):
+        client.get("/search/issues", {"q": "x"}, search=True)
+
+
+def test_fallback_probes_all_four_classes():
+    audit = a.Audit(a.Client(max_calls=0), supplements=[], fallbacks=["x/y"])
+    audit.repos["x/y"] = audit.repo("x/y")
+    audit.c.get = lambda *args, **kw: (200, [{"name": "bug"}, {"name": "enhancement"}, {"name": "docs"}, {"name": "question"}], {})
+    audit.do_labels(a.Task(40, 1, "labels", "x/y", {"page": 1}))
+    queued = {t.params.get("cls") for t in audit.queue if t.kind == "strict_class"}
+    assert queued == set(a.CLASSES)
