@@ -269,12 +269,12 @@ class Client:
         self.used += 1
         try:
             resp = self.opener(req)
-            status, body, headers = resp.status, resp.read(), dict(resp.headers)
+            status, body, headers = resp.status, resp.read(), {k.lower(): v for k, v in resp.headers.items()}
         except urllib.error.HTTPError as err:
-            status, body, headers = err.code, err.read(), dict(err.headers)
+            status, body, headers = err.code, err.read(), {k.lower(): v for k, v in err.headers.items()}
         if search:
             self._last_search = time.monotonic()
-        rl = {k: headers.get(k) for k in ("X-RateLimit-Resource", "X-RateLimit-Remaining", "X-RateLimit-Reset")}
+        rl = {k: headers.get(k.lower()) for k in ("X-RateLimit-Resource", "X-RateLimit-Remaining", "X-RateLimit-Reset")}
         entry = {"n": self.total_used, "url": url, "status": status, **rl}
         self.log.append(entry)
         print(f"[{self.total_used}/{self.max_calls}] {status} {url}  remaining={rl['X-RateLimit-Remaining']} reset={rl['X-RateLimit-Reset']}")
@@ -384,7 +384,7 @@ class Audit:
             r["labels_error"] = status
             return
         r["labels"] += [{"name": x["name"], "description": x.get("description")} for x in data]
-        if 'rel="next"' in headers.get("Link", ""):
+        if 'rel="next"' in headers.get("link", ""):
             self.add(t.priority, "labels", t.repo, page=t.params["page"] + 1)
             return
         r["label_classes"] = lc = classify_labels(r["labels"])
