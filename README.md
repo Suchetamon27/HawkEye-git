@@ -33,7 +33,8 @@ planned phases.
 
 ## Run locally
 
-Run the API and frontend in separate terminals.
+Run the API and frontend in separate terminals. CI uses Python 3.11 and
+Node.js 24; use the same versions locally.
 
 ### API
 
@@ -41,7 +42,7 @@ Run the API and frontend in separate terminals.
 cd services/api
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt  # runtime-only: requirements.txt
 uvicorn src.main:app --reload --port 8000
 ```
 
