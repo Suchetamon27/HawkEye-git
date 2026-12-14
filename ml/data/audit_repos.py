@@ -397,9 +397,9 @@ class Audit:
             self.add(t.priority, "labels", t.repo, page=t.params["page"] + 1)
             return
         r["label_classes"] = lc = classify_labels(r["labels"])
-        base = {self.primary: (21, 50)}.get(t.repo)
+        base = {self.primary: (21, 22)}.get(t.repo)
         if base is None:
-            base = (32, 51) if t.repo in self.trio else (41, 70)
+            base = (32, 33) if t.repo in self.trio else (41, 70)
         for cls in CLASSES:
             if lc["strict"][cls]:
                 self.add(base[0], "strict_class", t.repo, cls=cls)
