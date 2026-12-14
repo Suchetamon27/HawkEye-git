@@ -1,0 +1,2614 @@
+{
+ "window": [
+  "2015-07-01",
+  "2026-12-14"
+ ],
+ "cap_per_repo_class": 1000,
+ "slices": 10,
+ "budget": {
+  "max_calls": 150,
+  "calls_used": 150,
+  "rate_limit_retries": 0,
+  "stop_reason": "hard call cap reached"
+ },
+ "queries": [
+  {
+   "qid": "frappe/erpnext|Bug|s0",
+   "kind": "class",
+   "repo": "frappe/erpnext",
+   "class": "Bug",
+   "q": "repo:frappe/erpnext is:issue label:\"bug\" -label:\"Enhancement\" -label:\"feature-request\" -label:\"documentation\" -label:\"question\" -label:\"support\" created:2015-07-01..2016-08-21",
+   "slice": [
+    "2015-07-01",
+    "2016-08-21"
+   ],
+   "total_count": 57,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 57,
+   "errors": []
+  },
+  {
+   "qid": "frappe/erpnext|Bug|s1",
+   "kind": "class",
+   "repo": "frappe/erpnext",
+   "class": "Bug",
+   "q": "repo:frappe/erpnext is:issue label:\"bug\" -label:\"Enhancement\" -label:\"feature-request\" -label:\"documentation\" -label:\"question\" -label:\"support\" created:2016-08-22..2017-10-14",
+   "slice": [
+    "2016-08-22",
+    "2017-10-14"
+   ],
+   "total_count": 608,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "frappe/erpnext|Bug|s2",
+   "kind": "class",
+   "repo": "frappe/erpnext",
+   "class": "Bug",
+   "q": "repo:frappe/erpnext is:issue label:\"bug\" -label:\"Enhancement\" -label:\"feature-request\" -label:\"documentation\" -label:\"question\" -label:\"support\" created:2017-10-15..2018-12-07",
+   "slice": [
+    "2017-10-15",
+    "2018-12-07"
+   ],
+   "total_count": 425,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "frappe/erpnext|Bug|s3",
+   "kind": "class",
+   "repo": "frappe/erpnext",
+   "class": "Bug",
+   "q": "repo:frappe/erpnext is:issue label:\"bug\" -label:\"Enhancement\" -label:\"feature-request\" -label:\"documentation\" -label:\"question\" -label:\"support\" created:2018-12-08..2020-01-29",
+   "slice": [
+    "2018-12-08",
+    "2020-01-29"
+   ],
+   "total_count": 279,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "frappe/erpnext|Bug|s4",
+   "kind": "class",
+   "repo": "frappe/erpnext",
+   "class": "Bug",
+   "q": "repo:frappe/erpnext is:issue label:\"bug\" -label:\"Enhancement\" -label:\"feature-request\" -label:\"documentation\" -label:\"question\" -label:\"support\" created:2020-01-30..2021-03-22",
+   "slice": [
+    "2020-01-30",
+    "2021-03-22"
+   ],
+   "total_count": 584,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "frappe/erpnext|Bug|s5",
+   "kind": "class",
+   "repo": "frappe/erpnext",
+   "class": "Bug",
+   "q": "repo:frappe/erpnext is:issue label:\"bug\" -label:\"Enhancement\" -label:\"feature-request\" -label:\"documentation\" -label:\"question\" -label:\"support\" created:2021-03-23..2022-05-15",
+   "slice": [
+    "2021-03-23",
+    "2022-05-15"
+   ],
+   "total_count": 995,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "frappe/erpnext|Bug|s6",
+   "kind": "class",
+   "repo": "frappe/erpnext",
+   "class": "Bug",
+   "q": "repo:frappe/erpnext is:issue label:\"bug\" -label:\"Enhancement\" -label:\"feature-request\" -label:\"documentation\" -label:\"question\" -label:\"support\" created:2022-05-16..2023-07-08",
+   "slice": [
+    "2022-05-16",
+    "2023-07-08"
+   ],
+   "total_count": 933,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "frappe/erpnext|Bug|s7",
+   "kind": "class",
+   "repo": "frappe/erpnext",
+   "class": "Bug",
+   "q": "repo:frappe/erpnext is:issue label:\"bug\" -label:\"Enhancement\" -label:\"feature-request\" -label:\"documentation\" -label:\"question\" -label:\"support\" created:2023-07-09..2024-08-29",
+   "slice": [
+    "2023-07-09",
+    "2024-08-29"
+   ],
+   "total_count": 1208,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "frappe/erpnext|Bug|s8",
+   "kind": "class",
+   "repo": "frappe/erpnext",
+   "class": "Bug",
+   "q": "repo:frappe/erpnext is:issue label:\"bug\" -label:\"Enhancement\" -label:\"feature-request\" -label:\"documentation\" -label:\"question\" -label:\"support\" created:2024-08-30..2025-10-21",
+   "slice": [
+    "2024-08-30",
+    "2025-10-21"
+   ],
+   "total_count": 1012,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "frappe/erpnext|Bug|s9",
+   "kind": "class",
+   "repo": "frappe/erpnext",
+   "class": "Bug",
+   "q": "repo:frappe/erpnext is:issue label:\"bug\" -label:\"Enhancement\" -label:\"feature-request\" -label:\"documentation\" -label:\"question\" -label:\"support\" created:2025-10-22..2026-12-14",
+   "slice": [
+    "2025-10-22",
+    "2026-12-14"
+   ],
+   "total_count": 2423,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "frappe/erpnext|Feature Request|s0",
+   "kind": "class",
+   "repo": "frappe/erpnext",
+   "class": "Feature Request",
+   "q": "repo:frappe/erpnext is:issue label:\"Enhancement\",\"feature-request\" -label:\"bug\" -label:\"documentation\" -label:\"question\" -label:\"support\" created:2015-07-01..2016-08-21",
+   "slice": [
+    "2015-07-01",
+    "2016-08-21"
+   ],
+   "total_count": 9,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 9,
+   "errors": []
+  },
+  {
+   "qid": "frappe/erpnext|Feature Request|s1",
+   "kind": "class",
+   "repo": "frappe/erpnext",
+   "class": "Feature Request",
+   "q": "repo:frappe/erpnext is:issue label:\"Enhancement\",\"feature-request\" -label:\"bug\" -label:\"documentation\" -label:\"question\" -label:\"support\" created:2016-08-22..2017-10-14",
+   "slice": [
+    "2016-08-22",
+    "2017-10-14"
+   ],
+   "total_count": 69,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 69,
+   "errors": []
+  },
+  {
+   "qid": "frappe/erpnext|Feature Request|s2",
+   "kind": "class",
+   "repo": "frappe/erpnext",
+   "class": "Feature Request",
+   "q": "repo:frappe/erpnext is:issue label:\"Enhancement\",\"feature-request\" -label:\"bug\" -label:\"documentation\" -label:\"question\" -label:\"support\" created:2017-10-15..2018-12-07",
+   "slice": [
+    "2017-10-15",
+    "2018-12-07"
+   ],
+   "total_count": 359,
+   "incomplete_results": false,
+   "pages_fetched": 2,
+   "items_fetched": 200,
+   "errors": []
+  },
+  {
+   "qid": "frappe/erpnext|Feature Request|s3",
+   "kind": "class",
+   "repo": "frappe/erpnext",
+   "class": "Feature Request",
+   "q": "repo:frappe/erpnext is:issue label:\"Enhancement\",\"feature-request\" -label:\"bug\" -label:\"documentation\" -label:\"question\" -label:\"support\" created:2018-12-08..2020-01-29",
+   "slice": [
+    "2018-12-08",
+    "2020-01-29"
+   ],
+   "total_count": 116,
+   "incomplete_results": false,
+   "pages_fetched": 2,
+   "items_fetched": 116,
+   "errors": []
+  },
+  {
+   "qid": "frappe/erpnext|Feature Request|s4",
+   "kind": "class",
+   "repo": "frappe/erpnext",
+   "class": "Feature Request",
+   "q": "repo:frappe/erpnext is:issue label:\"Enhancement\",\"feature-request\" -label:\"bug\" -label:\"documentation\" -label:\"question\" -label:\"support\" created:2020-01-30..2021-03-22",
+   "slice": [
+    "2020-01-30",
+    "2021-03-22"
+   ],
+   "total_count": 161,
+   "incomplete_results": false,
+   "pages_fetched": 2,
+   "items_fetched": 161,
+   "errors": []
+  },
+  {
+   "qid": "frappe/erpnext|Feature Request|s5",
+   "kind": "class",
+   "repo": "frappe/erpnext",
+   "class": "Feature Request",
+   "q": "repo:frappe/erpnext is:issue label:\"Enhancement\",\"feature-request\" -label:\"bug\" -label:\"documentation\" -label:\"question\" -label:\"support\" created:2021-03-23..2022-05-15",
+   "slice": [
+    "2021-03-23",
+    "2022-05-15"
+   ],
+   "total_count": 260,
+   "incomplete_results": false,
+   "pages_fetched": 2,
+   "items_fetched": 200,
+   "errors": []
+  },
+  {
+   "qid": "frappe/erpnext|Feature Request|s6",
+   "kind": "class",
+   "repo": "frappe/erpnext",
+   "class": "Feature Request",
+   "q": "repo:frappe/erpnext is:issue label:\"Enhancement\",\"feature-request\" -label:\"bug\" -label:\"documentation\" -label:\"question\" -label:\"support\" created:2022-05-16..2023-07-08",
+   "slice": [
+    "2022-05-16",
+    "2023-07-08"
+   ],
+   "total_count": 242,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "frappe/erpnext|Feature Request|s7",
+   "kind": "class",
+   "repo": "frappe/erpnext",
+   "class": "Feature Request",
+   "q": "repo:frappe/erpnext is:issue label:\"Enhancement\",\"feature-request\" -label:\"bug\" -label:\"documentation\" -label:\"question\" -label:\"support\" created:2023-07-09..2024-08-29",
+   "slice": [
+    "2023-07-09",
+    "2024-08-29"
+   ],
+   "total_count": 426,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "frappe/erpnext|Feature Request|s8",
+   "kind": "class",
+   "repo": "frappe/erpnext",
+   "class": "Feature Request",
+   "q": "repo:frappe/erpnext is:issue label:\"Enhancement\",\"feature-request\" -label:\"bug\" -label:\"documentation\" -label:\"question\" -label:\"support\" created:2024-08-30..2025-10-21",
+   "slice": [
+    "2024-08-30",
+    "2025-10-21"
+   ],
+   "total_count": 533,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "frappe/erpnext|Feature Request|s9",
+   "kind": "class",
+   "repo": "frappe/erpnext",
+   "class": "Feature Request",
+   "q": "repo:frappe/erpnext is:issue label:\"Enhancement\",\"feature-request\" -label:\"bug\" -label:\"documentation\" -label:\"question\" -label:\"support\" created:2025-10-22..2026-12-14",
+   "slice": [
+    "2025-10-22",
+    "2026-12-14"
+   ],
+   "total_count": 757,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "frappe/erpnext|Documentation|all",
+   "kind": "class",
+   "repo": "frappe/erpnext",
+   "class": "Documentation",
+   "q": "repo:frappe/erpnext is:issue label:\"documentation\" -label:\"bug\" -label:\"Enhancement\" -label:\"feature-request\" -label:\"question\" -label:\"support\" created:2015-07-01..2026-12-14",
+   "slice": [
+    "2015-07-01",
+    "2026-12-14"
+   ],
+   "total_count": 47,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 47,
+   "errors": []
+  },
+  {
+   "qid": "frappe/erpnext|Question/Support|all",
+   "kind": "class",
+   "repo": "frappe/erpnext",
+   "class": "Question/Support",
+   "q": "repo:frappe/erpnext is:issue label:\"question\",\"support\" -label:\"bug\" -label:\"Enhancement\" -label:\"feature-request\" -label:\"documentation\" created:2015-07-01..2026-12-14",
+   "slice": [
+    "2015-07-01",
+    "2026-12-14"
+   ],
+   "total_count": 140,
+   "incomplete_results": false,
+   "pages_fetched": 2,
+   "items_fetched": 140,
+   "errors": []
+  },
+  {
+   "qid": "frappe/erpnext|dup_phrase",
+   "kind": "dup_phrase",
+   "repo": "frappe/erpnext",
+   "class": null,
+   "q": "repo:frappe/erpnext is:issue \"duplicate of\"",
+   "slice": null,
+   "total_count": 280,
+   "incomplete_results": false,
+   "pages_fetched": 3,
+   "items_fetched": 280,
+   "errors": []
+  },
+  {
+   "qid": "frappe/erpnext|dup_label|duplicate",
+   "kind": "dup_label",
+   "repo": "frappe/erpnext",
+   "class": null,
+   "q": "repo:frappe/erpnext is:issue label:\"duplicate\"",
+   "slice": null,
+   "total_count": 34,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 34,
+   "errors": []
+  },
+  {
+   "qid": "frappe/frappe|Bug|s0",
+   "kind": "class",
+   "repo": "frappe/frappe",
+   "class": "Bug",
+   "q": "repo:frappe/frappe is:issue label:\"bug\" -label:\"feature-request\" -label:\"documentation\" created:2015-07-01..2016-08-21",
+   "slice": [
+    "2015-07-01",
+    "2016-08-21"
+   ],
+   "total_count": 1,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 1,
+   "errors": []
+  },
+  {
+   "qid": "frappe/frappe|Bug|s1",
+   "kind": "class",
+   "repo": "frappe/frappe",
+   "class": "Bug",
+   "q": "repo:frappe/frappe is:issue label:\"bug\" -label:\"feature-request\" -label:\"documentation\" created:2016-08-22..2017-10-14",
+   "slice": [
+    "2016-08-22",
+    "2017-10-14"
+   ],
+   "total_count": 51,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 51,
+   "errors": []
+  },
+  {
+   "qid": "frappe/frappe|Bug|s2",
+   "kind": "class",
+   "repo": "frappe/frappe",
+   "class": "Bug",
+   "q": "repo:frappe/frappe is:issue label:\"bug\" -label:\"feature-request\" -label:\"documentation\" created:2017-10-15..2018-12-07",
+   "slice": [
+    "2017-10-15",
+    "2018-12-07"
+   ],
+   "total_count": 77,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 77,
+   "errors": []
+  },
+  {
+   "qid": "frappe/frappe|Bug|s3",
+   "kind": "class",
+   "repo": "frappe/frappe",
+   "class": "Bug",
+   "q": "repo:frappe/frappe is:issue label:\"bug\" -label:\"feature-request\" -label:\"documentation\" created:2018-12-08..2020-01-29",
+   "slice": [
+    "2018-12-08",
+    "2020-01-29"
+   ],
+   "total_count": 92,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 92,
+   "errors": []
+  },
+  {
+   "qid": "frappe/frappe|Bug|s4",
+   "kind": "class",
+   "repo": "frappe/frappe",
+   "class": "Bug",
+   "q": "repo:frappe/frappe is:issue label:\"bug\" -label:\"feature-request\" -label:\"documentation\" created:2020-01-30..2021-03-22",
+   "slice": [
+    "2020-01-30",
+    "2021-03-22"
+   ],
+   "total_count": 260,
+   "incomplete_results": false,
+   "pages_fetched": 2,
+   "items_fetched": 200,
+   "errors": []
+  },
+  {
+   "qid": "frappe/frappe|Bug|s5",
+   "kind": "class",
+   "repo": "frappe/frappe",
+   "class": "Bug",
+   "q": "repo:frappe/frappe is:issue label:\"bug\" -label:\"feature-request\" -label:\"documentation\" created:2021-03-23..2022-05-15",
+   "slice": [
+    "2021-03-23",
+    "2022-05-15"
+   ],
+   "total_count": 549,
+   "incomplete_results": false,
+   "pages_fetched": 2,
+   "items_fetched": 200,
+   "errors": []
+  },
+  {
+   "qid": "frappe/frappe|Bug|s6",
+   "kind": "class",
+   "repo": "frappe/frappe",
+   "class": "Bug",
+   "q": "repo:frappe/frappe is:issue label:\"bug\" -label:\"feature-request\" -label:\"documentation\" created:2022-05-16..2023-07-08",
+   "slice": [
+    "2022-05-16",
+    "2023-07-08"
+   ],
+   "total_count": 656,
+   "incomplete_results": false,
+   "pages_fetched": 2,
+   "items_fetched": 200,
+   "errors": []
+  },
+  {
+   "qid": "frappe/frappe|Bug|s7",
+   "kind": "class",
+   "repo": "frappe/frappe",
+   "class": "Bug",
+   "q": "repo:frappe/frappe is:issue label:\"bug\" -label:\"feature-request\" -label:\"documentation\" created:2023-07-09..2024-08-29",
+   "slice": [
+    "2023-07-09",
+    "2024-08-29"
+   ],
+   "total_count": 786,
+   "incomplete_results": false,
+   "pages_fetched": 2,
+   "items_fetched": 200,
+   "errors": []
+  },
+  {
+   "qid": "frappe/frappe|Bug|s8",
+   "kind": "class",
+   "repo": "frappe/frappe",
+   "class": "Bug",
+   "q": "repo:frappe/frappe is:issue label:\"bug\" -label:\"feature-request\" -label:\"documentation\" created:2024-08-30..2025-10-21",
+   "slice": [
+    "2024-08-30",
+    "2025-10-21"
+   ],
+   "total_count": 688,
+   "incomplete_results": false,
+   "pages_fetched": 2,
+   "items_fetched": 200,
+   "errors": []
+  },
+  {
+   "qid": "frappe/frappe|Bug|s9",
+   "kind": "class",
+   "repo": "frappe/frappe",
+   "class": "Bug",
+   "q": "repo:frappe/frappe is:issue label:\"bug\" -label:\"feature-request\" -label:\"documentation\" created:2025-10-22..2026-12-14",
+   "slice": [
+    "2025-10-22",
+    "2026-12-14"
+   ],
+   "total_count": 1424,
+   "incomplete_results": false,
+   "pages_fetched": 2,
+   "items_fetched": 200,
+   "errors": []
+  },
+  {
+   "qid": "frappe/frappe|Feature Request|s0",
+   "kind": "class",
+   "repo": "frappe/frappe",
+   "class": "Feature Request",
+   "q": "repo:frappe/frappe is:issue label:\"feature-request\" -label:\"bug\" -label:\"documentation\" created:2015-07-01..2016-08-21",
+   "slice": [
+    "2015-07-01",
+    "2016-08-21"
+   ],
+   "total_count": 7,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 7,
+   "errors": []
+  },
+  {
+   "qid": "frappe/frappe|Feature Request|s1",
+   "kind": "class",
+   "repo": "frappe/frappe",
+   "class": "Feature Request",
+   "q": "repo:frappe/frappe is:issue label:\"feature-request\" -label:\"bug\" -label:\"documentation\" created:2016-08-22..2017-10-14",
+   "slice": [
+    "2016-08-22",
+    "2017-10-14"
+   ],
+   "total_count": 21,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 21,
+   "errors": []
+  },
+  {
+   "qid": "frappe/frappe|Feature Request|s2",
+   "kind": "class",
+   "repo": "frappe/frappe",
+   "class": "Feature Request",
+   "q": "repo:frappe/frappe is:issue label:\"feature-request\" -label:\"bug\" -label:\"documentation\" created:2017-10-15..2018-12-07",
+   "slice": [
+    "2017-10-15",
+    "2018-12-07"
+   ],
+   "total_count": 25,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 25,
+   "errors": []
+  },
+  {
+   "qid": "frappe/frappe|Feature Request|s3",
+   "kind": "class",
+   "repo": "frappe/frappe",
+   "class": "Feature Request",
+   "q": "repo:frappe/frappe is:issue label:\"feature-request\" -label:\"bug\" -label:\"documentation\" created:2018-12-08..2020-01-29",
+   "slice": [
+    "2018-12-08",
+    "2020-01-29"
+   ],
+   "total_count": 23,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 23,
+   "errors": []
+  },
+  {
+   "qid": "frappe/frappe|Feature Request|s4",
+   "kind": "class",
+   "repo": "frappe/frappe",
+   "class": "Feature Request",
+   "q": "repo:frappe/frappe is:issue label:\"feature-request\" -label:\"bug\" -label:\"documentation\" created:2020-01-30..2021-03-22",
+   "slice": [
+    "2020-01-30",
+    "2021-03-22"
+   ],
+   "total_count": 87,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 87,
+   "errors": []
+  },
+  {
+   "qid": "frappe/frappe|Feature Request|s5",
+   "kind": "class",
+   "repo": "frappe/frappe",
+   "class": "Feature Request",
+   "q": "repo:frappe/frappe is:issue label:\"feature-request\" -label:\"bug\" -label:\"documentation\" created:2021-03-23..2022-05-15",
+   "slice": [
+    "2021-03-23",
+    "2022-05-15"
+   ],
+   "total_count": 168,
+   "incomplete_results": false,
+   "pages_fetched": 2,
+   "items_fetched": 168,
+   "errors": []
+  },
+  {
+   "qid": "frappe/frappe|Feature Request|s6",
+   "kind": "class",
+   "repo": "frappe/frappe",
+   "class": "Feature Request",
+   "q": "repo:frappe/frappe is:issue label:\"feature-request\" -label:\"bug\" -label:\"documentation\" created:2022-05-16..2023-07-08",
+   "slice": [
+    "2022-05-16",
+    "2023-07-08"
+   ],
+   "total_count": 224,
+   "incomplete_results": false,
+   "pages_fetched": 2,
+   "items_fetched": 200,
+   "errors": []
+  },
+  {
+   "qid": "frappe/frappe|Feature Request|s7",
+   "kind": "class",
+   "repo": "frappe/frappe",
+   "class": "Feature Request",
+   "q": "repo:frappe/frappe is:issue label:\"feature-request\" -label:\"bug\" -label:\"documentation\" created:2023-07-09..2024-08-29",
+   "slice": [
+    "2023-07-09",
+    "2024-08-29"
+   ],
+   "total_count": 399,
+   "incomplete_results": false,
+   "pages_fetched": 2,
+   "items_fetched": 200,
+   "errors": []
+  },
+  {
+   "qid": "frappe/frappe|Feature Request|s8",
+   "kind": "class",
+   "repo": "frappe/frappe",
+   "class": "Feature Request",
+   "q": "repo:frappe/frappe is:issue label:\"feature-request\" -label:\"bug\" -label:\"documentation\" created:2024-08-30..2025-10-21",
+   "slice": [
+    "2024-08-30",
+    "2025-10-21"
+   ],
+   "total_count": 362,
+   "incomplete_results": false,
+   "pages_fetched": 2,
+   "items_fetched": 200,
+   "errors": []
+  },
+  {
+   "qid": "frappe/frappe|Feature Request|s9",
+   "kind": "class",
+   "repo": "frappe/frappe",
+   "class": "Feature Request",
+   "q": "repo:frappe/frappe is:issue label:\"feature-request\" -label:\"bug\" -label:\"documentation\" created:2025-10-22..2026-12-14",
+   "slice": [
+    "2025-10-22",
+    "2026-12-14"
+   ],
+   "total_count": 459,
+   "incomplete_results": false,
+   "pages_fetched": 2,
+   "items_fetched": 200,
+   "errors": []
+  },
+  {
+   "qid": "frappe/frappe|Documentation|all",
+   "kind": "class",
+   "repo": "frappe/frappe",
+   "class": "Documentation",
+   "q": "repo:frappe/frappe is:issue label:\"documentation\" -label:\"bug\" -label:\"feature-request\" created:2015-07-01..2026-12-14",
+   "slice": [
+    "2015-07-01",
+    "2026-12-14"
+   ],
+   "total_count": 19,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 19,
+   "errors": []
+  },
+  {
+   "qid": "frappe/frappe|dup_phrase",
+   "kind": "dup_phrase",
+   "repo": "frappe/frappe",
+   "class": null,
+   "q": "repo:frappe/frappe is:issue \"duplicate of\"",
+   "slice": null,
+   "total_count": 177,
+   "incomplete_results": false,
+   "pages_fetched": 2,
+   "items_fetched": 177,
+   "errors": []
+  },
+  {
+   "qid": "frappe/helpdesk|Bug|all",
+   "kind": "class",
+   "repo": "frappe/helpdesk",
+   "class": "Bug",
+   "q": "repo:frappe/helpdesk is:issue label:\"bug\" -label:\"enhancement\" -label:\"feature\" -label:\"documentation\" -label:\"question\" created:2015-07-01..2026-12-14",
+   "slice": [
+    "2015-07-01",
+    "2026-12-14"
+   ],
+   "total_count": 362,
+   "incomplete_results": false,
+   "pages_fetched": 4,
+   "items_fetched": 362,
+   "errors": []
+  },
+  {
+   "qid": "frappe/helpdesk|Feature Request|all",
+   "kind": "class",
+   "repo": "frappe/helpdesk",
+   "class": "Feature Request",
+   "q": "repo:frappe/helpdesk is:issue label:\"enhancement\",\"feature\" -label:\"bug\" -label:\"documentation\" -label:\"question\" created:2015-07-01..2026-12-14",
+   "slice": [
+    "2015-07-01",
+    "2026-12-14"
+   ],
+   "total_count": 206,
+   "incomplete_results": false,
+   "pages_fetched": 3,
+   "items_fetched": 206,
+   "errors": []
+  },
+  {
+   "qid": "frappe/helpdesk|Documentation|all",
+   "kind": "class",
+   "repo": "frappe/helpdesk",
+   "class": "Documentation",
+   "q": "repo:frappe/helpdesk is:issue label:\"documentation\" -label:\"bug\" -label:\"enhancement\" -label:\"feature\" -label:\"question\" created:2015-07-01..2026-12-14",
+   "slice": [
+    "2015-07-01",
+    "2026-12-14"
+   ],
+   "total_count": 1,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 1,
+   "errors": []
+  },
+  {
+   "qid": "frappe/helpdesk|Question/Support|all",
+   "kind": "class",
+   "repo": "frappe/helpdesk",
+   "class": "Question/Support",
+   "q": "repo:frappe/helpdesk is:issue label:\"question\" -label:\"bug\" -label:\"enhancement\" -label:\"feature\" -label:\"documentation\" created:2015-07-01..2026-12-14",
+   "slice": [
+    "2015-07-01",
+    "2026-12-14"
+   ],
+   "total_count": 3,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 3,
+   "errors": []
+  },
+  {
+   "qid": "frappe/helpdesk|dup_phrase",
+   "kind": "dup_phrase",
+   "repo": "frappe/helpdesk",
+   "class": null,
+   "q": "repo:frappe/helpdesk is:issue \"duplicate of\"",
+   "slice": null,
+   "total_count": 13,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 13,
+   "errors": []
+  },
+  {
+   "qid": "frappe/helpdesk|dup_label|duplicate",
+   "kind": "dup_label",
+   "repo": "frappe/helpdesk",
+   "class": null,
+   "q": "repo:frappe/helpdesk is:issue label:\"duplicate\"",
+   "slice": null,
+   "total_count": 2,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 2,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Bug|s0",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Bug",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Bug\" -label:\"Enhancement\" -label:\"New Feature\" -label:\"Documentation\" -label:\"Question\" created:2015-07-01..2016-08-21",
+   "slice": [
+    "2015-07-01",
+    "2016-08-21"
+   ],
+   "total_count": 139,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Bug|s1",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Bug",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Bug\" -label:\"Enhancement\" -label:\"New Feature\" -label:\"Documentation\" -label:\"Question\" created:2016-08-22..2017-10-14",
+   "slice": [
+    "2016-08-22",
+    "2017-10-14"
+   ],
+   "total_count": 154,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Bug|s2",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Bug",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Bug\" -label:\"Enhancement\" -label:\"New Feature\" -label:\"Documentation\" -label:\"Question\" created:2017-10-15..2018-12-07",
+   "slice": [
+    "2017-10-15",
+    "2018-12-07"
+   ],
+   "total_count": 124,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Bug|s3",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Bug",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Bug\" -label:\"Enhancement\" -label:\"New Feature\" -label:\"Documentation\" -label:\"Question\" created:2018-12-08..2020-01-29",
+   "slice": [
+    "2018-12-08",
+    "2020-01-29"
+   ],
+   "total_count": 147,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Bug|s4",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Bug",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Bug\" -label:\"Enhancement\" -label:\"New Feature\" -label:\"Documentation\" -label:\"Question\" created:2020-01-30..2021-03-22",
+   "slice": [
+    "2020-01-30",
+    "2021-03-22"
+   ],
+   "total_count": 199,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Bug|s5",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Bug",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Bug\" -label:\"Enhancement\" -label:\"New Feature\" -label:\"Documentation\" -label:\"Question\" created:2021-03-23..2022-05-15",
+   "slice": [
+    "2021-03-23",
+    "2022-05-15"
+   ],
+   "total_count": 185,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Bug|s6",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Bug",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Bug\" -label:\"Enhancement\" -label:\"New Feature\" -label:\"Documentation\" -label:\"Question\" created:2022-05-16..2023-07-08",
+   "slice": [
+    "2022-05-16",
+    "2023-07-08"
+   ],
+   "total_count": 282,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Bug|s7",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Bug",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Bug\" -label:\"Enhancement\" -label:\"New Feature\" -label:\"Documentation\" -label:\"Question\" created:2023-07-09..2024-08-29",
+   "slice": [
+    "2023-07-09",
+    "2024-08-29"
+   ],
+   "total_count": 278,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Bug|s8",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Bug",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Bug\" -label:\"Enhancement\" -label:\"New Feature\" -label:\"Documentation\" -label:\"Question\" created:2024-08-30..2025-10-21",
+   "slice": [
+    "2024-08-30",
+    "2025-10-21"
+   ],
+   "total_count": 207,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Bug|s9",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Bug",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Bug\" -label:\"Enhancement\" -label:\"New Feature\" -label:\"Documentation\" -label:\"Question\" created:2025-10-22..2026-12-14",
+   "slice": [
+    "2025-10-22",
+    "2026-12-14"
+   ],
+   "total_count": 216,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Feature Request|s0",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Feature Request",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Enhancement\",\"New Feature\" -label:\"Bug\" -label:\"Documentation\" -label:\"Question\" created:2015-07-01..2016-08-21",
+   "slice": [
+    "2015-07-01",
+    "2016-08-21"
+   ],
+   "total_count": 97,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 97,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Feature Request|s1",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Feature Request",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Enhancement\",\"New Feature\" -label:\"Bug\" -label:\"Documentation\" -label:\"Question\" created:2016-08-22..2017-10-14",
+   "slice": [
+    "2016-08-22",
+    "2017-10-14"
+   ],
+   "total_count": 107,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Feature Request|s2",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Feature Request",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Enhancement\",\"New Feature\" -label:\"Bug\" -label:\"Documentation\" -label:\"Question\" created:2017-10-15..2018-12-07",
+   "slice": [
+    "2017-10-15",
+    "2018-12-07"
+   ],
+   "total_count": 130,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Feature Request|s3",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Feature Request",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Enhancement\",\"New Feature\" -label:\"Bug\" -label:\"Documentation\" -label:\"Question\" created:2018-12-08..2020-01-29",
+   "slice": [
+    "2018-12-08",
+    "2020-01-29"
+   ],
+   "total_count": 122,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Feature Request|s4",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Feature Request",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Enhancement\",\"New Feature\" -label:\"Bug\" -label:\"Documentation\" -label:\"Question\" created:2020-01-30..2021-03-22",
+   "slice": [
+    "2020-01-30",
+    "2021-03-22"
+   ],
+   "total_count": 308,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Feature Request|s5",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Feature Request",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Enhancement\",\"New Feature\" -label:\"Bug\" -label:\"Documentation\" -label:\"Question\" created:2021-03-23..2022-05-15",
+   "slice": [
+    "2021-03-23",
+    "2022-05-15"
+   ],
+   "total_count": 247,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Feature Request|s6",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Feature Request",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Enhancement\",\"New Feature\" -label:\"Bug\" -label:\"Documentation\" -label:\"Question\" created:2022-05-16..2023-07-08",
+   "slice": [
+    "2022-05-16",
+    "2023-07-08"
+   ],
+   "total_count": 192,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Feature Request|s7",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Feature Request",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Enhancement\",\"New Feature\" -label:\"Bug\" -label:\"Documentation\" -label:\"Question\" created:2023-07-09..2024-08-29",
+   "slice": [
+    "2023-07-09",
+    "2024-08-29"
+   ],
+   "total_count": 164,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Feature Request|s8",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Feature Request",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Enhancement\",\"New Feature\" -label:\"Bug\" -label:\"Documentation\" -label:\"Question\" created:2024-08-30..2025-10-21",
+   "slice": [
+    "2024-08-30",
+    "2025-10-21"
+   ],
+   "total_count": 113,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Feature Request|s9",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Feature Request",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Enhancement\",\"New Feature\" -label:\"Bug\" -label:\"Documentation\" -label:\"Question\" created:2025-10-22..2026-12-14",
+   "slice": [
+    "2025-10-22",
+    "2026-12-14"
+   ],
+   "total_count": 73,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 73,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Documentation|s0",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Documentation",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Documentation\" -label:\"Bug\" -label:\"Enhancement\" -label:\"New Feature\" -label:\"Question\" created:2015-07-01..2016-08-21",
+   "slice": [
+    "2015-07-01",
+    "2016-08-21"
+   ],
+   "total_count": 132,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Documentation|s1",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Documentation",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Documentation\" -label:\"Bug\" -label:\"Enhancement\" -label:\"New Feature\" -label:\"Question\" created:2016-08-22..2017-10-14",
+   "slice": [
+    "2016-08-22",
+    "2017-10-14"
+   ],
+   "total_count": 133,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Documentation|s2",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Documentation",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Documentation\" -label:\"Bug\" -label:\"Enhancement\" -label:\"New Feature\" -label:\"Question\" created:2017-10-15..2018-12-07",
+   "slice": [
+    "2017-10-15",
+    "2018-12-07"
+   ],
+   "total_count": 116,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Documentation|s3",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Documentation",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Documentation\" -label:\"Bug\" -label:\"Enhancement\" -label:\"New Feature\" -label:\"Question\" created:2018-12-08..2020-01-29",
+   "slice": [
+    "2018-12-08",
+    "2020-01-29"
+   ],
+   "total_count": 108,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Documentation|s4",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Documentation",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Documentation\" -label:\"Bug\" -label:\"Enhancement\" -label:\"New Feature\" -label:\"Question\" created:2020-01-30..2021-03-22",
+   "slice": [
+    "2020-01-30",
+    "2021-03-22"
+   ],
+   "total_count": 195,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Documentation|s5",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Documentation",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Documentation\" -label:\"Bug\" -label:\"Enhancement\" -label:\"New Feature\" -label:\"Question\" created:2021-03-23..2022-05-15",
+   "slice": [
+    "2021-03-23",
+    "2022-05-15"
+   ],
+   "total_count": 149,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Documentation|s6",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Documentation",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Documentation\" -label:\"Bug\" -label:\"Enhancement\" -label:\"New Feature\" -label:\"Question\" created:2022-05-16..2023-07-08",
+   "slice": [
+    "2022-05-16",
+    "2023-07-08"
+   ],
+   "total_count": 115,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Documentation|s7",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Documentation",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Documentation\" -label:\"Bug\" -label:\"Enhancement\" -label:\"New Feature\" -label:\"Question\" created:2023-07-09..2024-08-29",
+   "slice": [
+    "2023-07-09",
+    "2024-08-29"
+   ],
+   "total_count": 125,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Documentation|s8",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Documentation",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Documentation\" -label:\"Bug\" -label:\"Enhancement\" -label:\"New Feature\" -label:\"Question\" created:2024-08-30..2025-10-21",
+   "slice": [
+    "2024-08-30",
+    "2025-10-21"
+   ],
+   "total_count": 122,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 100,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Documentation|s9",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Documentation",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Documentation\" -label:\"Bug\" -label:\"Enhancement\" -label:\"New Feature\" -label:\"Question\" created:2025-10-22..2026-12-14",
+   "slice": [
+    "2025-10-22",
+    "2026-12-14"
+   ],
+   "total_count": 77,
+   "incomplete_results": false,
+   "pages_fetched": 1,
+   "items_fetched": 77,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|Question/Support|all",
+   "kind": "class",
+   "repo": "scikit-learn/scikit-learn",
+   "class": "Question/Support",
+   "q": "repo:scikit-learn/scikit-learn is:issue label:\"Question\" -label:\"Bug\" -label:\"Enhancement\" -label:\"New Feature\" -label:\"Documentation\" created:2015-07-01..2026-12-14",
+   "slice": [
+    "2015-07-01",
+    "2026-12-14"
+   ],
+   "total_count": 115,
+   "incomplete_results": false,
+   "pages_fetched": 2,
+   "items_fetched": 115,
+   "errors": []
+  },
+  {
+   "qid": "scikit-learn/scikit-learn|dup_phrase",
+   "kind": "dup_phrase",
+   "repo": "scikit-learn/scikit-learn",
+   "class": null,
+   "q": "repo:scikit-learn/scikit-learn is:issue \"duplicate of\"",
+   "slice": null,
+   "total_count": 483,
+   "incomplete_results": false,
+   "pages_fetched": 5,
+   "items_fetched": 483,
+   "errors": []
+  }
+ ],
+ "comments_fetched_for": [
+  "frappe/erpnext#10481",
+  "frappe/erpnext#10889",
+  "frappe/erpnext#11658",
+  "frappe/erpnext#11866",
+  "frappe/erpnext#12181",
+  "frappe/erpnext#12247",
+  "frappe/erpnext#12407",
+  "frappe/erpnext#12665",
+  "frappe/erpnext#12744",
+  "frappe/erpnext#15977",
+  "frappe/erpnext#22240",
+  "frappe/erpnext#2425",
+  "frappe/erpnext#3109",
+  "frappe/erpnext#3161",
+  "frappe/erpnext#3162",
+  "frappe/erpnext#3185",
+  "frappe/erpnext#3606",
+  "frappe/erpnext#3775",
+  "frappe/erpnext#3881",
+  "frappe/erpnext#4058",
+  "frappe/erpnext#4346",
+  "frappe/erpnext#54904",
+  "frappe/erpnext#66672",
+  "frappe/erpnext#6695",
+  "frappe/erpnext#6735",
+  "frappe/erpnext#6949",
+  "frappe/erpnext#7758",
+  "frappe/erpnext#8293",
+  "frappe/erpnext#8411",
+  "frappe/erpnext#8686",
+  "frappe/erpnext#8759",
+  "frappe/erpnext#8876",
+  "frappe/erpnext#8910",
+  "frappe/erpnext#9994",
+  "frappe/helpdesk#841",
+  "frappe/helpdesk#842"
+ ],
+ "skipped": [
+  "frappe/erpnext|Bug|s1 page 2+",
+  "frappe/erpnext|Bug|s2 page 2+",
+  "frappe/erpnext|Bug|s3 page 2+",
+  "frappe/erpnext|Bug|s4 page 2+",
+  "frappe/erpnext|Bug|s5 page 2+",
+  "frappe/erpnext|Bug|s6 page 2+",
+  "frappe/erpnext|Bug|s7 page 2+",
+  "frappe/erpnext|Bug|s8 page 2+",
+  "frappe/erpnext|Bug|s9 page 2+",
+  "frappe/erpnext|Feature Request|s6 page 2+",
+  "frappe/erpnext|Feature Request|s7 page 2+",
+  "frappe/erpnext|Feature Request|s8 page 2+",
+  "frappe/erpnext|Feature Request|s9 page 2+",
+  "scikit-learn/scikit-learn|Feature Request|s1 page 2+",
+  "scikit-learn/scikit-learn|Feature Request|s2 page 2+",
+  "scikit-learn/scikit-learn|Feature Request|s3 page 2+",
+  "scikit-learn/scikit-learn|Feature Request|s4 page 2+",
+  "scikit-learn/scikit-learn|Feature Request|s5 page 2+",
+  "scikit-learn/scikit-learn|Feature Request|s6 page 2+",
+  "scikit-learn/scikit-learn|Feature Request|s7 page 2+",
+  "scikit-learn/scikit-learn|Feature Request|s8 page 2+",
+  "scikit-learn/scikit-learn|Documentation|s0 page 2+",
+  "scikit-learn/scikit-learn|Documentation|s1 page 2+",
+  "scikit-learn/scikit-learn|Documentation|s2 page 2+",
+  "scikit-learn/scikit-learn|Documentation|s3 page 2+",
+  "scikit-learn/scikit-learn|Documentation|s4 page 2+",
+  "scikit-learn/scikit-learn|Documentation|s5 page 2+",
+  "scikit-learn/scikit-learn|Documentation|s6 page 2+",
+  "scikit-learn/scikit-learn|Documentation|s7 page 2+",
+  "scikit-learn/scikit-learn|Documentation|s8 page 2+"
+ ],
+ "call_log": [
+  {
+   "n": 1,
+   "url": "https://api.github.com/rate_limit",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4991",
+   "X-RateLimit-Reset": "1797283765"
+  },
+  {
+   "n": 2,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22bug%22+-label%3A%22Enhancement%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2015-07-01..2016-08-21&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "29",
+   "X-RateLimit-Reset": "1797281379"
+  },
+  {
+   "n": 3,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22bug%22+-label%3A%22Enhancement%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2016-08-22..2017-10-14&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "28",
+   "X-RateLimit-Reset": "1797281379"
+  },
+  {
+   "n": 4,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22bug%22+-label%3A%22Enhancement%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2017-10-15..2018-12-07&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "27",
+   "X-RateLimit-Reset": "1797281379"
+  },
+  {
+   "n": 5,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22bug%22+-label%3A%22Enhancement%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2018-12-08..2020-01-29&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "26",
+   "X-RateLimit-Reset": "1797281379"
+  },
+  {
+   "n": 6,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22bug%22+-label%3A%22Enhancement%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2020-01-30..2021-03-22&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "25",
+   "X-RateLimit-Reset": "1797281379"
+  },
+  {
+   "n": 7,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22bug%22+-label%3A%22Enhancement%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2021-03-23..2022-05-15&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "24",
+   "X-RateLimit-Reset": "1797281379"
+  },
+  {
+   "n": 8,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22bug%22+-label%3A%22Enhancement%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2022-05-16..2023-07-08&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "23",
+   "X-RateLimit-Reset": "1797281379"
+  },
+  {
+   "n": 9,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22bug%22+-label%3A%22Enhancement%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2023-07-09..2024-08-29&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "22",
+   "X-RateLimit-Reset": "1797281379"
+  },
+  {
+   "n": 10,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22bug%22+-label%3A%22Enhancement%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2024-08-30..2025-10-21&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "21",
+   "X-RateLimit-Reset": "1797281379"
+  },
+  {
+   "n": 11,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22bug%22+-label%3A%22Enhancement%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2025-10-22..2026-12-14&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "20",
+   "X-RateLimit-Reset": "1797281379"
+  },
+  {
+   "n": 12,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22Enhancement%22%2C%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2015-07-01..2016-08-21&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "19",
+   "X-RateLimit-Reset": "1797281379"
+  },
+  {
+   "n": 13,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22Enhancement%22%2C%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2016-08-22..2017-10-14&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "18",
+   "X-RateLimit-Reset": "1797281379"
+  },
+  {
+   "n": 14,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22Enhancement%22%2C%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2017-10-15..2018-12-07&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "17",
+   "X-RateLimit-Reset": "1797281379"
+  },
+  {
+   "n": 15,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22Enhancement%22%2C%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2018-12-08..2020-01-29&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "16",
+   "X-RateLimit-Reset": "1797281379"
+  },
+  {
+   "n": 16,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22Enhancement%22%2C%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2020-01-30..2021-03-22&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "29",
+   "X-RateLimit-Reset": "1797281444"
+  },
+  {
+   "n": 17,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22Enhancement%22%2C%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2021-03-23..2022-05-15&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "28",
+   "X-RateLimit-Reset": "1797281444"
+  },
+  {
+   "n": 18,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22Enhancement%22%2C%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2022-05-16..2023-07-08&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "27",
+   "X-RateLimit-Reset": "1797281444"
+  },
+  {
+   "n": 19,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22Enhancement%22%2C%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2023-07-09..2024-08-29&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "26",
+   "X-RateLimit-Reset": "1797281444"
+  },
+  {
+   "n": 20,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22Enhancement%22%2C%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2024-08-30..2025-10-21&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "25",
+   "X-RateLimit-Reset": "1797281444"
+  },
+  {
+   "n": 21,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22Enhancement%22%2C%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2025-10-22..2026-12-14&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "24",
+   "X-RateLimit-Reset": "1797281444"
+  },
+  {
+   "n": 22,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22documentation%22+-label%3A%22bug%22+-label%3A%22Enhancement%22+-label%3A%22feature-request%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2015-07-01..2026-12-14&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "23",
+   "X-RateLimit-Reset": "1797281444"
+  },
+  {
+   "n": 23,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22question%22%2C%22support%22+-label%3A%22bug%22+-label%3A%22Enhancement%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+created%3A2015-07-01..2026-12-14&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "22",
+   "X-RateLimit-Reset": "1797281444"
+  },
+  {
+   "n": 24,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22bug%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+created%3A2015-07-01..2016-08-21&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "21",
+   "X-RateLimit-Reset": "1797281444"
+  },
+  {
+   "n": 25,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22bug%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+created%3A2016-08-22..2017-10-14&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "20",
+   "X-RateLimit-Reset": "1797281444"
+  },
+  {
+   "n": 26,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22bug%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+created%3A2017-10-15..2018-12-07&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "19",
+   "X-RateLimit-Reset": "1797281444"
+  },
+  {
+   "n": 27,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22bug%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+created%3A2018-12-08..2020-01-29&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "18",
+   "X-RateLimit-Reset": "1797281444"
+  },
+  {
+   "n": 28,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22bug%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+created%3A2020-01-30..2021-03-22&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "17",
+   "X-RateLimit-Reset": "1797281444"
+  },
+  {
+   "n": 29,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22bug%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+created%3A2021-03-23..2022-05-15&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "16",
+   "X-RateLimit-Reset": "1797281444"
+  },
+  {
+   "n": 30,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22bug%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+created%3A2022-05-16..2023-07-08&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "29",
+   "X-RateLimit-Reset": "1797281512"
+  },
+  {
+   "n": 31,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22bug%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+created%3A2023-07-09..2024-08-29&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "28",
+   "X-RateLimit-Reset": "1797281512"
+  },
+  {
+   "n": 32,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22bug%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+created%3A2024-08-30..2025-10-21&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "27",
+   "X-RateLimit-Reset": "1797281512"
+  },
+  {
+   "n": 33,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22bug%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+created%3A2025-10-22..2026-12-14&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "26",
+   "X-RateLimit-Reset": "1797281512"
+  },
+  {
+   "n": 34,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+created%3A2015-07-01..2016-08-21&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "25",
+   "X-RateLimit-Reset": "1797281512"
+  },
+  {
+   "n": 35,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+created%3A2016-08-22..2017-10-14&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "24",
+   "X-RateLimit-Reset": "1797281512"
+  },
+  {
+   "n": 36,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+created%3A2017-10-15..2018-12-07&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "23",
+   "X-RateLimit-Reset": "1797281512"
+  },
+  {
+   "n": 37,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+created%3A2018-12-08..2020-01-29&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "22",
+   "X-RateLimit-Reset": "1797281512"
+  },
+  {
+   "n": 38,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+created%3A2020-01-30..2021-03-22&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "21",
+   "X-RateLimit-Reset": "1797281512"
+  },
+  {
+   "n": 39,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+created%3A2021-03-23..2022-05-15&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "20",
+   "X-RateLimit-Reset": "1797281512"
+  },
+  {
+   "n": 40,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+created%3A2022-05-16..2023-07-08&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "19",
+   "X-RateLimit-Reset": "1797281512"
+  },
+  {
+   "n": 41,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+created%3A2023-07-09..2024-08-29&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "18",
+   "X-RateLimit-Reset": "1797281512"
+  },
+  {
+   "n": 42,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+created%3A2024-08-30..2025-10-21&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "17",
+   "X-RateLimit-Reset": "1797281512"
+  },
+  {
+   "n": 43,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+created%3A2025-10-22..2026-12-14&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "16",
+   "X-RateLimit-Reset": "1797281512"
+  },
+  {
+   "n": 44,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22documentation%22+-label%3A%22bug%22+-label%3A%22feature-request%22+created%3A2015-07-01..2026-12-14&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "29",
+   "X-RateLimit-Reset": "1797281573"
+  },
+  {
+   "n": 45,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Fhelpdesk+is%3Aissue+label%3A%22bug%22+-label%3A%22enhancement%22+-label%3A%22feature%22+-label%3A%22documentation%22+-label%3A%22question%22+created%3A2015-07-01..2026-12-14&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "28",
+   "X-RateLimit-Reset": "1797281573"
+  },
+  {
+   "n": 46,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Fhelpdesk+is%3Aissue+label%3A%22enhancement%22%2C%22feature%22+-label%3A%22bug%22+-label%3A%22documentation%22+-label%3A%22question%22+created%3A2015-07-01..2026-12-14&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "27",
+   "X-RateLimit-Reset": "1797281573"
+  },
+  {
+   "n": 47,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Fhelpdesk+is%3Aissue+label%3A%22documentation%22+-label%3A%22bug%22+-label%3A%22enhancement%22+-label%3A%22feature%22+-label%3A%22question%22+created%3A2015-07-01..2026-12-14&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "26",
+   "X-RateLimit-Reset": "1797281573"
+  },
+  {
+   "n": 48,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Fhelpdesk+is%3Aissue+label%3A%22question%22+-label%3A%22bug%22+-label%3A%22enhancement%22+-label%3A%22feature%22+-label%3A%22documentation%22+created%3A2015-07-01..2026-12-14&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "25",
+   "X-RateLimit-Reset": "1797281573"
+  },
+  {
+   "n": 49,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Bug%22+-label%3A%22Enhancement%22+-label%3A%22New+Feature%22+-label%3A%22Documentation%22+-label%3A%22Question%22+created%3A2015-07-01..2016-08-21&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "24",
+   "X-RateLimit-Reset": "1797281573"
+  },
+  {
+   "n": 50,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Bug%22+-label%3A%22Enhancement%22+-label%3A%22New+Feature%22+-label%3A%22Documentation%22+-label%3A%22Question%22+created%3A2016-08-22..2017-10-14&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "23",
+   "X-RateLimit-Reset": "1797281573"
+  },
+  {
+   "n": 51,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Bug%22+-label%3A%22Enhancement%22+-label%3A%22New+Feature%22+-label%3A%22Documentation%22+-label%3A%22Question%22+created%3A2017-10-15..2018-12-07&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "22",
+   "X-RateLimit-Reset": "1797281573"
+  },
+  {
+   "n": 52,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Bug%22+-label%3A%22Enhancement%22+-label%3A%22New+Feature%22+-label%3A%22Documentation%22+-label%3A%22Question%22+created%3A2018-12-08..2020-01-29&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "21",
+   "X-RateLimit-Reset": "1797281573"
+  },
+  {
+   "n": 53,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Bug%22+-label%3A%22Enhancement%22+-label%3A%22New+Feature%22+-label%3A%22Documentation%22+-label%3A%22Question%22+created%3A2020-01-30..2021-03-22&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "20",
+   "X-RateLimit-Reset": "1797281573"
+  },
+  {
+   "n": 54,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Bug%22+-label%3A%22Enhancement%22+-label%3A%22New+Feature%22+-label%3A%22Documentation%22+-label%3A%22Question%22+created%3A2021-03-23..2022-05-15&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "19",
+   "X-RateLimit-Reset": "1797281573"
+  },
+  {
+   "n": 55,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Bug%22+-label%3A%22Enhancement%22+-label%3A%22New+Feature%22+-label%3A%22Documentation%22+-label%3A%22Question%22+created%3A2022-05-16..2023-07-08&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "18",
+   "X-RateLimit-Reset": "1797281573"
+  },
+  {
+   "n": 56,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Bug%22+-label%3A%22Enhancement%22+-label%3A%22New+Feature%22+-label%3A%22Documentation%22+-label%3A%22Question%22+created%3A2023-07-09..2024-08-29&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "17",
+   "X-RateLimit-Reset": "1797281573"
+  },
+  {
+   "n": 57,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Bug%22+-label%3A%22Enhancement%22+-label%3A%22New+Feature%22+-label%3A%22Documentation%22+-label%3A%22Question%22+created%3A2024-08-30..2025-10-21&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "16",
+   "X-RateLimit-Reset": "1797281573"
+  },
+  {
+   "n": 58,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Bug%22+-label%3A%22Enhancement%22+-label%3A%22New+Feature%22+-label%3A%22Documentation%22+-label%3A%22Question%22+created%3A2025-10-22..2026-12-14&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "29",
+   "X-RateLimit-Reset": "1797281637"
+  },
+  {
+   "n": 59,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Enhancement%22%2C%22New+Feature%22+-label%3A%22Bug%22+-label%3A%22Documentation%22+-label%3A%22Question%22+created%3A2015-07-01..2016-08-21&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "28",
+   "X-RateLimit-Reset": "1797281637"
+  },
+  {
+   "n": 60,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Enhancement%22%2C%22New+Feature%22+-label%3A%22Bug%22+-label%3A%22Documentation%22+-label%3A%22Question%22+created%3A2016-08-22..2017-10-14&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "27",
+   "X-RateLimit-Reset": "1797281637"
+  },
+  {
+   "n": 61,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Enhancement%22%2C%22New+Feature%22+-label%3A%22Bug%22+-label%3A%22Documentation%22+-label%3A%22Question%22+created%3A2017-10-15..2018-12-07&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "26",
+   "X-RateLimit-Reset": "1797281637"
+  },
+  {
+   "n": 62,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Enhancement%22%2C%22New+Feature%22+-label%3A%22Bug%22+-label%3A%22Documentation%22+-label%3A%22Question%22+created%3A2018-12-08..2020-01-29&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "25",
+   "X-RateLimit-Reset": "1797281637"
+  },
+  {
+   "n": 63,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Enhancement%22%2C%22New+Feature%22+-label%3A%22Bug%22+-label%3A%22Documentation%22+-label%3A%22Question%22+created%3A2020-01-30..2021-03-22&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "24",
+   "X-RateLimit-Reset": "1797281637"
+  },
+  {
+   "n": 64,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Enhancement%22%2C%22New+Feature%22+-label%3A%22Bug%22+-label%3A%22Documentation%22+-label%3A%22Question%22+created%3A2021-03-23..2022-05-15&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "23",
+   "X-RateLimit-Reset": "1797281637"
+  },
+  {
+   "n": 65,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Enhancement%22%2C%22New+Feature%22+-label%3A%22Bug%22+-label%3A%22Documentation%22+-label%3A%22Question%22+created%3A2022-05-16..2023-07-08&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "22",
+   "X-RateLimit-Reset": "1797281637"
+  },
+  {
+   "n": 66,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Enhancement%22%2C%22New+Feature%22+-label%3A%22Bug%22+-label%3A%22Documentation%22+-label%3A%22Question%22+created%3A2023-07-09..2024-08-29&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "21",
+   "X-RateLimit-Reset": "1797281637"
+  },
+  {
+   "n": 67,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Enhancement%22%2C%22New+Feature%22+-label%3A%22Bug%22+-label%3A%22Documentation%22+-label%3A%22Question%22+created%3A2024-08-30..2025-10-21&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "20",
+   "X-RateLimit-Reset": "1797281637"
+  },
+  {
+   "n": 68,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Enhancement%22%2C%22New+Feature%22+-label%3A%22Bug%22+-label%3A%22Documentation%22+-label%3A%22Question%22+created%3A2025-10-22..2026-12-14&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "19",
+   "X-RateLimit-Reset": "1797281637"
+  },
+  {
+   "n": 69,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Documentation%22+-label%3A%22Bug%22+-label%3A%22Enhancement%22+-label%3A%22New+Feature%22+-label%3A%22Question%22+created%3A2015-07-01..2016-08-21&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "18",
+   "X-RateLimit-Reset": "1797281637"
+  },
+  {
+   "n": 70,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Documentation%22+-label%3A%22Bug%22+-label%3A%22Enhancement%22+-label%3A%22New+Feature%22+-label%3A%22Question%22+created%3A2016-08-22..2017-10-14&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "17",
+   "X-RateLimit-Reset": "1797281637"
+  },
+  {
+   "n": 71,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Documentation%22+-label%3A%22Bug%22+-label%3A%22Enhancement%22+-label%3A%22New+Feature%22+-label%3A%22Question%22+created%3A2017-10-15..2018-12-07&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "16",
+   "X-RateLimit-Reset": "1797281637"
+  },
+  {
+   "n": 72,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Documentation%22+-label%3A%22Bug%22+-label%3A%22Enhancement%22+-label%3A%22New+Feature%22+-label%3A%22Question%22+created%3A2018-12-08..2020-01-29&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "29",
+   "X-RateLimit-Reset": "1797281702"
+  },
+  {
+   "n": 73,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Documentation%22+-label%3A%22Bug%22+-label%3A%22Enhancement%22+-label%3A%22New+Feature%22+-label%3A%22Question%22+created%3A2020-01-30..2021-03-22&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "28",
+   "X-RateLimit-Reset": "1797281702"
+  },
+  {
+   "n": 74,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Documentation%22+-label%3A%22Bug%22+-label%3A%22Enhancement%22+-label%3A%22New+Feature%22+-label%3A%22Question%22+created%3A2021-03-23..2022-05-15&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "27",
+   "X-RateLimit-Reset": "1797281702"
+  },
+  {
+   "n": 75,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Documentation%22+-label%3A%22Bug%22+-label%3A%22Enhancement%22+-label%3A%22New+Feature%22+-label%3A%22Question%22+created%3A2022-05-16..2023-07-08&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "26",
+   "X-RateLimit-Reset": "1797281702"
+  },
+  {
+   "n": 76,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Documentation%22+-label%3A%22Bug%22+-label%3A%22Enhancement%22+-label%3A%22New+Feature%22+-label%3A%22Question%22+created%3A2023-07-09..2024-08-29&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "25",
+   "X-RateLimit-Reset": "1797281702"
+  },
+  {
+   "n": 77,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Documentation%22+-label%3A%22Bug%22+-label%3A%22Enhancement%22+-label%3A%22New+Feature%22+-label%3A%22Question%22+created%3A2024-08-30..2025-10-21&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "24",
+   "X-RateLimit-Reset": "1797281702"
+  },
+  {
+   "n": 78,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Documentation%22+-label%3A%22Bug%22+-label%3A%22Enhancement%22+-label%3A%22New+Feature%22+-label%3A%22Question%22+created%3A2025-10-22..2026-12-14&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "23",
+   "X-RateLimit-Reset": "1797281702"
+  },
+  {
+   "n": 79,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Question%22+-label%3A%22Bug%22+-label%3A%22Enhancement%22+-label%3A%22New+Feature%22+-label%3A%22Documentation%22+created%3A2015-07-01..2026-12-14&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "22",
+   "X-RateLimit-Reset": "1797281702"
+  },
+  {
+   "n": 80,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22question%22%2C%22support%22+-label%3A%22bug%22+-label%3A%22Enhancement%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+created%3A2015-07-01..2026-12-14&sort=created&order=desc&per_page=100&page=2",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "21",
+   "X-RateLimit-Reset": "1797281702"
+  },
+  {
+   "n": 81,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Fhelpdesk+is%3Aissue+label%3A%22bug%22+-label%3A%22enhancement%22+-label%3A%22feature%22+-label%3A%22documentation%22+-label%3A%22question%22+created%3A2015-07-01..2026-12-14&sort=created&order=desc&per_page=100&page=2",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "20",
+   "X-RateLimit-Reset": "1797281702"
+  },
+  {
+   "n": 82,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Fhelpdesk+is%3Aissue+label%3A%22bug%22+-label%3A%22enhancement%22+-label%3A%22feature%22+-label%3A%22documentation%22+-label%3A%22question%22+created%3A2015-07-01..2026-12-14&sort=created&order=desc&per_page=100&page=3",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "19",
+   "X-RateLimit-Reset": "1797281702"
+  },
+  {
+   "n": 83,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Fhelpdesk+is%3Aissue+label%3A%22bug%22+-label%3A%22enhancement%22+-label%3A%22feature%22+-label%3A%22documentation%22+-label%3A%22question%22+created%3A2015-07-01..2026-12-14&sort=created&order=desc&per_page=100&page=4",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "18",
+   "X-RateLimit-Reset": "1797281702"
+  },
+  {
+   "n": 84,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Fhelpdesk+is%3Aissue+label%3A%22enhancement%22%2C%22feature%22+-label%3A%22bug%22+-label%3A%22documentation%22+-label%3A%22question%22+created%3A2015-07-01..2026-12-14&sort=created&order=desc&per_page=100&page=2",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "17",
+   "X-RateLimit-Reset": "1797281702"
+  },
+  {
+   "n": 85,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Fhelpdesk+is%3Aissue+label%3A%22enhancement%22%2C%22feature%22+-label%3A%22bug%22+-label%3A%22documentation%22+-label%3A%22question%22+created%3A2015-07-01..2026-12-14&sort=created&order=desc&per_page=100&page=3",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "16",
+   "X-RateLimit-Reset": "1797281702"
+  },
+  {
+   "n": 86,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+label%3A%22Question%22+-label%3A%22Bug%22+-label%3A%22Enhancement%22+-label%3A%22New+Feature%22+-label%3A%22Documentation%22+created%3A2015-07-01..2026-12-14&sort=created&order=desc&per_page=100&page=2",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "29",
+   "X-RateLimit-Reset": "1797281764"
+  },
+  {
+   "n": 87,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+%22duplicate+of%22&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "28",
+   "X-RateLimit-Reset": "1797281764"
+  },
+  {
+   "n": 88,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+%22duplicate+of%22&sort=created&order=desc&per_page=100&page=2",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "27",
+   "X-RateLimit-Reset": "1797281764"
+  },
+  {
+   "n": 89,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+%22duplicate+of%22&sort=created&order=desc&per_page=100&page=3",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "26",
+   "X-RateLimit-Reset": "1797281764"
+  },
+  {
+   "n": 90,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22duplicate%22&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "25",
+   "X-RateLimit-Reset": "1797281764"
+  },
+  {
+   "n": 91,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+%22duplicate+of%22&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "24",
+   "X-RateLimit-Reset": "1797281764"
+  },
+  {
+   "n": 92,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+%22duplicate+of%22&sort=created&order=desc&per_page=100&page=2",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "23",
+   "X-RateLimit-Reset": "1797281764"
+  },
+  {
+   "n": 93,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Fhelpdesk+is%3Aissue+%22duplicate+of%22&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "22",
+   "X-RateLimit-Reset": "1797281764"
+  },
+  {
+   "n": 94,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Fhelpdesk+is%3Aissue+label%3A%22duplicate%22&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "21",
+   "X-RateLimit-Reset": "1797281764"
+  },
+  {
+   "n": 95,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+%22duplicate+of%22&sort=created&order=desc&per_page=100&page=1",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "20",
+   "X-RateLimit-Reset": "1797281764"
+  },
+  {
+   "n": 96,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+%22duplicate+of%22&sort=created&order=desc&per_page=100&page=2",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "19",
+   "X-RateLimit-Reset": "1797281764"
+  },
+  {
+   "n": 97,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+%22duplicate+of%22&sort=created&order=desc&per_page=100&page=3",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "18",
+   "X-RateLimit-Reset": "1797281764"
+  },
+  {
+   "n": 98,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+%22duplicate+of%22&sort=created&order=desc&per_page=100&page=4",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "17",
+   "X-RateLimit-Reset": "1797281764"
+  },
+  {
+   "n": 99,
+   "url": "https://api.github.com/search/issues?q=repo%3Ascikit-learn%2Fscikit-learn+is%3Aissue+%22duplicate+of%22&sort=created&order=desc&per_page=100&page=5",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "16",
+   "X-RateLimit-Reset": "1797281764"
+  },
+  {
+   "n": 100,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/2425/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4999",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 101,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/3109/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4998",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 102,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/3161/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4997",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 103,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/3162/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4996",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 104,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/3185/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4995",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 105,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/3606/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4994",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 106,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/3775/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4993",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 107,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/3881/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4992",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 108,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/4058/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4991",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 109,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/4346/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4990",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 110,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/6695/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4989",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 111,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/6735/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4988",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 112,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/6949/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4987",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 113,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/7758/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4986",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 114,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/8293/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4985",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 115,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/8411/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4984",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 116,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/8686/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4983",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 117,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/8759/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4982",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 118,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/8876/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4981",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 119,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/8910/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4980",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 120,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/9994/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4979",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 121,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/10481/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4978",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 122,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/10889/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4977",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 123,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/11658/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4976",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 124,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/11866/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4975",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 125,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/12181/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4974",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 126,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/12247/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4973",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 127,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/12407/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4972",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 128,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/12665/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4971",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 129,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/12744/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4970",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 130,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/15977/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4969",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 131,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/22240/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4968",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 132,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/54904/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4967",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 133,
+   "url": "https://api.github.com/repos/frappe/erpnext/issues/66672/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4966",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 134,
+   "url": "https://api.github.com/repos/frappe/helpdesk/issues/841/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4965",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 135,
+   "url": "https://api.github.com/repos/frappe/helpdesk/issues/842/comments?per_page=100",
+   "status": 200,
+   "X-RateLimit-Resource": "core",
+   "X-RateLimit-Remaining": "4964",
+   "X-RateLimit-Reset": "1797283985"
+  },
+  {
+   "n": 136,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+created%3A2021-03-23..2022-05-15&sort=created&order=desc&per_page=100&page=2",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "29",
+   "X-RateLimit-Reset": "1797281833"
+  },
+  {
+   "n": 137,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+created%3A2022-05-16..2023-07-08&sort=created&order=desc&per_page=100&page=2",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "28",
+   "X-RateLimit-Reset": "1797281833"
+  },
+  {
+   "n": 138,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+created%3A2023-07-09..2024-08-29&sort=created&order=desc&per_page=100&page=2",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "27",
+   "X-RateLimit-Reset": "1797281833"
+  },
+  {
+   "n": 139,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+created%3A2024-08-30..2025-10-21&sort=created&order=desc&per_page=100&page=2",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "26",
+   "X-RateLimit-Reset": "1797281833"
+  },
+  {
+   "n": 140,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+created%3A2025-10-22..2026-12-14&sort=created&order=desc&per_page=100&page=2",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "25",
+   "X-RateLimit-Reset": "1797281833"
+  },
+  {
+   "n": 141,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22bug%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+created%3A2020-01-30..2021-03-22&sort=created&order=desc&per_page=100&page=2",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "24",
+   "X-RateLimit-Reset": "1797281833"
+  },
+  {
+   "n": 142,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22bug%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+created%3A2021-03-23..2022-05-15&sort=created&order=desc&per_page=100&page=2",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "23",
+   "X-RateLimit-Reset": "1797281833"
+  },
+  {
+   "n": 143,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22bug%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+created%3A2022-05-16..2023-07-08&sort=created&order=desc&per_page=100&page=2",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "22",
+   "X-RateLimit-Reset": "1797281833"
+  },
+  {
+   "n": 144,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22bug%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+created%3A2023-07-09..2024-08-29&sort=created&order=desc&per_page=100&page=2",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "21",
+   "X-RateLimit-Reset": "1797281833"
+  },
+  {
+   "n": 145,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22bug%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+created%3A2024-08-30..2025-10-21&sort=created&order=desc&per_page=100&page=2",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "20",
+   "X-RateLimit-Reset": "1797281833"
+  },
+  {
+   "n": 146,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ffrappe+is%3Aissue+label%3A%22bug%22+-label%3A%22feature-request%22+-label%3A%22documentation%22+created%3A2025-10-22..2026-12-14&sort=created&order=desc&per_page=100&page=2",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "19",
+   "X-RateLimit-Reset": "1797281833"
+  },
+  {
+   "n": 147,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22Enhancement%22%2C%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2017-10-15..2018-12-07&sort=created&order=desc&per_page=100&page=2",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "18",
+   "X-RateLimit-Reset": "1797281833"
+  },
+  {
+   "n": 148,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22Enhancement%22%2C%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2018-12-08..2020-01-29&sort=created&order=desc&per_page=100&page=2",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "17",
+   "X-RateLimit-Reset": "1797281833"
+  },
+  {
+   "n": 149,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22Enhancement%22%2C%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2020-01-30..2021-03-22&sort=created&order=desc&per_page=100&page=2",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "29",
+   "X-RateLimit-Reset": "1797281894"
+  },
+  {
+   "n": 150,
+   "url": "https://api.github.com/search/issues?q=repo%3Afrappe%2Ferpnext+is%3Aissue+label%3A%22Enhancement%22%2C%22feature-request%22+-label%3A%22bug%22+-label%3A%22documentation%22+-label%3A%22question%22+-label%3A%22support%22+created%3A2021-03-23..2022-05-15&sort=created&order=desc&per_page=100&page=2",
+   "status": 200,
+   "X-RateLimit-Resource": "search",
+   "X-RateLimit-Remaining": "28",
+   "X-RateLimit-Reset": "1797281894"
+  }
+ ]
+}

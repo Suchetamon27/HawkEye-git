@@ -1,4 +1,3 @@
 # Model training
 
-Future training code belongs here after the dataset and evaluation rules are
-established. Phase 0 includes no training code or generated predictions.
+`baselines.py` trains the Phase 1 baselines (majority class, Logistic Regression, calibrated LinearSVC) on `title_clean + body_clean` and writes `docs/phase1/baseline_metrics.json`. Hyperparameters and abstention thresholds come from the validation split only. No model artifact is committed.

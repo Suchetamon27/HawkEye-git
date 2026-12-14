@@ -1,0 +1,56 @@
+{
+ "per_repo": {
+  "frappe/erpnext": {
+   "dup_phrase_search_hits_fetched": 280,
+   "hits_without_reference_in_title_body": 278,
+   "duplicate_labelled_fetched": 34,
+   "duplicate_labelled_with_comment_reference": 10,
+   "reference_pairs": 12,
+   "pairs_target_fetched_in_snapshot": 0,
+   "pairs_both_in_classification_dataset": 0,
+   "distinct_query_issues": 12
+  },
+  "frappe/frappe": {
+   "dup_phrase_search_hits_fetched": 177,
+   "hits_without_reference_in_title_body": 177,
+   "duplicate_labelled_fetched": 0,
+   "duplicate_labelled_with_comment_reference": 0,
+   "reference_pairs": 0,
+   "pairs_target_fetched_in_snapshot": 0,
+   "pairs_both_in_classification_dataset": 0,
+   "distinct_query_issues": 0
+  },
+  "frappe/helpdesk": {
+   "dup_phrase_search_hits_fetched": 13,
+   "hits_without_reference_in_title_body": 13,
+   "duplicate_labelled_fetched": 2,
+   "duplicate_labelled_with_comment_reference": 0,
+   "reference_pairs": 0,
+   "pairs_target_fetched_in_snapshot": 0,
+   "pairs_both_in_classification_dataset": 0,
+   "distinct_query_issues": 0
+  },
+  "scikit-learn/scikit-learn": {
+   "dup_phrase_search_hits_fetched": 483,
+   "hits_without_reference_in_title_body": 481,
+   "duplicate_labelled_fetched": 0,
+   "duplicate_labelled_with_comment_reference": 0,
+   "reference_pairs": 2,
+   "pairs_target_fetched_in_snapshot": 0,
+   "pairs_both_in_classification_dataset": 0,
+   "distinct_query_issues": 2
+  }
+ },
+ "total_reference_pairs": 14,
+ "distinct_query_issues": 14,
+ "hard_negative_candidates": 0,
+ "labelled_with_comment_reference": {
+  "frappe/erpnext": 10
+ },
+ "reviewed_pairs": 0,
+ "notes": [
+  "Reference pairs are syntactic matches of 'duplicate of #N' (or URL) in the same repo; they are unreviewed candidates.",
+  "Phrase hits without a title/body reference matched in comments, which were not fetched for them (budget).",
+  "Hard negatives: for each positive query issue in the classification dataset, the most TF-IDF-similar same-repo dataset issue that is not linked to it."
+ ]
+}

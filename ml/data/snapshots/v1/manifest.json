@@ -1,0 +1,391 @@
+{
+ "version": "v1",
+ "built_at": "2026-12-14T21:01:25+00:00",
+ "window": [
+  "2015-07-01",
+  "2026-12-14"
+ ],
+ "cap_per_repo_class": 1000,
+ "sources": "GitHub REST Search API, read-only; queries and totals in docs/phase1/fetch_log.json",
+ "strict_label_mapping": {
+  "frappe/erpnext": {
+   "Bug": [
+    "bug"
+   ],
+   "Feature Request": [
+    "Enhancement",
+    "feature-request"
+   ],
+   "Documentation": [
+    "documentation"
+   ],
+   "Question/Support": [
+    "question",
+    "support"
+   ]
+  },
+  "frappe/frappe": {
+   "Bug": [
+    "bug"
+   ],
+   "Feature Request": [
+    "feature-request"
+   ],
+   "Documentation": [
+    "documentation"
+   ],
+   "Question/Support": []
+  },
+  "frappe/helpdesk": {
+   "Bug": [
+    "bug"
+   ],
+   "Feature Request": [
+    "enhancement",
+    "feature"
+   ],
+   "Documentation": [
+    "documentation"
+   ],
+   "Question/Support": [
+    "question"
+   ]
+  },
+  "scikit-learn/scikit-learn": {
+   "Bug": [
+    "Bug"
+   ],
+   "Feature Request": [
+    "Enhancement",
+    "New Feature"
+   ],
+   "Documentation": [
+    "Documentation"
+   ],
+   "Question/Support": [
+    "Question"
+   ]
+  }
+ },
+ "exact_in_window_counts": {
+  "frappe/erpnext": {
+   "Bug": 8524,
+   "Feature Request": 2932,
+   "Documentation": 47,
+   "Question/Support": 140
+  },
+  "frappe/frappe": {
+   "Bug": 4584,
+   "Feature Request": 1775,
+   "Documentation": 19
+  },
+  "frappe/helpdesk": {
+   "Bug": 362,
+   "Feature Request": 206,
+   "Documentation": 1,
+   "Question/Support": 3
+  },
+  "scikit-learn/scikit-learn": {
+   "Bug": 1931,
+   "Feature Request": 1553,
+   "Documentation": 1272,
+   "Question/Support": 115
+  }
+ },
+ "incomplete_count_queries": [],
+ "fetched_records": 8504,
+ "exclusions": {
+  "over_cap_time_spaced_downsample": 707,
+  "empty_after_cleaning": 25
+ },
+ "kept_per_repo_class": {
+  "frappe/erpnext": {
+   "Bug": 957,
+   "Feature Request": 993,
+   "Documentation": 37,
+   "Question/Support": 138
+  },
+  "frappe/frappe": {
+   "Bug": 1000,
+   "Feature Request": 998,
+   "Documentation": 19
+  },
+  "frappe/helpdesk": {
+   "Bug": 362,
+   "Feature Request": 204,
+   "Documentation": 1,
+   "Question/Support": 3
+  },
+  "scikit-learn/scikit-learn": {
+   "Bug": 1000,
+   "Feature Request": 970,
+   "Documentation": 975,
+   "Question/Support": 115
+  }
+ },
+ "split_counts": {
+  "train": {
+   "Bug": 2323,
+   "Feature Request": 2216,
+   "Documentation": 683,
+   "Question/Support": 180
+  },
+  "val": {
+   "Bug": 498,
+   "Feature Request": 475,
+   "Documentation": 146,
+   "Question/Support": 39
+  },
+  "test": {
+   "Bug": 498,
+   "Feature Request": 474,
+   "Documentation": 146,
+   "Question/Support": 37
+  },
+  "frappe_doc_transfer": {
+   "Bug": 0,
+   "Feature Request": 0,
+   "Documentation": 57,
+   "Question/Support": 0
+  }
+ },
+ "split_counts_by_repo": {
+  "train": {
+   "frappe/erpnext": {
+    "Bug": 706,
+    "Feature Request": 744,
+    "Question/Support": 134
+   },
+   "frappe/frappe": {
+    "Bug": 693,
+    "Feature Request": 572
+   },
+   "frappe/helpdesk": {
+    "Bug": 136,
+    "Feature Request": 145
+   },
+   "scikit-learn/scikit-learn": {
+    "Bug": 788,
+    "Feature Request": 755,
+    "Documentation": 683,
+    "Question/Support": 46
+   }
+  },
+  "val": {
+   "frappe/erpnext": {
+    "Bug": 120,
+    "Feature Request": 82,
+    "Question/Support": 1
+   },
+   "frappe/frappe": {
+    "Bug": 150,
+    "Feature Request": 214
+   },
+   "frappe/helpdesk": {
+    "Bug": 124,
+    "Feature Request": 42
+   },
+   "scikit-learn/scikit-learn": {
+    "Bug": 104,
+    "Feature Request": 137,
+    "Documentation": 146,
+    "Question/Support": 38
+   }
+  },
+  "test": {
+   "frappe/erpnext": {
+    "Bug": 131,
+    "Feature Request": 167,
+    "Question/Support": 3
+   },
+   "frappe/frappe": {
+    "Bug": 157,
+    "Feature Request": 212
+   },
+   "frappe/helpdesk": {
+    "Bug": 102,
+    "Feature Request": 17,
+    "Question/Support": 3
+   },
+   "scikit-learn/scikit-learn": {
+    "Bug": 108,
+    "Feature Request": 78,
+    "Documentation": 146,
+    "Question/Support": 31
+   }
+  },
+  "frappe_doc_transfer": {
+   "frappe/erpnext": {
+    "Documentation": 37
+   },
+   "frappe/frappe": {
+    "Documentation": 19
+   },
+   "frappe/helpdesk": {
+    "Documentation": 1
+   }
+  }
+ },
+ "dedup_and_split": {
+  "boilerplate_lines": {
+   "frappe/erpnext": 21,
+   "frappe/frappe": 8,
+   "frappe/helpdesk": 4,
+   "scikit-learn/scikit-learn": 9
+  },
+  "exact_duplicate_unions": 7,
+  "near_duplicate_pairs": 38,
+  "near_duplicate_examples": [
+   {
+    "a": "frappe/erpnext#49583",
+    "b": "frappe/frappe#34010",
+    "cosine": 1.0,
+    "same_class": true
+   },
+   {
+    "a": "frappe/frappe#43959",
+    "b": "frappe/frappe#27174",
+    "cosine": 1.0,
+    "same_class": true
+   },
+   {
+    "a": "scikit-learn/scikit-learn#19082",
+    "b": "scikit-learn/scikit-learn#19081",
+    "cosine": 1.0,
+    "same_class": true
+   },
+   {
+    "a": "frappe/erpnext#50133",
+    "b": "frappe/erpnext#50127",
+    "cosine": 1.0,
+    "same_class": false
+   },
+   {
+    "a": "frappe/helpdesk#675",
+    "b": "frappe/helpdesk#658",
+    "cosine": 1.0,
+    "same_class": true
+   },
+   {
+    "a": "scikit-learn/scikit-learn#33743",
+    "b": "scikit-learn/scikit-learn#33742",
+    "cosine": 1.0,
+    "same_class": true
+   },
+   {
+    "a": "frappe/erpnext#20304",
+    "b": "frappe/frappe#9960",
+    "cosine": 1.0,
+    "same_class": true
+   },
+   {
+    "a": "frappe/erpnext#28755",
+    "b": "frappe/erpnext#28754",
+    "cosine": 1.0,
+    "same_class": true
+   },
+   {
+    "a": "frappe/erpnext#71113",
+    "b": "frappe/erpnext#71107",
+    "cosine": 1.0,
+    "same_class": true
+   },
+   {
+    "a": "frappe/frappe#20936",
+    "b": "frappe/frappe#20935",
+    "cosine": 0.996,
+    "same_class": true
+   },
+   {
+    "a": "frappe/erpnext#30421",
+    "b": "frappe/frappe#16404",
+    "cosine": 0.994,
+    "same_class": true
+   },
+   {
+    "a": "scikit-learn/scikit-learn#34675",
+    "b": "scikit-learn/scikit-learn#34674",
+    "cosine": 0.991,
+    "same_class": true
+   },
+   {
+    "a": "frappe/erpnext#14177",
+    "b": "frappe/erpnext#34108",
+    "cosine": 0.988,
+    "same_class": true
+   },
+   {
+    "a": "scikit-learn/scikit-learn#19178",
+    "b": "scikit-learn/scikit-learn#19177",
+    "cosine": 0.978,
+    "same_class": true
+   },
+   {
+    "a": "frappe/erpnext#30411",
+    "b": "frappe/erpnext#30410",
+    "cosine": 0.975,
+    "same_class": true
+   }
+  ],
+  "duplicate_reference_unions": 0,
+  "groups": 7735,
+  "multi_issue_groups": 36,
+  "mixed_class_groups": 1,
+  "protocol": "per_class_chronological",
+  "global_cutoff_counts": {
+   "train": {
+    "Bug": 2134,
+    "Feature Request": 2255,
+    "Documentation": 762,
+    "Question/Support": 250
+   },
+   "val": {
+    "Bug": 591,
+    "Feature Request": 442,
+    "Documentation": 123,
+    "Question/Support": 1
+   },
+   "test": {
+    "Bug": 594,
+    "Feature Request": 468,
+    "Documentation": 90,
+    "Question/Support": 5
+   },
+   "frappe_doc_transfer": {
+    "Bug": 0,
+    "Feature Request": 0,
+    "Documentation": 57,
+    "Question/Support": 0
+   }
+  },
+  "split_date_ranges": {
+   "train": [
+    "2015-07-02T05:37:53Z",
+    "2024-08-05T12:19:42Z"
+   ],
+   "val": [
+    "2020-03-23T22:05:31Z",
+    "2026-06-22T20:20:01Z"
+   ],
+   "test": [
+    "2020-08-19T14:15:10Z",
+    "2026-12-14T17:06:51Z"
+   ]
+  }
+ },
+ "cleaning_rules": [
+  "remove HTML comments",
+  "remove Markdown heading lines (template section headings)",
+  "remove bold-only label lines, '_No response_' and task-list checkbox lines",
+  "remove prose lines (outside code fences) repeated in >= max(20, 1% of) issues of the same repo (label-free)",
+  "strip target-revealing title prefixes ([Bug], Feature Request:, ENH, DOC, ...)",
+  "original title/body kept unchanged; cleaned text stored separately"
+ ],
+ "feature_policy": "Model inputs: title_clean + body_clean only. Labels are targets only. Comments, assignees, closed_at, state and reactions are never inputs.",
+ "dataset_file": {
+  "path": "ml/data/raw/snapshot_v1/dataset.jsonl.gz",
+  "committed": false,
+  "sha256": "77524886d4ab267d1dd829cdb85292cfd75988095c06c31254c2cd36d27414aa"
+ },
+ "issues_csv_sha256": "fd8a866b6cfc1286c6e5411fdd459c0cf1c027478fdd26c5b55ebeb615500e0a"
+}

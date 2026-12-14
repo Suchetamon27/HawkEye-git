@@ -1,5 +1,3 @@
 # Model evaluation
 
-Future evaluation code and reports belong here. Planned evaluation uses a
-chronological train/validation/test split and excludes pull requests from
-training. Phase 0 includes no evaluation implementation.
+Classification metrics are produced by `ml/training/baselines.py`. `duplicate_feasibility.py` mines duplicate references and writes an unreviewed candidate sheet to `ml/data/snapshots/<version>/duplicate_candidates.csv`. Comments are used only for evaluation ground truth, never as classifier inputs.
