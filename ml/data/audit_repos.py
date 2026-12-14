@@ -503,7 +503,7 @@ class Audit:
             self.fallback.update(triggered=False, reason="all classes >= threshold")
 
     def split_sufficiency(self) -> dict[str, Any]:
-        need = int(-(-MIN_PER_CLASS_PER_EVAL_SPLIT // SPLIT[2]))
+        need = -(-MIN_PER_CLASS_PER_EVAL_SPLIT * 100 // round(SPLIT[2] * 100))
         out = {}
         for scope, repos in {"frappe/erpnext": [self.primary], "frappe_trio": self.trio}.items():
             per = {}
