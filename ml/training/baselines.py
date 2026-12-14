@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+from sklearn.base import clone
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.dummy import DummyClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -236,11 +237,13 @@ def main() -> int:
     # Ablation: hold out every Frappe Question/Support issue from training, then score all of them.
     fq = lambda rs: np.array([r["repo"] in TRANSFER_REPOS and r["target"] == "Question/Support" for r in rs])  # noqa: E731
     keep = ~fq(tr)
-    abl = make("logistic_regression", best_c).fit(x_tr[keep], y_tr[keep])
+    vec_abl = clone(vec)
+    x_abl = vec_abl.fit_transform(arr(tr, "text_clean")[keep])
+    abl = make("logistic_regression", best_c).fit(x_abl, y_tr[keep])
     all_fq = [r for r in tr + va + te if r["repo"] in TRANSFER_REPOS and r["target"] == "Question/Support"]
-    p_fq = abl.predict(vec.transform(arr(all_fq, "text_clean"))) if all_fq else np.array([])
+    p_fq = abl.predict(vec_abl.transform(arr(all_fq, "text_clean"))) if all_fq else np.array([])
     results["frappe_question_support_transfer_ablation"] = {
-        "description": "LogisticRegression (same C) trained without any Frappe Question/Support issue; scored on all of them.",
+        "description": "LogisticRegression (same C) with vectorizer and model refit without any Frappe Question/Support issue; scored on all of them.",
         "train_question_support_examples": int((y_tr[keep] == "Question/Support").sum()),
         **slice_report(p_fq, "Question/Support"),
     }
