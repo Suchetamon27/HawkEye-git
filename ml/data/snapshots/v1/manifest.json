@@ -1,6 +1,6 @@
 {
  "version": "v1",
- "built_at": "2026-12-14T21:01:25+00:00",
+ "built_at": "2026-12-14T21:08:09+00:00",
  "window": [
   "2015-07-01",
   "2026-12-14"
@@ -178,11 +178,11 @@
     "Question/Support": 1
    },
    "frappe/frappe": {
-    "Bug": 150,
+    "Bug": 151,
     "Feature Request": 214
    },
    "frappe/helpdesk": {
-    "Bug": 124,
+    "Bug": 123,
     "Feature Request": 42
    },
    "scikit-learn/scikit-learn": {
@@ -199,11 +199,11 @@
     "Question/Support": 3
    },
    "frappe/frappe": {
-    "Bug": 157,
+    "Bug": 156,
     "Feature Request": 212
    },
    "frappe/helpdesk": {
-    "Bug": 102,
+    "Bug": 103,
     "Feature Request": 17,
     "Question/Support": 3
    },
@@ -234,7 +234,7 @@
    "scikit-learn/scikit-learn": 9
   },
   "exact_duplicate_unions": 7,
-  "near_duplicate_pairs": 38,
+  "near_duplicate_pairs": 37,
   "near_duplicate_examples": [
    {
     "a": "frappe/erpnext#49583",
@@ -255,26 +255,8 @@
     "same_class": true
    },
    {
-    "a": "frappe/erpnext#50133",
-    "b": "frappe/erpnext#50127",
-    "cosine": 1.0,
-    "same_class": false
-   },
-   {
-    "a": "frappe/helpdesk#675",
-    "b": "frappe/helpdesk#658",
-    "cosine": 1.0,
-    "same_class": true
-   },
-   {
-    "a": "scikit-learn/scikit-learn#33743",
-    "b": "scikit-learn/scikit-learn#33742",
-    "cosine": 1.0,
-    "same_class": true
-   },
-   {
-    "a": "frappe/erpnext#20304",
-    "b": "frappe/frappe#9960",
+    "a": "frappe/erpnext#71113",
+    "b": "frappe/erpnext#71107",
     "cosine": 1.0,
     "same_class": true
    },
@@ -285,8 +267,26 @@
     "same_class": true
    },
    {
-    "a": "frappe/erpnext#71113",
-    "b": "frappe/erpnext#71107",
+    "a": "frappe/helpdesk#675",
+    "b": "frappe/helpdesk#658",
+    "cosine": 1.0,
+    "same_class": true
+   },
+   {
+    "a": "frappe/erpnext#50133",
+    "b": "frappe/erpnext#50127",
+    "cosine": 1.0,
+    "same_class": false
+   },
+   {
+    "a": "frappe/erpnext#20304",
+    "b": "frappe/frappe#9960",
+    "cosine": 1.0,
+    "same_class": true
+   },
+   {
+    "a": "scikit-learn/scikit-learn#33743",
+    "b": "scikit-learn/scikit-learn#33742",
     "cosine": 1.0,
     "same_class": true
    },
@@ -328,8 +328,8 @@
    }
   ],
   "duplicate_reference_unions": 0,
-  "groups": 7735,
-  "multi_issue_groups": 36,
+  "groups": 7736,
+  "multi_issue_groups": 35,
   "mixed_class_groups": 1,
   "protocol": "per_class_chronological",
   "global_cutoff_counts": {
@@ -365,7 +365,7 @@
    ],
    "val": [
     "2020-03-23T22:05:31Z",
-    "2026-06-22T20:20:01Z"
+    "2025-10-17T23:01:56Z"
    ],
    "test": [
     "2020-08-19T14:15:10Z",
@@ -385,7 +385,7 @@
  "dataset_file": {
   "path": "ml/data/raw/snapshot_v1/dataset.jsonl.gz",
   "committed": false,
-  "sha256": "77524886d4ab267d1dd829cdb85292cfd75988095c06c31254c2cd36d27414aa"
+  "sha256": "19c8f236587deb48aeb5c194de1fde3791dbbf266a5f49b031aab2230324a418"
  },
- "issues_csv_sha256": "fd8a866b6cfc1286c6e5411fdd459c0cf1c027478fdd26c5b55ebeb615500e0a"
+ "issues_csv_sha256": "2f8aebf0dea81efc607a96777b1eed5ed96e8b0e2d9fabddcf19b088ce2bfbbe"
 }

@@ -11,7 +11,7 @@ Scope (owner decision, 2026-12-15): dataset construction and baseline preparatio
 | `docs/phase1/baseline_metrics.json` | all metrics, CIs, confusion matrices, calibration, abstention, shortcut diagnostics |
 | `docs/phase1/duplicate_feasibility.json`, `ml/data/snapshots/v1/duplicate_candidates.csv` | duplicate references and the review sheet |
 
-Reproduce: `python ml/data/fetch_snapshot.py --max-calls 150` → `python ml/data/prepare_dataset.py` → `python ml/training/baselines.py` → `python ml/evaluation/duplicate_feasibility.py`. Issue text (`ml/data/raw/snapshot_v1/*.jsonl.gz`) stays gitignored, as the repo's `.gitignore` requires; the committed hashes detect drift on refetch. The dataset file hash is in `manifest.json`.
+Reproduce: `python ml/data/fetch_snapshot.py --max-calls 150` → `python ml/data/prepare_dataset.py` → `python ml/training/baselines.py` → `python ml/evaluation/duplicate_feasibility.py`. Issue text (`ml/data/raw/snapshot_v1/*.jsonl.gz`) stays gitignored, as the repo's `.gitignore` requires; the committed hashes detect drift on refetch. The fetch refuses to overwrite an existing raw snapshot unless `--overwrite` is passed, and the dataset gzip is written with a fixed timestamp so rebuilding gives the same hash. The dataset file hash is in `manifest.json`.
 
 ## 1. Snapshot and manifest
 
@@ -45,7 +45,7 @@ Exclusions (8,504 fetched → 7,772 kept): 707 over cap, 25 `empty_after_cleanin
 
 ### Grouping and split
 
-- Exact duplicates (normalised cleaned text, 7 unions) and near duplicates (TF-IDF cosine ≥ 0.85, 38 pairs) are grouped **before** splitting, plus any in-dataset `duplicate of #N` link (0 found). 7,735 groups; 36 have more than one issue. Several groups are the same issue filed in both erpnext and frappe; 1 group mixes classes.
+- Exact duplicates (normalised cleaned text, 7 unions) and near duplicates (TF-IDF cosine ≥ 0.85, 37 pairs) are grouped **before** splitting, plus any in-dataset `duplicate of #N` link (0 found). 7,736 groups; 35 have more than one issue. Several groups are the same issue filed in both erpnext and frappe; 1 group mixes classes.
 - **Protocol:** a single global time cutoff fails the sufficiency rule (Question/Support would have 1 validation and 5 test issues). So the split is **chronological within each class**: oldest 70% of each class's groups → train, next 15% → val, newest 15% → test. Test dates run from 2020-08-19 to 2026-12-14.
 
 | Split | Bug | Feature | Docs | Question |
@@ -76,39 +76,40 @@ Rules, in order: remove HTML comments; remove Markdown heading lines, bold-only 
 **Limitations:**
 - The body is the Search API's current body, which may have been edited after creation. REST does not expose the creation-time body.
 - Text written inside HTML comments is removed even when a user typed real content there.
+- Boilerplate lines are detected label-free over all kept issues of a repo, including validation/test (it must run before grouping, which needs cleaned text). No labels are used, but this step is transductive.
 - The erpnext issue-form answers (Module, install method) are removed as boilerplate lines. Phase 2 can parse them as explicit metadata.
 
 ## 3. Baseline evaluation
 
-Features are TF-IDF 1–2 grams fit on train only (78,205 features). C is chosen by validation macro-F1, and the abstention threshold on validation. Test is scored once per final model. 95% CIs: bootstrap (1,000 resamples) for macro-F1 and accuracy, Wilson for slice recalls.
+Features are TF-IDF 1–2 grams fit on train only (78,204 features). C is chosen by validation macro-F1, and the abstention threshold on validation. Test is scored once per final model. 95% CIs: bootstrap (1,000 resamples) for macro-F1 and accuracy, Wilson for slice recalls.
 
 | Model (test, n = 1,155) | Macro-F1 [95% CI] | Accuracy [95% CI] | Val macro-F1 |
 | --- | --- | --- | --- |
-| Majority class (Bug) | 0.151 [0.143, 0.158] | 0.431 [0.402, 0.461] | 0.150 |
-| Logistic Regression, C = 0.3, balanced | 0.606 [0.567, 0.646] | 0.767 [0.742, 0.792] | 0.706 |
-| Calibrated LinearSVC, C = 1, sigmoid, 5-fold | 0.614 [0.594, 0.633] | 0.814 [0.792, 0.836] | 0.638 |
+| Majority class (Bug) | 0.151 [0.143, 0.158] | 0.431 [0.402, 0.460] | 0.150 |
+| Logistic Regression, C = 0.3, balanced | 0.606 [0.567, 0.646] | 0.767 [0.743, 0.791] | 0.706 |
+| Calibrated LinearSVC, C = 1, sigmoid, 5-fold | 0.613 [0.593, 0.633] | 0.813 [0.791, 0.836] | 0.638 |
 
 Per-class F1 (P / R in brackets):
 
 | Class | Logistic Regression | Calibrated LinearSVC |
 | --- | --- | --- |
 | Bug | 0.789 (0.82 / 0.76) | 0.834 (0.77 / 0.91) |
-| Feature Request | 0.798 (0.79 / 0.81) | 0.831 (0.87 / 0.80) |
-| Documentation | 0.705 (0.61 / 0.84) | 0.790 (0.84 / 0.75) |
+| Feature Request | 0.798 (0.79 / 0.81) | 0.830 (0.87 / 0.80) |
+| Documentation | 0.705 (0.61 / 0.84) | 0.787 (0.83 / 0.75) |
 | Question/Support | 0.130 (0.33 / 0.08) | 0.000 (0.00 / 0.00) |
 
 Confusion matrices (rows = true Bug/Feature/Docs/Question):
 - LR: `[[378,83,33,4],[49,383,40,2],[10,14,122,0],[23,6,5,3]]`
-- SVC: `[[453,33,12,0],[87,378,8,1],[20,17,109,0],[28,8,1,0]]`
+- SVC: `[[453,33,12,0],[87,377,9,1],[20,17,109,0],[28,8,1,0]]`
 
 Per repository (test accuracy, Wilson CI; macro-F1 over the classes present):
 
 | Repo | n | LR acc | SVC acc | SVC macro-F1 |
 | --- | --- | --- | --- | --- |
 | frappe/erpnext | 301 | 0.831 [0.784, 0.869] | 0.850 [0.806, 0.886] | 0.570 |
-| frappe/frappe | 369 | 0.829 [0.788, 0.864] | 0.832 [0.791, 0.867] | 0.833 |
-| frappe/helpdesk | 122 | 0.795 [0.715, 0.857] | 0.869 [0.798, 0.918] | 0.519 |
-| scikit-learn | 363 | 0.642 [0.591, 0.690] | 0.747 [0.699, 0.789] | 0.585 |
+| frappe/frappe | 369 | 0.829 [0.787, 0.864] | 0.832 [0.790, 0.866] | 0.832 |
+| frappe/helpdesk | 122 | 0.797 [0.717, 0.858] | 0.870 [0.799, 0.918] | 0.520 |
+| scikit-learn | 363 | 0.642 [0.591, 0.690] | 0.744 [0.697, 0.786] | 0.582 |
 
 **Frappe transfer slices:**
 
@@ -118,7 +119,7 @@ Per repository (test accuracy, Wilson CI; macro-F1 over the classes present):
 | Frappe Question/Support in test | 6 | 0.000 [0.000, 0.390] | 0.000 [0.000, 0.390] |
 | All Frappe Question/Support, LR trained without any of them | 141 | 0.000 [0.000, 0.027] | — |
 
-The model mostly labels Frappe Documentation as Feature Request (34 of 57 for both models).
+The model mostly labels Frappe Documentation as Feature Request (33 of 57 for LR, 34 for SVC).
 
 **Calibration (test):** LR ECE 0.273, Brier 0.463, log loss 0.866. SVC ECE 0.056, Brier 0.275, log loss 0.526.
 
@@ -132,8 +133,8 @@ The model mostly labels Frappe Documentation as Feature Request (34 of 57 for bo
 The 0.90 validation target is not met on test for either model. The full risk–coverage tables are in the JSON. On the Frappe Documentation slice, SVC abstains on 15 of 57 issues and LR on 42 of 57.
 
 **Repository-identity shortcut diagnostics:**
-- A repo-only rule (predict the repo's training-majority class) scores test macro-F1 0.210 [0.196, 0.225], so the models beat repo identity alone.
-- Text predicts the repo almost perfectly: 4-repo accuracy 0.875, Frappe vs scikit-learn 0.992.
+- A repo-only rule (predict the repo's training-majority class) scores test macro-F1 0.210 [0.195, 0.225], so the models beat repo identity alone.
+- Text predicts the repo almost perfectly: 4-repo accuracy 0.874, Frappe vs scikit-learn 0.992.
 - The LR Documentation top features are scikit-learn-specific: `scikit`, `learn org`, `scikit learn`, `user guide`, `docstring`, `stable` (96.7–100% of training documents containing them are scikit-learn). Bug's top features include `frappe`, `erpnext` and `v13` (0% scikit-learn).
 - **Verdict:** the Documentation class is learned largely as scikit-learn vocabulary. Frappe Documentation recall is 10–14%, while scikit-learn Documentation recall is 75–84%. Question/Support is not learned at all. The four-class model does **not** generalise equally across repositories. Bug and Feature Request work across repos (frappe/frappe macro-F1 0.83).
 

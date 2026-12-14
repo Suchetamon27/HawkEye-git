@@ -4,7 +4,7 @@
    "n": 957,
    "title_prefix_removed": 58,
    "had_headings": 590,
-   "had_boilerplate_lines": 512,
+   "had_boilerplate_lines": 511,
    "original_class_word_in_title": 90,
    "clean_class_word_in_title": 35,
    "clean_residual_headings_outside_code": 0,
@@ -48,11 +48,11 @@
    "n": 1000,
    "title_prefix_removed": 75,
    "had_headings": 590,
-   "had_boilerplate_lines": 188,
+   "had_boilerplate_lines": 187,
    "original_class_word_in_title": 88,
    "clean_class_word_in_title": 18,
    "clean_residual_headings_outside_code": 0,
-   "clean_hash_lines_inside_code": 38,
+   "clean_hash_lines_inside_code": 35,
    "empty_clean_body": 5
   },
   "frappe/frappe|Documentation": {
@@ -81,11 +81,11 @@
    "n": 362,
    "title_prefix_removed": 8,
    "had_headings": 218,
-   "had_boilerplate_lines": 182,
+   "had_boilerplate_lines": 184,
    "original_class_word_in_title": 8,
    "clean_class_word_in_title": 4,
    "clean_residual_headings_outside_code": 0,
-   "clean_hash_lines_inside_code": 13,
+   "clean_hash_lines_inside_code": 10,
    "empty_clean_body": 8
   },
   "frappe/helpdesk|Documentation": {
@@ -125,11 +125,11 @@
    "n": 1000,
    "title_prefix_removed": 64,
    "had_headings": 670,
-   "had_boilerplate_lines": 175,
+   "had_boilerplate_lines": 161,
    "original_class_word_in_title": 95,
    "clean_class_word_in_title": 36,
    "clean_residual_headings_outside_code": 0,
-   "clean_hash_lines_inside_code": 183,
+   "clean_hash_lines_inside_code": 179,
    "empty_clean_body": 1
   },
   "scikit-learn/scikit-learn|Documentation": {
@@ -151,18 +151,18 @@
    "original_class_word_in_title": 31,
    "clean_class_word_in_title": 8,
    "clean_residual_headings_outside_code": 0,
-   "clean_hash_lines_inside_code": 83,
+   "clean_hash_lines_inside_code": 82,
    "empty_clean_body": 1
   },
   "scikit-learn/scikit-learn|Question/Support": {
    "n": 115,
    "title_prefix_removed": 2,
    "had_headings": 26,
-   "had_boilerplate_lines": 18,
+   "had_boilerplate_lines": 17,
    "original_class_word_in_title": 4,
    "clean_class_word_in_title": 2,
    "clean_residual_headings_outside_code": 0,
-   "clean_hash_lines_inside_code": 11,
+   "clean_hash_lines_inside_code": 10,
    "empty_clean_body": 4
   }
  },

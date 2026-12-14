@@ -4,7 +4,7 @@
   "val": 1158,
   "test": 1155,
   "frappe_doc_transfer": 57,
-  "features": 78205,
+  "features": 78204,
   "inputs": "title_clean + body_clean (TF-IDF 1-2 grams, fit on train only)"
  },
  "protocol": "C chosen by validation macro-F1; abstention threshold chosen on validation; test scored once per final model.",
@@ -142,11 +142,11 @@
     },
     "macro_f1_95ci": [
      0.1433,
-     0.1577
+     0.1575
     ],
     "accuracy_95ci": [
      0.4017,
-     0.4606
+     0.4598
     ]
    }
   },
@@ -288,12 +288,12 @@
      ]
     },
     "macro_f1_95ci": [
-     0.5668,
-     0.646
+     0.5667,
+     0.6458
     ],
     "accuracy_95ci": [
-     0.742,
-     0.7922
+     0.7429,
+     0.7905
     ]
    },
    "test_per_repo": {
@@ -326,21 +326,21 @@
      }
     },
     "frappe/frappe": {
-     "n": 369,
-     "accuracy": 0.8293,
+     "n": 368,
+     "accuracy": 0.8288,
      "accuracy_95ci_wilson": [
-      0.7875,
-      0.8642
+      0.787,
+      0.8638
      ],
-     "macro_f1_over_present_classes": 0.8246,
+     "macro_f1_over_present_classes": 0.824,
      "present_classes": [
       "Bug",
       "Feature Request"
      ],
      "recall": {
       "Bug": {
-       "n": 157,
-       "recall": 0.7834
+       "n": 156,
+       "recall": 0.7821
       },
       "Feature Request": {
        "n": 212,
@@ -349,13 +349,13 @@
      }
     },
     "frappe/helpdesk": {
-     "n": 122,
-     "accuracy": 0.7951,
+     "n": 123,
+     "accuracy": 0.7967,
      "accuracy_95ci_wilson": [
-      0.715,
-      0.8572
+      0.7172,
+      0.8584
      ],
-     "macro_f1_over_present_classes": 0.4761,
+     "macro_f1_over_present_classes": 0.4765,
      "present_classes": [
       "Bug",
       "Feature Request",
@@ -363,8 +363,8 @@
      ],
      "recall": {
       "Bug": {
-       "n": 102,
-       "recall": 0.8235
+       "n": 103,
+       "recall": 0.8252
       },
       "Feature Request": {
        "n": 17,
@@ -424,7 +424,7 @@
    },
    "calibration_test": {
     "ece_top1": 0.2728,
-    "brier_multiclass": 0.4633,
+    "brier_multiclass": 0.4632,
     "log_loss": 0.8661,
     "reliability": [
      {
@@ -442,7 +442,7 @@
        0.4
       ],
       "n": 242,
-      "mean_conf": 0.3726,
+      "mean_conf": 0.3725,
       "accuracy": 0.6653
      },
      {
@@ -450,18 +450,18 @@
        0.4,
        0.467
       ],
-      "n": 279,
-      "mean_conf": 0.4326,
-      "accuracy": 0.7455
+      "n": 280,
+      "mean_conf": 0.4327,
+      "accuracy": 0.7464
      },
      {
       "bin": [
        0.467,
        0.533
       ],
-      "n": 203,
+      "n": 202,
       "mean_conf": 0.4991,
-      "accuracy": 0.8325
+      "accuracy": 0.8317
      },
      {
       "bin": [
@@ -477,18 +477,18 @@
        0.6,
        0.667
       ],
-      "n": 104,
-      "mean_conf": 0.6314,
-      "accuracy": 0.7885
+      "n": 105,
+      "mean_conf": 0.6321,
+      "accuracy": 0.7905
      },
      {
       "bin": [
        0.667,
        0.733
       ],
-      "n": 61,
-      "mean_conf": 0.6983,
-      "accuracy": 0.8852
+      "n": 60,
+      "mean_conf": 0.6987,
+      "accuracy": 0.8833
      },
      {
       "bin": [
@@ -496,7 +496,7 @@
        0.8
       ],
       "n": 41,
-      "mean_conf": 0.7657,
+      "mean_conf": 0.7654,
       "accuracy": 0.9024
      },
      {
@@ -504,17 +504,17 @@
        0.8,
        0.867
       ],
-      "n": 14,
-      "mean_conf": 0.8302,
-      "accuracy": 0.9286
+      "n": 15,
+      "mean_conf": 0.8316,
+      "accuracy": 0.9333
      },
      {
       "bin": [
        0.867,
        0.933
       ],
-      "n": 5,
-      "mean_conf": 0.8816,
+      "n": 4,
+      "mean_conf": 0.8842,
       "accuracy": 1.0
      }
     ]
@@ -594,11 +594,11 @@
      },
      {
       "threshold": 0.5,
-      "coverage": 0.4147,
-      "selective_accuracy": 0.8455,
-      "selective_macro_f1": 0.6372,
+      "coverage": 0.4139,
+      "selective_accuracy": 0.8452,
+      "selective_macro_f1": 0.637,
       "abstained_per_true_class": {
-       "Bug": 316,
+       "Bug": 317,
        "Feature Request": 289,
        "Question/Support": 24,
        "Documentation": 47
@@ -630,13 +630,13 @@
      },
      {
       "threshold": 0.65,
-      "coverage": 0.1247,
-      "selective_accuracy": 0.8958,
-      "selective_macro_f1": 0.6804,
+      "coverage": 0.1281,
+      "selective_accuracy": 0.8919,
+      "selective_macro_f1": 0.6798,
       "abstained_per_true_class": {
-       "Bug": 443,
+       "Bug": 440,
        "Feature Request": 446,
-       "Question/Support": 33,
+       "Question/Support": 32,
        "Documentation": 89
       }
      },
@@ -723,8 +723,8 @@
     ],
     "predicted": {
      "Documentation": 6,
-     "Feature Request": 34,
-     "Bug": 16,
+     "Feature Request": 33,
+     "Bug": 17,
      "Question/Support": 1
     },
     "abstained_at_t": 42
@@ -805,8 +805,8 @@
    },
    "test": {
     "n": 1155,
-    "macro_f1": 0.6137,
-    "accuracy": 0.8139,
+    "macro_f1": 0.6127,
+    "accuracy": 0.813,
     "per_class": {
      "Bug": {
       "precision": 0.7704,
@@ -815,15 +815,15 @@
       "support": 498
      },
      "Feature Request": {
-      "precision": 0.867,
-      "recall": 0.7975,
-      "f1": 0.8308,
+      "precision": 0.8667,
+      "recall": 0.7954,
+      "f1": 0.8295,
       "support": 474
      },
      "Documentation": {
-      "precision": 0.8385,
+      "precision": 0.8321,
       "recall": 0.7466,
-      "f1": 0.7899,
+      "f1": 0.787,
       "support": 146
      },
      "Question/Support": {
@@ -849,8 +849,8 @@
       ],
       [
        87,
-       378,
-       8,
+       377,
+       9,
        1
       ],
       [
@@ -868,12 +868,12 @@
      ]
     },
     "macro_f1_95ci": [
-     0.5941,
-     0.6332
+     0.5931,
+     0.6327
     ],
     "accuracy_95ci": [
-     0.7922,
-     0.8364
+     0.7905,
+     0.8355
     ]
    },
    "test_per_repo": {
@@ -906,21 +906,21 @@
      }
     },
     "frappe/frappe": {
-     "n": 369,
-     "accuracy": 0.832,
+     "n": 368,
+     "accuracy": 0.8315,
      "accuracy_95ci_wilson": [
-      0.7905,
-      0.8667
+      0.7899,
+      0.8663
      ],
-     "macro_f1_over_present_classes": 0.8325,
+     "macro_f1_over_present_classes": 0.832,
      "present_classes": [
       "Bug",
       "Feature Request"
      ],
      "recall": {
       "Bug": {
-       "n": 157,
-       "recall": 0.9108
+       "n": 156,
+       "recall": 0.9103
       },
       "Feature Request": {
        "n": 212,
@@ -929,13 +929,13 @@
      }
     },
     "frappe/helpdesk": {
-     "n": 122,
-     "accuracy": 0.8689,
+     "n": 123,
+     "accuracy": 0.8699,
      "accuracy_95ci_wilson": [
-      0.7975,
-      0.9176
+      0.7991,
+      0.9183
      ],
-     "macro_f1_over_present_classes": 0.5192,
+     "macro_f1_over_present_classes": 0.5195,
      "present_classes": [
       "Bug",
       "Feature Request",
@@ -943,8 +943,8 @@
      ],
      "recall": {
       "Bug": {
-       "n": 102,
-       "recall": 0.9216
+       "n": 103,
+       "recall": 0.9223
       },
       "Feature Request": {
        "n": 17,
@@ -958,12 +958,12 @@
     },
     "scikit-learn/scikit-learn": {
      "n": 363,
-     "accuracy": 0.7466,
+     "accuracy": 0.7438,
      "accuracy_95ci_wilson": [
-      0.6994,
-      0.7886
+      0.6965,
+      0.786
      ],
-     "macro_f1_over_present_classes": 0.5847,
+     "macro_f1_over_present_classes": 0.5822,
      "present_classes": [
       "Bug",
       "Feature Request",
@@ -977,7 +977,7 @@
       },
       "Feature Request": {
        "n": 78,
-       "recall": 0.8462
+       "recall": 0.8333
       },
       "Documentation": {
        "n": 146,
@@ -1005,7 +1005,7 @@
    "calibration_test": {
     "ece_top1": 0.0555,
     "brier_multiclass": 0.2747,
-    "log_loss": 0.5259,
+    "log_loss": 0.526,
     "reliability": [
      {
       "bin": [
@@ -1013,7 +1013,7 @@
        0.4
       ],
       "n": 5,
-      "mean_conf": 0.369,
+      "mean_conf": 0.3689,
       "accuracy": 0.2
      },
      {
@@ -1022,7 +1022,7 @@
        0.467
       ],
       "n": 18,
-      "mean_conf": 0.4373,
+      "mean_conf": 0.4374,
       "accuracy": 0.3333
      },
      {
@@ -1030,18 +1030,18 @@
        0.467,
        0.533
       ],
-      "n": 73,
-      "mean_conf": 0.5088,
-      "accuracy": 0.4521
+      "n": 74,
+      "mean_conf": 0.5091,
+      "accuracy": 0.4459
      },
      {
       "bin": [
        0.533,
        0.6
       ],
-      "n": 109,
-      "mean_conf": 0.5673,
-      "accuracy": 0.5963
+      "n": 108,
+      "mean_conf": 0.5676,
+      "accuracy": 0.5926
      },
      {
       "bin": [
@@ -1057,18 +1057,18 @@
        0.667,
        0.733
       ],
-      "n": 115,
-      "mean_conf": 0.7013,
-      "accuracy": 0.8
+      "n": 116,
+      "mean_conf": 0.7017,
+      "accuracy": 0.7931
      },
      {
       "bin": [
        0.733,
        0.8
       ],
-      "n": 147,
-      "mean_conf": 0.7669,
-      "accuracy": 0.9048
+      "n": 146,
+      "mean_conf": 0.7672,
+      "accuracy": 0.911
      },
      {
       "bin": [
@@ -1085,7 +1085,7 @@
        0.933
       ],
       "n": 251,
-      "mean_conf": 0.9039,
+      "mean_conf": 0.904,
       "accuracy": 0.9402
      },
      {
@@ -1117,27 +1117,27 @@
      "threshold": 0.6,
      "coverage": 0.8225,
      "selective_accuracy": 0.8789,
-     "selective_macro_f1": 0.6688,
+     "selective_macro_f1": 0.6686,
      "abstained_per_true_class": {
-      "Bug": 69,
+      "Bug": 68,
       "Feature Request": 91,
       "Question/Support": 6,
-      "Documentation": 39
+      "Documentation": 40
      }
     },
     "test_risk_coverage_table": [
      {
       "threshold": 0.3,
       "coverage": 1.0,
-      "selective_accuracy": 0.8139,
-      "selective_macro_f1": 0.6137,
+      "selective_accuracy": 0.813,
+      "selective_macro_f1": 0.6127,
       "abstained_per_true_class": {}
      },
      {
       "threshold": 0.35,
       "coverage": 0.9983,
-      "selective_accuracy": 0.8144,
-      "selective_macro_f1": 0.6143,
+      "selective_accuracy": 0.8135,
+      "selective_macro_f1": 0.6132,
       "abstained_per_true_class": {
        "Bug": 1,
        "Documentation": 1
@@ -1146,8 +1146,8 @@
      {
       "threshold": 0.4,
       "coverage": 0.9957,
-      "selective_accuracy": 0.8165,
-      "selective_macro_f1": 0.6163,
+      "selective_accuracy": 0.8157,
+      "selective_macro_f1": 0.6153,
       "abstained_per_true_class": {
        "Feature Request": 1,
        "Bug": 2,
@@ -1157,8 +1157,8 @@
      {
       "threshold": 0.45,
       "coverage": 0.9844,
-      "selective_accuracy": 0.8206,
-      "selective_macro_f1": 0.619,
+      "selective_accuracy": 0.8197,
+      "selective_macro_f1": 0.6179,
       "abstained_per_true_class": {
        "Feature Request": 7,
        "Bug": 4,
@@ -1169,11 +1169,11 @@
      {
       "threshold": 0.5,
       "coverage": 0.9602,
-      "selective_accuracy": 0.8341,
-      "selective_macro_f1": 0.6314,
+      "selective_accuracy": 0.835,
+      "selective_macro_f1": 0.6326,
       "abstained_per_true_class": {
-       "Bug": 11,
-       "Feature Request": 17,
+       "Bug": 12,
+       "Feature Request": 16,
        "Documentation": 15,
        "Question/Support": 3
       }
@@ -1194,21 +1194,21 @@
       "threshold": 0.6,
       "coverage": 0.8225,
       "selective_accuracy": 0.8789,
-      "selective_macro_f1": 0.6688,
+      "selective_macro_f1": 0.6686,
       "abstained_per_true_class": {
-       "Bug": 69,
+       "Bug": 68,
        "Feature Request": 91,
        "Question/Support": 6,
-       "Documentation": 39
+       "Documentation": 40
       }
      },
      {
       "threshold": 0.65,
-      "coverage": 0.7567,
-      "selective_accuracy": 0.8947,
+      "coverage": 0.7576,
+      "selective_accuracy": 0.8949,
       "selective_macro_f1": 0.6835,
       "abstained_per_true_class": {
-       "Bug": 99,
+       "Bug": 98,
        "Feature Request": 121,
        "Question/Support": 9,
        "Documentation": 52
@@ -1216,12 +1216,12 @@
      },
      {
       "threshold": 0.7,
-      "coverage": 0.6848,
-      "selective_accuracy": 0.9115,
-      "selective_macro_f1": 0.6935,
+      "coverage": 0.684,
+      "selective_accuracy": 0.9127,
+      "selective_macro_f1": 0.6942,
       "abstained_per_true_class": {
        "Bug": 126,
-       "Feature Request": 163,
+       "Feature Request": 164,
        "Question/Support": 10,
        "Documentation": 65
       }
@@ -1252,25 +1252,25 @@
      },
      {
       "threshold": 0.85,
-      "coverage": 0.4156,
-      "selective_accuracy": 0.9333,
-      "selective_macro_f1": 0.7013,
+      "coverage": 0.4139,
+      "selective_accuracy": 0.9331,
+      "selective_macro_f1": 0.7004,
       "abstained_per_true_class": {
-       "Bug": 253,
+       "Bug": 254,
        "Feature Request": 291,
        "Question/Support": 22,
-       "Documentation": 109
+       "Documentation": 110
       }
      },
      {
       "threshold": 0.9,
-      "coverage": 0.2866,
-      "selective_accuracy": 0.9426,
-      "selective_macro_f1": 0.6961,
+      "coverage": 0.2874,
+      "selective_accuracy": 0.9398,
+      "selective_macro_f1": 0.6955,
       "abstained_per_true_class": {
        "Bug": 327,
        "Feature Request": 346,
-       "Question/Support": 29,
+       "Question/Support": 28,
        "Documentation": 122
       }
      },
@@ -1305,7 +1305,7 @@
   }
  },
  "frappe_question_support_transfer_ablation": {
-  "description": "LogisticRegression (same C) trained without any Frappe Question/Support issue; scored on all of them.",
+  "description": "LogisticRegression (same C) with vectorizer and model refit without any Frappe Question/Support issue; scored on all of them.",
   "train_question_support_examples": 46,
   "n": 141,
   "recall_Question/Support": 0.0,
@@ -1322,26 +1322,26 @@
   "repo_identity_only_classifier": {
    "rule": "predict the training-majority class of the issue's repo",
    "mapping": {
-    "frappe/frappe": "Bug",
-    "scikit-learn/scikit-learn": "Bug",
     "frappe/erpnext": "Feature Request",
-    "frappe/helpdesk": "Feature Request"
+    "frappe/helpdesk": "Feature Request",
+    "scikit-learn/scikit-learn": "Bug",
+    "frappe/frappe": "Bug"
    },
    "test": {
     "n": 1155,
-    "macro_f1": 0.2103,
-    "accuracy": 0.3887,
+    "macro_f1": 0.2099,
+    "accuracy": 0.3879,
     "per_class": {
      "Bug": {
-      "precision": 0.362,
-      "recall": 0.5321,
-      "f1": 0.4309,
+      "precision": 0.3611,
+      "recall": 0.5301,
+      "f1": 0.4296,
       "support": 498
      },
      "Feature Request": {
-      "precision": 0.435,
+      "precision": 0.434,
       "recall": 0.3882,
-      "f1": 0.4103,
+      "f1": 0.4098,
       "support": 474
      },
      "Documentation": {
@@ -1366,8 +1366,8 @@
      ],
      "rows_true_cols_pred": [
       [
-       265,
-       233,
+       264,
+       234,
        0,
        0
       ],
@@ -1392,24 +1392,24 @@
      ]
     },
     "macro_f1_95ci": [
-     0.196,
-     0.2254
+     0.1953,
+     0.2248
     ],
     "accuracy_95ci": [
-     0.3619,
-     0.4165
+     0.361,
+     0.4156
     ]
    }
   },
   "repo_predictability_from_text": {
-   "four_repo_accuracy": 0.8753,
+   "four_repo_accuracy": 0.8745,
    "frappe_vs_scikit_learn_accuracy": 0.9922
   },
   "lr_top_features": {
    "Bug": [
     {
      "feature": "frappe",
-     "coef": 1.926,
+     "coef": 1.921,
      "train_docs": 1372,
      "share_scikit_learn": 0.0
     },
@@ -1421,13 +1421,13 @@
     },
     {
      "feature": "error",
-     "coef": 1.178,
-     "train_docs": 983,
-     "share_scikit_learn": 0.458
+     "coef": 1.179,
+     "train_docs": 984,
+     "share_scikit_learn": 0.457
     },
     {
      "feature": "v13",
-     "coef": 0.954,
+     "coef": 0.955,
      "train_docs": 216,
      "share_scikit_learn": 0.0
     },
@@ -1439,51 +1439,45 @@
     },
     {
      "feature": "py",
-     "coef": 0.92,
+     "coef": 0.916,
      "train_docs": 1169,
      "share_scikit_learn": 0.63
     },
     {
      "feature": "erpnext",
-     "coef": 0.914,
+     "coef": 0.911,
      "train_docs": 1182,
      "share_scikit_learn": 0.0
     },
     {
      "feature": "not",
-     "coef": 0.906,
+     "coef": 0.908,
      "train_docs": 2516,
      "share_scikit_learn": 0.451
     },
     {
      "feature": "com",
-     "coef": 0.901,
+     "coef": 0.899,
      "train_docs": 2421,
      "share_scikit_learn": 0.326
     },
     {
      "feature": "bug",
-     "coef": 0.867,
+     "coef": 0.866,
      "train_docs": 270,
      "share_scikit_learn": 0.526
     },
     {
      "feature": "10",
-     "coef": 0.833,
+     "coef": 0.832,
      "train_docs": 812,
      "share_scikit_learn": 0.656
     },
     {
      "feature": "line",
-     "coef": 0.82,
+     "coef": 0.816,
      "train_docs": 708,
      "share_scikit_learn": 0.456
-    },
-    {
-     "feature": "file",
-     "coef": 0.802,
-     "train_docs": 728,
-     "share_scikit_learn": 0.375
     },
     {
      "feature": "when",
@@ -1492,8 +1486,14 @@
      "share_scikit_learn": 0.425
     },
     {
+     "feature": "file",
+     "coef": 0.798,
+     "train_docs": 728,
+     "share_scikit_learn": 0.375
+    },
+    {
      "feature": "py line",
-     "coef": 0.789,
+     "coef": 0.785,
      "train_docs": 454,
      "share_scikit_learn": 0.341
     }
@@ -1501,69 +1501,63 @@
    "Documentation": [
     {
      "feature": "documentation",
-     "coef": 3.037,
+     "coef": 3.035,
      "train_docs": 330,
      "share_scikit_learn": 0.894
     },
     {
      "feature": "scikit",
-     "coef": 2.118,
+     "coef": 2.112,
      "train_docs": 1155,
      "share_scikit_learn": 1.0
     },
     {
      "feature": "learn",
-     "coef": 2.101,
+     "coef": 2.095,
      "train_docs": 1148,
      "share_scikit_learn": 0.995
     },
     {
      "feature": "scikit learn",
-     "coef": 2.099,
+     "coef": 2.093,
      "train_docs": 1135,
      "share_scikit_learn": 1.0
     },
     {
      "feature": "learn org",
-     "coef": 1.776,
+     "coef": 1.77,
      "train_docs": 392,
      "share_scikit_learn": 1.0
     },
     {
      "feature": "html",
-     "coef": 1.68,
+     "coef": 1.674,
      "train_docs": 585,
      "share_scikit_learn": 0.8
     },
     {
      "feature": "org",
-     "coef": 1.638,
+     "coef": 1.633,
      "train_docs": 581,
      "share_scikit_learn": 0.905
     },
     {
      "feature": "docstring",
-     "coef": 1.578,
+     "coef": 1.576,
      "train_docs": 67,
      "share_scikit_learn": 0.985
     },
     {
      "feature": "the documentation",
-     "coef": 1.574,
+     "coef": 1.573,
      "train_docs": 191,
      "share_scikit_learn": 0.937
     },
     {
      "feature": "user guide",
-     "coef": 1.34,
+     "coef": 1.336,
      "train_docs": 70,
      "share_scikit_learn": 1.0
-    },
-    {
-     "feature": "guide",
-     "coef": 1.332,
-     "train_docs": 107,
-     "share_scikit_learn": 0.813
     },
     {
      "feature": "docs",
@@ -1572,14 +1566,20 @@
      "share_scikit_learn": 0.577
     },
     {
+     "feature": "guide",
+     "coef": 1.328,
+     "train_docs": 107,
+     "share_scikit_learn": 0.813
+    },
+    {
      "feature": "stable",
-     "coef": 1.319,
+     "coef": 1.316,
      "train_docs": 330,
      "share_scikit_learn": 0.967
     },
     {
      "feature": "examples",
-     "coef": 1.28,
+     "coef": 1.279,
      "train_docs": 147,
      "share_scikit_learn": 0.918
     },
@@ -1593,67 +1593,67 @@
    "Feature Request": [
     {
      "feature": "would",
-     "coef": 1.55,
+     "coef": 1.552,
      "train_docs": 1075,
      "share_scikit_learn": 0.574
     },
     {
      "feature": "add",
-     "coef": 1.412,
+     "coef": 1.414,
      "train_docs": 901,
      "share_scikit_learn": 0.416
     },
     {
      "feature": "feature",
-     "coef": 1.292,
+     "coef": 1.294,
      "train_docs": 525,
      "share_scikit_learn": 0.459
     },
     {
      "feature": "to",
      "coef": 1.263,
-     "train_docs": 4071,
+     "train_docs": 4072,
      "share_scikit_learn": 0.446
     },
     {
      "feature": "would be",
-     "coef": 1.119,
+     "coef": 1.121,
      "train_docs": 581,
      "share_scikit_learn": 0.563
     },
     {
      "feature": "be",
-     "coef": 1.057,
+     "coef": 1.058,
      "train_docs": 2600,
      "share_scikit_learn": 0.505
     },
     {
      "feature": "currently",
-     "coef": 1.034,
+     "coef": 1.035,
      "train_docs": 467,
      "share_scikit_learn": 0.392
     },
     {
      "feature": "allow",
-     "coef": 1.017,
+     "coef": 1.019,
      "train_docs": 322,
      "share_scikit_learn": 0.348
     },
     {
      "feature": "option",
-     "coef": 0.896,
+     "coef": 0.898,
      "train_docs": 403,
      "share_scikit_learn": 0.278
     },
     {
      "feature": "it would",
-     "coef": 0.86,
+     "coef": 0.861,
      "train_docs": 357,
      "share_scikit_learn": 0.541
     },
     {
      "feature": "for",
-     "coef": 0.856,
+     "coef": 0.857,
      "train_docs": 3012,
      "share_scikit_learn": 0.484
     },
@@ -1677,7 +1677,7 @@
     },
     {
      "feature": "as",
-     "coef": 0.634,
+     "coef": 0.635,
      "train_docs": 2055,
      "share_scikit_learn": 0.563
     }
@@ -1691,25 +1691,25 @@
     },
     {
      "feature": "11e7",
-     "coef": 1.128,
+     "coef": 1.127,
      "train_docs": 116,
      "share_scikit_learn": 0.069
     },
     {
      "feature": "is there",
-     "coef": 1.078,
+     "coef": 1.077,
      "train_docs": 138,
      "share_scikit_learn": 0.536
     },
     {
      "feature": "is it",
-     "coef": 1.068,
+     "coef": 1.066,
      "train_docs": 74,
      "share_scikit_learn": 0.5
     },
     {
      "feature": "thanks",
-     "coef": 0.995,
+     "coef": 0.994,
      "train_docs": 181,
      "share_scikit_learn": 0.497
     },
@@ -1727,31 +1727,31 @@
     },
     {
      "feature": "cloud githubusercontent",
-     "coef": 0.964,
+     "coef": 0.962,
      "train_docs": 69,
      "share_scikit_learn": 0.261
     },
     {
      "feature": "https cloud",
-     "coef": 0.961,
+     "coef": 0.959,
      "train_docs": 70,
      "share_scikit_learn": 0.271
     },
     {
      "feature": "com assets",
-     "coef": 0.95,
+     "coef": 0.948,
      "train_docs": 71,
      "share_scikit_learn": 0.254
     },
     {
      "feature": "orders",
-     "coef": 0.904,
+     "coef": 0.905,
      "train_docs": 70,
      "share_scikit_learn": 0.057
     },
     {
      "feature": "please",
-     "coef": 0.869,
+     "coef": 0.868,
      "train_docs": 379,
      "share_scikit_learn": 0.306
     },
