@@ -554,7 +554,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", default="docs/audit_raw_summary.json")
     args = ap.parse_args(argv)
     token = os.environ.get("GITHUB_TOKEN") or None
-    cap = args.max_calls or (35 if token else 20)
+    cap = args.max_calls if args.max_calls is not None else (35 if token else 20)
+    if cap < 0 or args.pre_used < 0:
+        ap.error("--max-calls and --pre-used must be >= 0")
     print(f"GITHUB_TOKEN present: {bool(token)}; hard cap {cap}; pre-used {args.pre_used}")
     audit = Audit(Client(max_calls=cap, pre_used=args.pre_used, token=token))
     audit.run()
