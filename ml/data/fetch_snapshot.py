@@ -242,9 +242,12 @@ class Fetcher:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--max-calls", type=int, default=150)
+    ap.add_argument("--overwrite", action="store_true", help="replace an existing raw snapshot")
     args = ap.parse_args(argv)
     if args.max_calls < 0:
         ap.error("--max-calls must be >= 0")
+    if (RAW_DIR / "issues.jsonl.gz").exists() and not args.overwrite:
+        ap.error(f"{RAW_DIR} already holds a snapshot; bump the version or pass --overwrite")
     token = os.environ.get("GITHUB_TOKEN") or None
     queries = plan_queries(json.loads(AUDIT_JSON.read_text()))
     first = sum(1 for q in queries if q.kind == "class")

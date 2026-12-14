@@ -1,7 +1,9 @@
 import json
-from types import SimpleNamespace
 import sys
 from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "ml" / "data"))
@@ -136,3 +138,10 @@ def test_duplicate_reference_parsing():
     assert d.refs("dup of https://github.com/o/r/issues/45", "o/r") == [45]
     assert d.refs("duplicate of other/repo#9", "o/r") == []
     assert d.refs("Closes #5", "o/r") == []
+
+
+def test_fetch_refuses_to_overwrite_snapshot(tmp_path, monkeypatch):
+    (tmp_path / "issues.jsonl.gz").write_bytes(b"x")
+    monkeypatch.setattr(f, "RAW_DIR", tmp_path)
+    with pytest.raises(SystemExit):
+        f.main(["--max-calls", "0"])
