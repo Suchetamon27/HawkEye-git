@@ -9,6 +9,9 @@ CI run list, PR list) and 32 by the script. The script printed its plan before
 each stage; the final plan had 88 more calls than the budget allowed, so those
 checks were **not executed (budget)**. They are listed in
 `incomplete_checks` and marked "n/e" below. No value here is estimated.
+The run used commit `fe0b9f0`, which ran fallback probes before per-label
+counts. The script now follows the prompt's order (primary per-label counts
+before supplements and fallback), so a rerun fills those gaps first.
 
 ## 1. Repository state
 
@@ -108,7 +111,7 @@ separately: `assigned` timeline events with a timestamp at or before
 `created_at`.
 
 **Data sufficiency first.** Rule: propose 70/15/15 only if every class has at
-least 30 issues in each of val and test (at least 201 unique strict-mapped
+least 30 issues in each of val and test (at least 200 unique strict-mapped
 issues).
 
 | Scope | Bug | Feature | Documentation | Question/Support | 70/15/15 viable? |

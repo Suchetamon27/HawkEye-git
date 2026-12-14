@@ -114,3 +114,40 @@ def test_budget_never_exceeded_and_skips_reported():
     assert summary["incomplete_checks"]
     assert all(s["status"] == "not executed (budget)" for s in summary["incomplete_checks"])
     assert summary["plans"][0]["planned_calls"] > 0
+
+
+def test_split_threshold_is_200_for_30_per_eval_split():
+    audit = a.Audit(a.Client(max_calls=0), supplements=[])
+    for cls, n in zip(a.CLASSES, [200, 200, 199, 200]):
+        audit.repo(a.PRIMARY)["strict_unique_per_class"][cls] = {"count": n}
+    per = audit.split_sufficiency()["frappe/erpnext"]["per_class"]
+    assert per["Bug"]["sufficient"] is True
+    assert per["Documentation"]["sufficient"] is False
+
+
+def test_lowercase_headers_paginate_and_floor_keeps_result():
+    pages = []
+
+    def opener(req):
+        resp = FakeResp([{"name": f"l{len(pages)}"}], link='<x>; rel="next"' if not pages else "")
+        resp.headers = {k.lower(): v for k, v in resp.headers.items()}
+        resp.headers["x-ratelimit-remaining"] = "5" if pages else "4000"
+        pages.append(req.full_url)
+        return resp
+
+    audit = a.Audit(a.Client(max_calls=10, token="t", opener=opener, sleep=lambda s: None), supplements=[], fallbacks=[])
+    audit.run()
+    assert len(pages) == 2
+    assert [x["name"] for x in audit.repo(a.PRIMARY)["labels"]] == ["l0", "l1"]
+    assert audit.stop_reason.startswith("rate limit floor")
+    assert audit.skipped
+
+
+def test_incomplete_search_count_is_unknown():
+    assert a.final_count({"total_count": 5, "incomplete_results": True}) is None
+    assert a.final_count({"total_count": 5, "incomplete_results": False}) == 5
+
+
+def test_max_calls_zero_makes_no_requests(tmp_path, monkeypatch):
+    monkeypatch.setattr(a.urllib.request, "urlopen", lambda req: (_ for _ in ()).throw(AssertionError("called")))
+    assert a.main(["--max-calls", "0", "--out", str(tmp_path / "s.json")]) == 0

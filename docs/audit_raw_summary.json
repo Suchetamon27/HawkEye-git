@@ -3934,7 +3934,7 @@
       },
       "split_70_15_15_viable": false
     },
-    "rule": "70/15/15 proposed only if every class has >= 30 issues in each of val and test, i.e. >= 201 unique strict-mapped issues; assumes classes are spread over time, which must be re-checked on the full chronological dump in Phase 1."
+    "rule": "70/15/15 proposed only if every class has >= 30 issues in each of val and test, i.e. >= 200 unique strict-mapped issues; assumes classes are spread over time, which must be re-checked on the full chronological dump in Phase 1."
   },
   "plans": [
     {
@@ -5040,5 +5040,8 @@
       "X-RateLimit-Remaining": "13",
       "X-RateLimit-Reset": "1797278417"
     }
+  ],
+  "notes": [
+    "split_sufficiency recomputed offline (no API calls) after fixing the threshold to 200; all other fields are from the 35-call run at commit fe0b9f0, whose task priorities ran fallback probes before per-label counts."
   ]
 }
