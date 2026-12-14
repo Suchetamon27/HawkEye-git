@@ -81,11 +81,11 @@
    "n": 362,
    "title_prefix_removed": 8,
    "had_headings": 218,
-   "had_boilerplate_lines": 184,
+   "had_boilerplate_lines": 183,
    "original_class_word_in_title": 8,
    "clean_class_word_in_title": 4,
    "clean_residual_headings_outside_code": 0,
-   "clean_hash_lines_inside_code": 10,
+   "clean_hash_lines_inside_code": 11,
    "empty_clean_body": 8
   },
   "frappe/helpdesk|Documentation": {

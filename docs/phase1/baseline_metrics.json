@@ -1322,10 +1322,10 @@
   "repo_identity_only_classifier": {
    "rule": "predict the training-majority class of the issue's repo",
    "mapping": {
-    "frappe/erpnext": "Feature Request",
-    "frappe/helpdesk": "Feature Request",
     "scikit-learn/scikit-learn": "Bug",
-    "frappe/frappe": "Bug"
+    "frappe/frappe": "Bug",
+    "frappe/helpdesk": "Feature Request",
+    "frappe/erpnext": "Feature Request"
    },
    "test": {
     "n": 1155,

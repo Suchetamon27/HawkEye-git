@@ -1,6 +1,6 @@
 {
  "version": "v1",
- "built_at": "2026-12-14T21:08:09+00:00",
+ "built_at": "2026-12-14T21:10:29+00:00",
  "window": [
   "2015-07-01",
   "2026-12-14"
@@ -237,26 +237,8 @@
   "near_duplicate_pairs": 37,
   "near_duplicate_examples": [
    {
-    "a": "frappe/erpnext#49583",
-    "b": "frappe/frappe#34010",
-    "cosine": 1.0,
-    "same_class": true
-   },
-   {
-    "a": "frappe/frappe#43959",
-    "b": "frappe/frappe#27174",
-    "cosine": 1.0,
-    "same_class": true
-   },
-   {
     "a": "scikit-learn/scikit-learn#19082",
     "b": "scikit-learn/scikit-learn#19081",
-    "cosine": 1.0,
-    "same_class": true
-   },
-   {
-    "a": "frappe/erpnext#71113",
-    "b": "frappe/erpnext#71107",
     "cosine": 1.0,
     "same_class": true
    },
@@ -273,6 +255,12 @@
     "same_class": true
    },
    {
+    "a": "frappe/frappe#43959",
+    "b": "frappe/frappe#27174",
+    "cosine": 1.0,
+    "same_class": true
+   },
+   {
     "a": "frappe/erpnext#50133",
     "b": "frappe/erpnext#50127",
     "cosine": 1.0,
@@ -285,8 +273,20 @@
     "same_class": true
    },
    {
+    "a": "frappe/erpnext#49583",
+    "b": "frappe/frappe#34010",
+    "cosine": 1.0,
+    "same_class": true
+   },
+   {
     "a": "scikit-learn/scikit-learn#33743",
     "b": "scikit-learn/scikit-learn#33742",
+    "cosine": 1.0,
+    "same_class": true
+   },
+   {
+    "a": "frappe/erpnext#71113",
+    "b": "frappe/erpnext#71107",
     "cosine": 1.0,
     "same_class": true
    },
@@ -385,7 +385,7 @@
  "dataset_file": {
   "path": "ml/data/raw/snapshot_v1/dataset.jsonl.gz",
   "committed": false,
-  "sha256": "19c8f236587deb48aeb5c194de1fde3791dbbf266a5f49b031aab2230324a418"
+  "sha256": "e5f8f219aa650b60bf28f230fac4a84ac6fd41986d28a9ee45f5709a5c6a67ca"
  },
- "issues_csv_sha256": "2f8aebf0dea81efc607a96777b1eed5ed96e8b0e2d9fabddcf19b088ce2bfbbe"
+ "issues_csv_sha256": "3f4da183ed22c31083cab26c1cfd79d8feb6dab4cc70c309cc59a7a699210cb3"
 }
