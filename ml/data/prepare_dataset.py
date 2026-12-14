@@ -385,9 +385,9 @@ def write(rows: list[dict[str, Any]], manifest: dict[str, Any], info: dict[str, 
         for r in sorted(rows, key=lambda r: (r["repo"], r["number"])):
             w.writerow([";".join(r[c]) if c == "labels" else ("" if r.get(c) is None else r.get(c)) for c in cols])
     keep = ["repo", "number", "html_url", "created_at", "labels", "target", "excluded", "split", "group_id", "group_size", "user_type", "title", "body", "title_clean", "body_clean", "text_clean", "title_prefix_removed", "clean_stats", "sha256_original", "sha256_clean"]
-    with gzip.open(DATASET, "wt", encoding="utf-8") as fh:
+    with open(DATASET, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0) as gz:
         for r in rows:
-            fh.write(json.dumps({k: r.get(k) for k in keep}) + "\n")
+            gz.write((json.dumps({k: r.get(k) for k in keep}) + "\n").encode("utf-8"))
     manifest["dataset_file"]["sha256"] = hashlib.sha256(DATASET.read_bytes()).hexdigest()
     manifest["issues_csv_sha256"] = hashlib.sha256((OUT_DIR / "issues.csv").read_bytes()).hexdigest()
     (OUT_DIR / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
