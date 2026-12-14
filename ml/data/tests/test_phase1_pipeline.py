@@ -145,3 +145,17 @@ def test_fetch_refuses_to_overwrite_snapshot(tmp_path, monkeypatch):
     monkeypatch.setattr(f, "RAW_DIR", tmp_path)
     with pytest.raises(SystemExit):
         f.main(["--max-calls", "0"])
+
+
+def test_duplicate_sheet_keeps_review_work(tmp_path):
+    path = tmp_path / "c.csv"
+    path.write_text(
+        ",".join(d.CSV_COLS) + "\n"
+        "r,1,2,u1,u2,positive_candidate,body_or_title,duplicate,alice\n"
+        "r,5,6,u5,u6,positive_candidate,manual,duplicate,bob\n"
+    )
+    new = [["r", 1, 2, "u1", "u2", "positive_candidate", "body_or_title", "", ""], ["r", 3, 4, "u3", "u4", "positive_candidate", "body_or_title", "", ""]]
+    out = d.merge_reviews(new, path)
+    assert out[0][7:] == ["duplicate", "alice"]
+    assert out[1][7:] == ["", ""]
+    assert out[2] == ["r", "5", "6", "u5", "u6", "positive_candidate", "manual", "duplicate", "bob"]

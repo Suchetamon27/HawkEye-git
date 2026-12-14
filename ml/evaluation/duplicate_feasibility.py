@@ -32,6 +32,23 @@ from prepare_dataset import DATASET, OUT_DIR  # noqa: E402
 
 OUT_JSON = ROOT / "docs" / "phase1" / "duplicate_feasibility.json"
 OUT_CSV = OUT_DIR / "duplicate_candidates.csv"
+CSV_COLS = ["repo", "issue", "other", "issue_url", "other_url", "candidate_type", "evidence", "review_verdict", "reviewer"]
+
+
+def merge_reviews(rows: list[list[Any]], path: Path) -> list[list[Any]]:
+    """Keep verdicts, reviewers and manually added rows from an existing sheet."""
+    if not path.exists():
+        return rows
+    with open(path, newline="", encoding="utf-8") as fh:
+        old = list(csv.DictReader(fh))
+    key = lambda r: (str(r[0]), str(r[1]), str(r[2]), str(r[5]))  # noqa: E731
+    by_key = {(o["repo"], o["issue"], o["other"], o["candidate_type"]): o for o in old}
+    out = []
+    for r in rows:
+        o = by_key.pop(key(r), None)
+        out.append(r[:7] + [o["review_verdict"], o["reviewer"]] if o else r)
+    out += [[o[c] for c in CSV_COLS] for o in old if (o["repo"], o["issue"], o["other"], o["candidate_type"]) in by_key]
+    return out
 
 REF = re.compile(
     r"\b(?:duplicate|dupe?)\s+(?:of\s+)?(?:issue\s+)?"
@@ -101,10 +118,11 @@ def main() -> int:
         rows.append([repo, a, b, f"https://github.com/{repo}/issues/{a}", f"https://github.com/{repo}/issues/{b}", "positive_candidate", "+".join(sorted(ev)), "", ""])
     for repo, a, b, cos in hard_neg:
         rows.append([repo, a, b, f"https://github.com/{repo}/issues/{a}", f"https://github.com/{repo}/issues/{b}", "hard_negative_candidate", f"tfidf_cosine={cos:.3f}", "", ""])
+    rows = merge_reviews(rows, OUT_CSV)
     OUT_CSV.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT_CSV, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
-        w.writerow(["repo", "issue", "other", "issue_url", "other_url", "candidate_type", "evidence", "review_verdict", "reviewer"])
+        w.writerow(CSV_COLS)
         w.writerows(rows)
     total = len(pairs)
     summary = {
