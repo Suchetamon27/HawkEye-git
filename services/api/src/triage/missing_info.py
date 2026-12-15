@@ -77,6 +77,12 @@ def detect_missing(title: str, body: str, text_clean: str, category: str) -> dic
     for field, severity, pattern, message in CHECKS.get(category, []):
         if not pattern.search(text_clean) and not any(pattern.search(h) for h in answered):
             missing.append({"field": field, "severity": severity, "message": message})
+    missing_fields = {m["field"] for m in missing}
+    checks = [{"field": f, "severity": sev, "status": "missing" if f in missing_fields else "present"} for f, sev in [("description", "required")] + [(c[0], c[1]) for c in CHECKS.get(category, [])]]
+    listed = {c["field"] for c in checks}
+    for field in dict.fromkeys(c[0] for cat in CHECKS.values() for c in cat):
+        if field not in listed:
+            checks.append({"field": field, "severity": None, "status": "not_applicable"})
     sections = unanswered_sections(body)
     if sections:
         missing.append({"field": "unanswered_template_sections", "severity": "recommended", "message": "Template sections left as '_No response_': " + ", ".join(sections) + "."})
@@ -85,4 +91,5 @@ def detect_missing(title: str, body: str, text_clean: str, category: str) -> dic
         "category_checked": category,
         "complete": not any(m["severity"] == "required" for m in missing),
         "missing": missing,
+        "checks": checks,
     }

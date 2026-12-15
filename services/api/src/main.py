@@ -1,26 +1,50 @@
+import asyncio
+import os
 import threading
+from contextlib import asynccontextmanager
 from functools import lru_cache
 from typing import Annotated, Any
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 
+from . import evidence, github_read
 from .triage import duplicates, policy
 from .triage.missing_info import detect_missing
 from .triage.model import ArtifactError, TriageModel
 from .triage.urgency import score_urgency
 
-app = FastAPI(title="HawkEye-git API", version="0.1.0")
+DEFAULT_CORS_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:5174",
+    "http://127.0.0.1:5174",
+    "http://localhost:4173",
+    "http://127.0.0.1:4173",
+]
+
+
+def cors_origins(value: str | None) -> list[str]:
+    origins = [o.strip().rstrip("/") for o in (value or "").split(",") if o.strip()]
+    return origins or DEFAULT_CORS_ORIGINS
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    try:
+        get_model()
+        get_duplicate_index()
+    except ArtifactError:
+        pass  # /triage reports 503 until the artifact is fixed
+    yield
+
+
+app = FastAPI(title="HawkEye-git API", version="0.1.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://localhost:5174",
-        "http://127.0.0.1:5174",
-    ],
+    allow_origins=cors_origins(os.environ.get("CORS_ORIGINS")),
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
@@ -111,6 +135,10 @@ def triage(
     model: Annotated[TriageModel, Depends(model_dep)],
     index: Annotated[duplicates.DuplicateIndex | None, Depends(get_duplicate_index)],
 ) -> TriageResponse:
+    return run_triage(req, model, index)
+
+
+def run_triage(req: TriageRequest, model: TriageModel, index: duplicates.DuplicateIndex | None) -> TriageResponse:
     pred = model.predict(req.title, req.body, req.repo)
     decision = policy.review_decision(pred.candidate_category, pred.confidence, model.threshold, req.repo, model.training_repos)
     if index is None:
@@ -135,3 +163,64 @@ def triage(
         missing_information=detect_missing(req.title, req.body, pred.text_clean, pred.candidate_category),
         duplicates=dup,
     )
+
+
+@app.get("/model/metrics")
+def model_metrics() -> dict[str, Any]:
+    return evidence.model_metrics()
+
+
+def _triage_issue(issue: dict[str, Any], model: TriageModel, index: duplicates.DuplicateIndex | None) -> dict[str, Any]:
+    req = TriageRequest(title=issue["title"][:512] or "(untitled)", body=issue["body"][:65_536], repo=issue["repo"], issue_number=issue["number"])
+    return run_triage(req, model, index).model_dump()
+
+
+@app.get("/demo/issues")
+def demo_issues(
+    index: Annotated[duplicates.DuplicateIndex | None, Depends(get_duplicate_index)],
+    limit: Annotated[int, Query(ge=1, le=github_read.MAX_REPO_ISSUES)] = 25,
+    offset: Annotated[int, Query(ge=0)] = 0,
+    triage: bool = False,
+) -> dict[str, Any]:
+    snap = evidence.demo_snapshot()
+    issues = snap["issues"][offset : offset + limit]
+    model = model_dep() if triage else None
+    return {
+        "snapshot": {k: snap[k] for k in ("version", "repo", "fetched_at", "source", "total_open_at_fetch", "note", "source_file")},
+        "total": len(snap["issues"]),
+        "offset": offset,
+        "limit": limit,
+        "items": [{"issue": i, "triage": _triage_issue(i, model, index) if model else None} for i in issues],
+    }
+
+
+def _github_http_error(exc: github_read.GitHubError) -> HTTPException:
+    headers = {"Retry-After": str(exc.retry_after)} if exc.retry_after is not None else None
+    return HTTPException(status_code=exc.status, detail=exc.message, headers=headers)
+
+
+@app.get("/github/issue")
+async def github_issue(url: Annotated[str, Query(max_length=300)]) -> dict[str, Any]:
+    try:
+        repo, number = github_read.parse_issue_url(url)
+        return await asyncio.to_thread(github_read.fetch_issue, repo, number)
+    except github_read.GitHubError as exc:
+        raise _github_http_error(exc) from None
+
+
+@app.get("/github/repo-issues")
+async def github_repo_issues(
+    repo: Annotated[str, Query(max_length=140)],
+    index: Annotated[duplicates.DuplicateIndex | None, Depends(get_duplicate_index)],
+    limit: Annotated[int, Query(ge=1, le=github_read.MAX_REPO_ISSUES)] = 25,
+    triage: bool = False,
+) -> dict[str, Any]:
+    try:
+        result = await asyncio.to_thread(github_read.search_open_issues, repo, limit)
+    except github_read.GitHubError as exc:
+        raise _github_http_error(exc) from None
+    model = model_dep() if triage else None
+    items = result["items"]
+    triaged = await asyncio.to_thread(lambda: [_triage_issue(i, model, index) if model else None for i in items])
+    result["items"] = [{"issue": i, "triage": t} for i, t in zip(items, triaged)]
+    return result
