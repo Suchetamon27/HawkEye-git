@@ -146,3 +146,9 @@ def test_confidence_just_below_threshold_is_reviewed_not_rounded_up(client):
     c = client.post("/triage", json=BUG).json()["classification"]
     assert c["review_status"] == "needs_human_review" and c["category"] is None
     assert "low_confidence" in c["review_reasons"]
+
+
+def test_repo_name_is_case_insensitive(client):
+    j = client.post("/triage", json={**FRAPPE_DOC, "repo": "Frappe/Frappe"}).json()
+    assert j["repo"] == "frappe/frappe"
+    assert "repository_not_in_training_corpus" not in j["classification"]["warnings"]

@@ -4,7 +4,7 @@ from typing import Annotated, Any
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from .triage import duplicates, policy
 from .triage.missing_info import detect_missing
@@ -67,6 +67,11 @@ class TriageRequest(BaseModel):
     body: str = Field(default="", max_length=65_536)
     repo: str = Field(default="frappe/erpnext", pattern=r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
     issue_number: int | None = Field(default=None, ge=1, description="Excluded from duplicate candidates when given.")
+
+    @field_validator("repo")
+    @classmethod
+    def _normalise_repo(cls, v: str) -> str:
+        return v.lower()
 
 
 class Classification(BaseModel):
