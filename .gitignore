@@ -18,3 +18,5 @@ __pycache__/
 /artifacts/*
 !/artifacts/.gitkeep
 !/artifacts/*.joblib
+!/artifacts/*.json
+/artifacts/duplicate_index_*.joblib

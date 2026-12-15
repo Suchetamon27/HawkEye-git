@@ -24,6 +24,20 @@ from typing import Any, Iterable
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from audit_repos import CLASSES, classify_labels  # noqa: E402
+from cleaning import (  # noqa: E402,F401
+    BOLD_ONLY_LINE,
+    CHECKBOX_LINE,
+    FENCE,
+    HEADING_LINE,
+    HTML_COMMENT,
+    NO_RESPONSE,
+    TITLE_PREFIX,
+    TOKEN,
+    finish_body,
+    norm_line,
+    strip_title_prefix,
+    structural_clean,
+)
 from fetch_snapshot import CAP, LOG_JSON, RAW_DIR, WINDOW  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -42,70 +56,6 @@ BOILERPLATE_MAX_CHARS = 200
 TRANSFER_REPOS = ("frappe/erpnext", "frappe/frappe", "frappe/helpdesk")
 TRANSFER_CLASS = "Documentation"
 
-HTML_COMMENT = re.compile(r"<!--.*?-->", re.S)
-HEADING_LINE = re.compile(r"^\s{0,3}#{1,6}\s+\S.*$")
-BOLD_ONLY_LINE = re.compile(r"^\s*\*\*[^*\n]{1,100}\*\*\s*:?\s*$")
-NO_RESPONSE = re.compile(r"^\s*_no response_\s*$", re.I)
-CHECKBOX_LINE = re.compile(r"^\s*[-*]\s*\[[ xX]\]\s")
-_TAGS = (
-    r"bug|bugs|bug report|feature|feature request|feature-request|feat|enhancement|enh|new feature|"
-    r"doc|docs|documentation|question|support|help|mnt|maint|api|tst|bld|perf|fix"
-)
-TITLE_PREFIX = re.compile(
-    rf"^\s*(?:\[\s*(?:{_TAGS})\s*\]|\(\s*(?:{_TAGS})\s*\)|(?:{_TAGS})(?:\([^)]*\))?\s*[:\-–|]|"
-    r"(?-i:BUG|ENH|DOC|DOCS|FEA|FEAT|MNT|MAINT|TST|BLD|PERF|API)\b)\s*",
-    re.I,
-)
-TOKEN = re.compile(r"[^\W\d_]\w+")
-FENCE = re.compile(r"^\s*(?:[-*+]\s+|\d+[.)]\s+)?(`{3,}|~{3,})")
-
-
-def norm_line(line: str) -> str:
-    return re.sub(r"\s+", " ", line.strip().lower())
-
-
-def strip_title_prefix(title: str) -> tuple[str, str]:
-    removed = []
-    t = title or ""
-    while True:
-        m = TITLE_PREFIX.match(t)
-        if not m or not m.group(0).strip():
-            break
-        removed.append(m.group(0).strip())
-        t = t[m.end():]
-    return t.strip(), " ".join(removed)
-
-
-def structural_clean(body: str) -> tuple[list[tuple[str, bool]], Counter]:
-    """Drop template structure; return (line, inside_code_fence) pairs and counts."""
-    stats: Counter = Counter()
-    text = body or ""
-    n_comments = len(HTML_COMMENT.findall(text))
-    stats["html_comments"] += n_comments
-    text = HTML_COMMENT.sub("", text)
-    kept: list[tuple[str, bool]] = []
-    fence = ""
-    for line in text.replace("\r\n", "\n").split("\n"):
-        m = FENCE.match(line)
-        if fence:
-            kept.append((line, True))
-            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence) and not line[m.end():].strip():
-                fence = ""
-        elif m:
-            fence = m.group(1)
-            kept.append((line, True))
-        elif HEADING_LINE.match(line):
-            stats["headings"] += 1
-        elif BOLD_ONLY_LINE.match(line):
-            stats["bold_label_lines"] += 1
-        elif NO_RESPONSE.match(line):
-            stats["no_response"] += 1
-        elif CHECKBOX_LINE.match(line):
-            stats["checkbox_lines"] += 1
-        else:
-            kept.append((line, False))
-    return kept, stats
-
 
 def boilerplate_lines(docs_lines: Iterable[list[tuple[str, bool]]]) -> set[str]:
     """Prose lines repeated across many issues of one repo (label-free template detection).
@@ -118,17 +68,6 @@ def boilerplate_lines(docs_lines: Iterable[list[tuple[str, bool]]]) -> set[str]:
         df.update({norm_line(x) for x, code in lines if x.strip() and not code})
     need = max(BOILERPLATE_MIN_DOCS, int(BOILERPLATE_MIN_FRAC * len(docs)))
     return {ln for ln, n in df.items() if n >= need and len(ln) <= BOILERPLATE_MAX_CHARS and re.search(r"[a-z]", ln)}
-
-
-def finish_body(lines: list[tuple[str, bool]], boiler: set[str]) -> tuple[str, int]:
-    out, removed = [], 0
-    for x, code in lines:
-        if not code and x.strip() and norm_line(x) in boiler:
-            removed += 1
-        else:
-            out.append(x.rstrip())
-    body = re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
-    return body, removed
 
 
 def sha(text: str) -> str:
