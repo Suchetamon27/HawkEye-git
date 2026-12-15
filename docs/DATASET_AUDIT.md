@@ -135,7 +135,7 @@ issues, so report those slice metrics with confidence intervals.
 | frappe/frappe | 0 (no label) | 177 |
 | frappe/helpdesk | 2 | 13 |
 | scikit-learn | 0 (no label) | 483 |
-| pandas (reference) | 1,136 `Duplicate Report` + 41 `duplicated` | 1,562 |
+| pandas (reference) | 1,136 `Duplicate Report` (the 41 `duplicated` issues in the raw summary are a DataFrame-method label, not duplicates; the classifier now excludes it) | 1,562 |
 | vite (reference) | 341 | 657 |
 
 The phrase counts are text matches from Search, not verified links. In the

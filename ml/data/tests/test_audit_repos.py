@@ -223,3 +223,8 @@ def test_fallback_probes_all_four_classes():
     audit.do_labels(a.Task(40, 1, "labels", "x/y", {"page": 1}))
     queued = {t.params.get("cls") for t in audit.queue if t.kind == "strict_class"}
     assert queued == set(a.CLASSES)
+
+
+def test_duplicate_like_excludes_method_labels():
+    lc = a.classify_labels([{"name": n} for n in ["Duplicate Report", "status: duplicate", "dupe", "duplicated"]])
+    assert lc["duplicate_like"] == ["Duplicate Report", "status: duplicate", "dupe"]

@@ -60,7 +60,7 @@ PRIORITY = re.compile(
     r"\bhigh\b|\bmedium\b|\blow\b",
     re.I,
 )
-DUPLICATE = re.compile(r"duplicate|\bdupe?\b", re.I)
+DUPLICATE = re.compile(r"\bduplicates?\b|\bdupe?\b", re.I)
 ISSUE_REF = re.compile(r"(?<![\w/])#\d+\b")
 DUP_REF = re.compile(r"duplicate\s+of\s+(?:\S+)?#\d+", re.I)
 CLOSES_REF = re.compile(r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+(?:\S+)?#\d+", re.I)
