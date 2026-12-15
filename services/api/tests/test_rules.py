@@ -75,3 +75,19 @@ def test_unanswered_template_sections():
     assert unanswered_sections(body) == ["Version", "Steps"]
     r = detect_missing("", body, "x " * 20, "Feature Request")
     assert r["missing"][-1]["field"] == "unanswered_template_sections"
+
+
+def test_missing_info_counts_answered_template_headings():
+    from cleaning import clean_issue
+
+    body = "### Steps to reproduce\nOpen a sales invoice and click submit\n\n### Expected behavior\nIt saves.\n\n### Version\n_No response_\n\n<!-- ### Actual behavior -->"
+    r = detect_missing("Invoice fails", body, clean_issue("Invoice fails", body)["text_clean"], "Bug")
+    fields = {m["field"] for m in r["missing"]}
+    assert "steps_to_reproduce" not in fields and "expected_vs_actual" not in fields
+    assert "version" in fields
+
+
+def test_missing_info_ignores_unanswered_headings():
+    body = "### Steps to reproduce\n_No response_\n\n### Expected behavior\n\n### Description\nThe sales report shows wrong totals for some customers today"
+    fields = {m["field"] for m in detect_missing("", body, "The sales report shows wrong totals for some customers today", "Bug")["missing"]}
+    assert {"steps_to_reproduce", "expected_vs_actual"} <= fields

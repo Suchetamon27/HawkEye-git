@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from cleaning import BOLD_ONLY_LINE, HEADING_LINE, NO_RESPONSE, TOKEN  # noqa: E402
+from cleaning import BOLD_ONLY_LINE, HEADING_LINE, NO_RESPONSE, TOKEN, strip_html_comments  # noqa: E402
 
 METHOD = "rules_v1"
 MIN_DESCRIPTION_TOKENS = 10
@@ -41,8 +41,24 @@ def unanswered_sections(body: str) -> list[str]:
     out, heading = [], None
     for line in (body or "").splitlines():
         if HEADING_LINE.match(line) or BOLD_ONLY_LINE.match(line):
-            heading = line.strip().lstrip("#").strip().strip("*").strip().rstrip(":").strip()
+            heading = _heading_name(line)
         elif NO_RESPONSE.match(line) and heading:
+            out.append(heading)
+            heading = None
+    return out
+
+
+def _heading_name(line: str) -> str:
+    return line.strip().lstrip("#").strip().strip("*").strip().rstrip(":").strip()
+
+
+def answered_headings(body: str) -> list[str]:
+    """Section headings followed by real content (cleaning drops headings, so checks also look here)."""
+    out, heading = [], None
+    for line in strip_html_comments(body or "")[0].splitlines():
+        if HEADING_LINE.match(line) or BOLD_ONLY_LINE.match(line):
+            heading = _heading_name(line)
+        elif heading and line.strip() and not NO_RESPONSE.match(line):
             out.append(heading)
             heading = None
     return out
@@ -52,8 +68,9 @@ def detect_missing(title: str, body: str, text_clean: str, category: str) -> dic
     missing = []
     if len(TOKEN.findall(text_clean)) < MIN_DESCRIPTION_TOKENS:
         missing.append({"field": "description", "severity": "required", "message": f"The description has fewer than {MIN_DESCRIPTION_TOKENS} words after template text is removed."})
+    answered = answered_headings(body)
     for field, severity, pattern, message in CHECKS.get(category, []):
-        if not pattern.search(text_clean):
+        if not pattern.search(text_clean) and not any(pattern.search(h) for h in answered):
             missing.append({"field": field, "severity": severity, "message": message})
     sections = unanswered_sections(body)
     if sections:
