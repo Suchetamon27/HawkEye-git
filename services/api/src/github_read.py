@@ -100,7 +100,8 @@ def fetch_issue(repo: str, number: int) -> dict[str, Any]:
         raise GitHubError(422, "That URL is a pull request, not an issue.")
     issue = _issue(raw, repo)
     # A server token may be able to read private repositories; only ever return public issues.
-    if _get(f"/repos/{issue['repo']}").get("private", True):
+    # Anonymous requests can only see public repositories, so they skip the extra call.
+    if os.environ.get("GITHUB_TOKEN", "").strip() and _get(f"/repos/{issue['repo']}").get("private", True):
         raise GitHubError(404, "Not found on GitHub, or not public.")
     return issue
 

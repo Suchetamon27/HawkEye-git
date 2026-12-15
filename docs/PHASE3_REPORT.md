@@ -7,7 +7,7 @@ Scope as authorised by the owner on 2026-12-15. No retraining, no dataset or art
 | Route | What it does |
 | --- | --- |
 | `GET /demo/issues?limit=25&offset=0&triage=false` | Serves the committed snapshot `data/sample/erpnext_open_issues_v1.json`. With `triage=true` each issue is scored by the loaded model, through the same code path as `POST /triage`. `limit` is capped at 30. |
-| `GET /github/issue?url=` | Accepts only `https://github.com/{owner}/{repo}/issues/{n}`. Two GETs: the issue, then its repository, so issues in private repositories are never returned (404) even if the server token can read them. Pull requests are rejected (422). A transferred issue is reported under its current repository. |
+| `GET /github/issue?url=` | Accepts only `https://github.com/{owner}/{repo}/issues/{n}`. With `GITHUB_TOKEN` set, a second GET checks the repository, so issues in private repositories are never returned (404); anonymous requests can only see public repositories and make one GET. Pull requests are rejected (422). A transferred issue is reported under its current repository. |
 | `GET /github/repo-issues?repo=&limit=25&triage=false` | One GitHub Search call: `repo:{owner}/{repo} is:issue is:open is:public`, newest first, `limit` capped at 30. PRs are dropped. |
 | `GET /model/metrics` | Built from committed files only: `artifacts/triage_model_v1.json`, `docs/phase1/baseline_metrics.json`, `docs/phase2/duplicate_prototype.json`. Returns each file's SHA-256 for provenance. |
 

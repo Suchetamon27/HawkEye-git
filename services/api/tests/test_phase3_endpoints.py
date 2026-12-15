@@ -51,6 +51,7 @@ def test_issue_url_validation_rejects_bad_urls(client, monkeypatch, url):
 
 
 def test_issue_fetch_returns_clean_fields_and_never_labels(client, monkeypatch):
+    monkeypatch.setenv("GITHUB_TOKEN", "secret-test-token")
     calls = fake_github(monkeypatch, RAW_ISSUE)
     r = client.get("/github/issue", params={"url": "https://github.com/Frappe/ERPNext/issues/42"})
     assert r.status_code == 200
@@ -98,6 +99,7 @@ def test_anonymous_when_token_unset(client, monkeypatch):
     calls = fake_github(monkeypatch, RAW_ISSUE)
     assert client.get("/github/issue", params={"url": "https://github.com/frappe/erpnext/issues/42"}).status_code == 200
     assert calls[0].get_header("Authorization") is None
+    assert len(calls) == 1  # anonymous requests cannot see private repos, so no visibility check
 
 
 def test_repo_issues_uses_one_capped_search_call_and_drops_prs(client, monkeypatch):
@@ -218,12 +220,14 @@ def test_startup_survives_a_corrupt_duplicate_index(monkeypatch):
 
 
 def test_private_repository_issue_is_not_returned(client, monkeypatch):
+    monkeypatch.setenv("GITHUB_TOKEN", "secret-test-token")
     fake_github(monkeypatch, RAW_ISSUE, repo_meta={"private": True})
     r = client.get("/github/issue", params={"url": "https://github.com/frappe/erpnext/issues/42"})
     assert r.status_code == 404 and RAW_ISSUE["title"] not in r.text
 
 
 def test_transferred_issue_reports_its_current_repository(client, monkeypatch):
+    monkeypatch.setenv("GITHUB_TOKEN", "secret-test-token")
     calls = fake_github(monkeypatch, RAW_ISSUE | {"repository_url": "https://api.github.com/repos/Frappe/Helpdesk"})
     j = client.get("/github/issue", params={"url": "https://github.com/frappe/erpnext/issues/42"}).json()
     assert j["repo"] == "frappe/helpdesk"
