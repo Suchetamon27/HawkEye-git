@@ -1,0 +1,347 @@
+{
+ "per_repo_class": {
+  "frappe/erpnext|Bug": {
+   "n": 957,
+   "title_prefix_removed": 58,
+   "had_headings": 590,
+   "had_boilerplate_lines": 511,
+   "original_class_word_in_title": 90,
+   "clean_class_word_in_title": 35,
+   "clean_residual_headings_outside_code": 0,
+   "clean_hash_lines_inside_code": 23,
+   "empty_clean_body": 8
+  },
+  "frappe/erpnext|Documentation": {
+   "n": 37,
+   "title_prefix_removed": 1,
+   "had_headings": 4,
+   "had_boilerplate_lines": 5,
+   "original_class_word_in_title": 9,
+   "clean_class_word_in_title": 9,
+   "clean_residual_headings_outside_code": 0,
+   "clean_hash_lines_inside_code": 0,
+   "empty_clean_body": 5
+  },
+  "frappe/erpnext|Feature Request": {
+   "n": 993,
+   "title_prefix_removed": 94,
+   "had_headings": 136,
+   "had_boilerplate_lines": 171,
+   "original_class_word_in_title": 72,
+   "clean_class_word_in_title": 21,
+   "clean_residual_headings_outside_code": 0,
+   "clean_hash_lines_inside_code": 2,
+   "empty_clean_body": 23
+  },
+  "frappe/erpnext|Question/Support": {
+   "n": 138,
+   "title_prefix_removed": 8,
+   "had_headings": 3,
+   "had_boilerplate_lines": 29,
+   "original_class_word_in_title": 7,
+   "clean_class_word_in_title": 0,
+   "clean_residual_headings_outside_code": 0,
+   "clean_hash_lines_inside_code": 1,
+   "empty_clean_body": 3
+  },
+  "frappe/frappe|Bug": {
+   "n": 1000,
+   "title_prefix_removed": 75,
+   "had_headings": 590,
+   "had_boilerplate_lines": 187,
+   "original_class_word_in_title": 88,
+   "clean_class_word_in_title": 18,
+   "clean_residual_headings_outside_code": 0,
+   "clean_hash_lines_inside_code": 35,
+   "empty_clean_body": 5
+  },
+  "frappe/frappe|Documentation": {
+   "n": 19,
+   "title_prefix_removed": 8,
+   "had_headings": 1,
+   "had_boilerplate_lines": 1,
+   "original_class_word_in_title": 13,
+   "clean_class_word_in_title": 5,
+   "clean_residual_headings_outside_code": 0,
+   "clean_hash_lines_inside_code": 0,
+   "empty_clean_body": 0
+  },
+  "frappe/frappe|Feature Request": {
+   "n": 998,
+   "title_prefix_removed": 99,
+   "had_headings": 113,
+   "had_boilerplate_lines": 63,
+   "original_class_word_in_title": 47,
+   "clean_class_word_in_title": 8,
+   "clean_residual_headings_outside_code": 0,
+   "clean_hash_lines_inside_code": 18,
+   "empty_clean_body": 12
+  },
+  "frappe/helpdesk|Bug": {
+   "n": 362,
+   "title_prefix_removed": 8,
+   "had_headings": 218,
+   "had_boilerplate_lines": 183,
+   "original_class_word_in_title": 8,
+   "clean_class_word_in_title": 4,
+   "clean_residual_headings_outside_code": 0,
+   "clean_hash_lines_inside_code": 11,
+   "empty_clean_body": 8
+  },
+  "frappe/helpdesk|Documentation": {
+   "n": 1,
+   "title_prefix_removed": 0,
+   "had_headings": 0,
+   "had_boilerplate_lines": 0,
+   "original_class_word_in_title": 0,
+   "clean_class_word_in_title": 0,
+   "clean_residual_headings_outside_code": 0,
+   "clean_hash_lines_inside_code": 0,
+   "empty_clean_body": 0
+  },
+  "frappe/helpdesk|Feature Request": {
+   "n": 204,
+   "title_prefix_removed": 37,
+   "had_headings": 42,
+   "had_boilerplate_lines": 10,
+   "original_class_word_in_title": 10,
+   "clean_class_word_in_title": 1,
+   "clean_residual_headings_outside_code": 0,
+   "clean_hash_lines_inside_code": 0,
+   "empty_clean_body": 25
+  },
+  "frappe/helpdesk|Question/Support": {
+   "n": 3,
+   "title_prefix_removed": 0,
+   "had_headings": 2,
+   "had_boilerplate_lines": 2,
+   "original_class_word_in_title": 0,
+   "clean_class_word_in_title": 0,
+   "clean_residual_headings_outside_code": 0,
+   "clean_hash_lines_inside_code": 0,
+   "empty_clean_body": 0
+  },
+  "scikit-learn/scikit-learn|Bug": {
+   "n": 1000,
+   "title_prefix_removed": 64,
+   "had_headings": 670,
+   "had_boilerplate_lines": 161,
+   "original_class_word_in_title": 95,
+   "clean_class_word_in_title": 36,
+   "clean_residual_headings_outside_code": 0,
+   "clean_hash_lines_inside_code": 179,
+   "empty_clean_body": 1
+  },
+  "scikit-learn/scikit-learn|Documentation": {
+   "n": 975,
+   "title_prefix_removed": 110,
+   "had_headings": 537,
+   "had_boilerplate_lines": 67,
+   "original_class_word_in_title": 153,
+   "clean_class_word_in_title": 150,
+   "clean_residual_headings_outside_code": 0,
+   "clean_hash_lines_inside_code": 40,
+   "empty_clean_body": 10
+  },
+  "scikit-learn/scikit-learn|Feature Request": {
+   "n": 970,
+   "title_prefix_removed": 73,
+   "had_headings": 562,
+   "had_boilerplate_lines": 86,
+   "original_class_word_in_title": 31,
+   "clean_class_word_in_title": 8,
+   "clean_residual_headings_outside_code": 0,
+   "clean_hash_lines_inside_code": 82,
+   "empty_clean_body": 1
+  },
+  "scikit-learn/scikit-learn|Question/Support": {
+   "n": 115,
+   "title_prefix_removed": 2,
+   "had_headings": 26,
+   "had_boilerplate_lines": 17,
+   "original_class_word_in_title": 4,
+   "clean_class_word_in_title": 2,
+   "clean_residual_headings_outside_code": 0,
+   "clean_hash_lines_inside_code": 10,
+   "empty_clean_body": 4
+  }
+ },
+ "title_prefixes_removed_top": [
+  [
+   "bug:",
+   85
+  ],
+  [
+   "[bug]",
+   73
+  ],
+  [
+   "feat:",
+   70
+  ],
+  [
+   "doc",
+   65
+  ],
+  [
+   "[feature request]",
+   50
+  ],
+  [
+   "feature request:",
+   48
+  ],
+  [
+   "doc:",
+   34
+  ],
+  [
+   "bug",
+   23
+  ],
+  [
+   "[feature]",
+   16
+  ],
+  [
+   "enh:",
+   14
+  ],
+  [
+   "enh",
+   11
+  ],
+  [
+   "[feat]",
+   11
+  ],
+  [
+   "feature:",
+   9
+  ],
+  [
+   "[documentation]",
+   8
+  ],
+  [
+   "fix:",
+   7
+  ],
+  [
+   "bug -",
+   6
+  ],
+  [
+   "[enhancement]",
+   6
+  ],
+  [
+   "feature request -",
+   6
+  ],
+  [
+   "enhancement:",
+   5
+  ],
+  [
+   "[enh]",
+   5
+  ],
+  [
+   "feature :",
+   4
+  ],
+  [
+   "perf:",
+   4
+  ],
+  [
+   "api",
+   4
+  ],
+  [
+   "[doc]",
+   4
+  ],
+  [
+   "[feature-request]",
+   3
+  ],
+  [
+   "new feature:",
+   3
+  ],
+  [
+   "[new feature]",
+   2
+  ],
+  [
+   "enhancement -",
+   2
+  ],
+  [
+   "feat(india):",
+   2
+  ],
+  [
+   "bug :",
+   2
+  ]
+ ],
+ "boilerplate_lines_by_repo": {
+  "frappe/erpnext": [
+   "a clear and concise description of any alternative solutions or features you've considered.",
+   "a clear and concise description of what the problem is. ex. i'm always frustrated when [...]",
+   "a clear and concise description of what you want to happen.",
+   "accounts",
+   "add any other context or screenshots about the feature request here.",
+   "buying",
+   "docker",
+   "easy-install",
+   "frappecloud",
+   "hello,",
+   "hi,",
+   "manual install",
+   "manufacturing",
+   "none",
+   "os version / distribution, `erpnext` install method, etc.",
+   "other",
+   "regards,",
+   "selling",
+   "stock",
+   "thanks",
+   "traceback (most recent call last):"
+  ],
+  "frappe/frappe": [
+   "a clear and concise description of any alternative solutions or features you've considered.",
+   "add any other context or screenshots about the feature request here.",
+   "frappecloud",
+   "manual install",
+   "none",
+   "os version / distribution, `frappe` install method, etc.",
+   "other",
+   "traceback (most recent call last):"
+  ],
+  "frappe/helpdesk": [
+   "docker",
+   "frappecloud",
+   "manual install",
+   "none"
+  ],
+  "scikit-learn/scikit-learn": [
+   "</details>",
+   "> [!warning]",
+   "built with openmp: true",
+   "cython: none",
+   "example:",
+   "hello,",
+   "hi,",
+   "python dependencies:",
+   "system:"
+  ]
+ },
+ "notes": [
+  "Bodies come from the Search API at fetch time: they are the current body, which may have been edited after creation. GitHub REST does not expose the creation-time body.",
+  "Class words left in cleaned titles are user wording, not template text; they are kept and reported."
+ ]
+}

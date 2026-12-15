@@ -21,6 +21,7 @@ jobs:
         working-directory: services/api
       - run: python -m pytest -q
         working-directory: services/api
+      - run: pip install -r ml/requirements.txt
       - run: python -m pytest -q ml/data/tests
 
   frontend-test:
