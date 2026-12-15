@@ -20,13 +20,16 @@ class FakeResponse(io.BytesIO):
         return False
 
 
-def fake_github(monkeypatch, payload=None, error=None):
+def fake_github(monkeypatch, payload=None, error=None, repo_meta=None):
+    repo_meta = {"private": False} if repo_meta is None else repo_meta
     calls = []
 
     def opener(req, timeout):
         calls.append(req)
         if error is not None:
             raise error
+        if req.full_url.startswith("https://api.github.com/repos/") and "/issues/" not in req.full_url:
+            return FakeResponse(json.dumps(repo_meta).encode())
         return FakeResponse(json.dumps(payload).encode())
 
     monkeypatch.setattr(github_read, "_urlopen", opener)
@@ -53,8 +56,8 @@ def test_issue_fetch_returns_clean_fields_and_never_labels(client, monkeypatch):
     assert r.status_code == 200
     j = r.json()
     assert j == {"repo": "frappe/erpnext", "number": 42, "title": RAW_ISSUE["title"], "body": RAW_ISSUE["body"], "body_truncated": False, "html_url": RAW_ISSUE["html_url"], "state": "open", "created_at": RAW_ISSUE["created_at"]}
-    assert len(calls) == 1 and calls[0].get_method() == "GET"
-    assert calls[0].full_url == "https://api.github.com/repos/frappe/erpnext/issues/42"
+    assert [c.get_method() for c in calls] == ["GET", "GET"]
+    assert [c.full_url for c in calls] == ["https://api.github.com/repos/frappe/erpnext/issues/42", "https://api.github.com/repos/frappe/erpnext"]
 
 
 def test_pull_request_url_is_rejected(client, monkeypatch):
@@ -105,7 +108,7 @@ def test_repo_issues_uses_one_capped_search_call_and_drops_prs(client, monkeypat
     j = r.json()
     assert len(calls) == 1
     q = calls[0].full_url
-    assert "per_page=30" in q and "is%3Aissue" in q and "is%3Aopen" in q and "sort=created" in q
+    assert "per_page=30" in q and "is%3Aissue" in q and "is%3Aopen" in q and "is%3Apublic" in q and "sort=created" in q
     assert len(j["items"]) == 30 and 99 not in [i["issue"]["number"] for i in j["items"]]
     t = j["items"][0]["triage"]
     assert t["classification"]["candidate_category"] in {"Bug", "Feature Request", "Documentation", "Question/Support"}
@@ -212,3 +215,16 @@ def test_startup_survives_a_corrupt_duplicate_index(monkeypatch):
     monkeypatch.setattr(main, "get_duplicate_index", broken)
     with TestClient(main.app) as c:
         assert c.get("/health").status_code == 200
+
+
+def test_private_repository_issue_is_not_returned(client, monkeypatch):
+    fake_github(monkeypatch, RAW_ISSUE, repo_meta={"private": True})
+    r = client.get("/github/issue", params={"url": "https://github.com/frappe/erpnext/issues/42"})
+    assert r.status_code == 404 and RAW_ISSUE["title"] not in r.text
+
+
+def test_transferred_issue_reports_its_current_repository(client, monkeypatch):
+    calls = fake_github(monkeypatch, RAW_ISSUE | {"repository_url": "https://api.github.com/repos/Frappe/Helpdesk"})
+    j = client.get("/github/issue", params={"url": "https://github.com/frappe/erpnext/issues/42"}).json()
+    assert j["repo"] == "frappe/helpdesk"
+    assert calls[1].full_url == "https://api.github.com/repos/frappe/helpdesk"

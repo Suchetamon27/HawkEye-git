@@ -7,8 +7,8 @@ Scope as authorised by the owner on 2026-12-15. No retraining, no dataset or art
 | Route | What it does |
 | --- | --- |
 | `GET /demo/issues?limit=25&offset=0&triage=false` | Serves the committed snapshot `data/sample/erpnext_open_issues_v1.json`. With `triage=true` each issue is scored by the loaded model, through the same code path as `POST /triage`. `limit` is capped at 30. |
-| `GET /github/issue?url=` | Accepts only `https://github.com/{owner}/{repo}/issues/{n}`. One GET to the GitHub REST API. Pull requests are rejected (422). |
-| `GET /github/repo-issues?repo=&limit=25&triage=false` | One GitHub Search call: `repo:{owner}/{repo} is:issue is:open`, newest first, `limit` capped at 30. PRs are dropped. |
+| `GET /github/issue?url=` | Accepts only `https://github.com/{owner}/{repo}/issues/{n}`. Two GETs: the issue, then its repository, so issues in private repositories are never returned (404) even if the server token can read them. Pull requests are rejected (422). A transferred issue is reported under its current repository. |
+| `GET /github/repo-issues?repo=&limit=25&triage=false` | One GitHub Search call: `repo:{owner}/{repo} is:issue is:open is:public`, newest first, `limit` capped at 30. PRs are dropped. |
 | `GET /model/metrics` | Built from committed files only: `artifacts/triage_model_v1.json`, `docs/phase1/baseline_metrics.json`, `docs/phase2/duplicate_prototype.json`. Returns each file's SHA-256 for provenance. |
 
 - **GitHub client** (`services/api/src/github_read.py`): stdlib `urllib.request`, run with `asyncio.to_thread`, 10 s timeout, GET only. `GITHUB_TOKEN` is optional and only sent as a request header. Errors: 404/410 → 404; Search 422 (unknown repo) → 404; rate limit (429, or 403 with `X-RateLimit-Remaining: 0`) → 429 with `Retry-After`; other 403 → 403; bad token or network failure → 502.

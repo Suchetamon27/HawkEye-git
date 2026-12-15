@@ -72,8 +72,16 @@ def _map_http_error(exc: urllib.error.HTTPError) -> GitHubError:
     return GitHubError(502, f"GitHub returned HTTP {exc.code}.")
 
 
+def _repo_of(raw: dict[str, Any], fallback: str) -> str:
+    """The issue's actual repository; GitHub follows transfers and renames with a redirect."""
+    url = raw.get("repository_url") or ""
+    prefix = API + "/repos/"
+    return url[len(prefix):].lower() if url.startswith(prefix) and REPO.match(url[len(prefix):]) else fallback
+
+
 def _issue(raw: dict[str, Any], repo: str) -> dict[str, Any]:
     body = raw.get("body") or ""
+    repo = _repo_of(raw, repo)
     return {
         "repo": repo,
         "number": int(raw["number"]),
@@ -90,15 +98,19 @@ def fetch_issue(repo: str, number: int) -> dict[str, Any]:
     raw = _get(f"/repos/{repo}/issues/{number}")
     if raw.get("pull_request") is not None:
         raise GitHubError(422, "That URL is a pull request, not an issue.")
-    return _issue(raw, repo)
+    issue = _issue(raw, repo)
+    # A server token may be able to read private repositories; only ever return public issues.
+    if _get(f"/repos/{issue['repo']}").get("private", True):
+        raise GitHubError(404, "Not found on GitHub, or not public.")
+    return issue
 
 
 def search_open_issues(repo: str, limit: int = 25) -> dict[str, Any]:
-    """One Search API call: the newest open issues (never PRs), at most MAX_REPO_ISSUES."""
+    """One Search API call: the newest open issues (never PRs, public repos only), at most MAX_REPO_ISSUES."""
     repo = repo.strip().lower()
     if not REPO.match(repo):
         raise GitHubError(422, "Expected a repository like owner/name.")
     limit = max(1, min(int(limit), MAX_REPO_ISSUES))
-    data = _get("/search/issues", {"q": f"repo:{repo} is:issue is:open", "sort": "created", "order": "desc", "per_page": limit})
+    data = _get("/search/issues", {"q": f"repo:{repo} is:issue is:open is:public", "sort": "created", "order": "desc", "per_page": limit})
     items = [_issue(r, repo) for r in data.get("items", []) if r.get("pull_request") is None][:limit]
     return {"repo": repo, "total_open": data.get("total_count"), "incomplete_results": bool(data.get("incomplete_results")), "items": items}
