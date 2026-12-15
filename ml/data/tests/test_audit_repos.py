@@ -228,3 +228,11 @@ def test_fallback_probes_all_four_classes():
 def test_duplicate_like_excludes_method_labels():
     lc = a.classify_labels([{"name": n} for n in ["Duplicate Report", "status: duplicate", "dupe", "duplicated"]])
     assert lc["duplicate_like"] == ["Duplicate Report", "status: duplicate", "dupe"]
+
+
+def test_core_rate_limit_below_floor_stops_without_sleeping():
+    slept = []
+    headers = {"X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "0", "X-RateLimit-Resource": "core", "Retry-After": "7"}
+    client = a.Client(max_calls=5, token="t", opener=lambda req: RateLimited(headers), sleep=slept.append)
+    status, _, _ = client.get("/repos/o/r/labels")
+    assert status == 403 and client.halt and client.used == 1 and slept == []

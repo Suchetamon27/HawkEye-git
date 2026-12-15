@@ -298,7 +298,7 @@ class Client:
                 self._pace_search()
             status, data, headers = self._request(path, params, search)
             wait = self._retry_wait(status, headers)
-            if wait is None or attempt == 1:
+            if wait is None or attempt == 1 or self.halt:
                 return status, data, headers
             if wait > MAX_RATE_WAIT:
                 self.halt = f"HTTP {status} rate limited; retry wait {wait:.0f}s > {MAX_RATE_WAIT:.0f}s"
