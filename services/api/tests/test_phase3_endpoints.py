@@ -201,3 +201,14 @@ def test_github_client_only_issues_get_requests():
     assert methods == {"GET"}
     posts = sorted(r.path for r in main.app.routes if "POST" in getattr(r, "methods", set()))
     assert posts == ["/triage"]
+
+
+def test_startup_survives_a_corrupt_duplicate_index(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    def broken():
+        raise EOFError("truncated index")
+
+    monkeypatch.setattr(main, "get_duplicate_index", broken)
+    with TestClient(main.app) as c:
+        assert c.get("/health").status_code == 200

@@ -1,4 +1,5 @@
 import asyncio
+import logging
 import os
 import threading
 from contextlib import asynccontextmanager
@@ -35,8 +36,8 @@ async def lifespan(_: FastAPI):
     try:
         get_model()
         get_duplicate_index()
-    except ArtifactError:
-        pass  # /triage reports 503 until the artifact is fixed
+    except Exception:  # noqa: BLE001 - warm-up is best effort; requests surface the error as before
+        logging.getLogger(__name__).exception("model or duplicate index warm-up failed")
     yield
 
 
