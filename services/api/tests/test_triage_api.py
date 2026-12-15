@@ -129,3 +129,20 @@ def test_api_exposes_no_github_mutation_or_network_calls():
         names = {a.name.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
         names |= {(n.module or "").split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
         assert not names & {"urllib", "requests", "httpx", "http", "socket", "aiohttp"}, f
+
+
+def test_confidence_just_below_threshold_is_reviewed_not_rounded_up(client):
+    from dataclasses import replace
+
+    real = main.get_model()
+
+    class JustBelow:
+        version, threshold, training_repos = real.version, real.threshold, real.training_repos
+
+        def predict(self, title, body, repo):
+            return replace(real.predict(title, body, repo), candidate_category="Bug", confidence=0.59996)
+
+    main.app.dependency_overrides[main.model_dep] = lambda: JustBelow()
+    c = client.post("/triage", json=BUG).json()["classification"]
+    assert c["review_status"] == "needs_human_review" and c["category"] is None
+    assert "low_confidence" in c["review_reasons"]

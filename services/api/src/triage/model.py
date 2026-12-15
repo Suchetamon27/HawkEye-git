@@ -72,7 +72,7 @@ class TriageModel:
         top = [{"term": str(self.terms[row.indices[j]]), "weight": round(float(contrib[j]), 4)} for j in order[:TOP_TERMS] if contrib[j] > 0]
         return Prediction(
             candidate_category=self.classes[k],
-            confidence=round(float(proba[k]), 4),
+            confidence=float(proba[k]),
             probabilities={c: round(float(p), 4) for c, p in zip(self.classes, proba)},
             top_terms=top,
             text_clean=text,

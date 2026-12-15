@@ -118,7 +118,7 @@ def triage(
         classification=Classification(
             category=decision["category"],
             candidate_category=pred.candidate_category,
-            confidence=pred.confidence,
+            confidence=round(pred.confidence, 4),
             threshold=model.threshold,
             probabilities=pred.probabilities,
             review_status=decision["review_status"],

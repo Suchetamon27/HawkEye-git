@@ -65,3 +65,10 @@ def test_template_text_is_cleaned_before_prediction(model):
     assert "[Bug]" not in text and "###" not in text and "No response" not in text
     assert "report crashes" in text
     assert "accounts" not in text.split("\n")  # erpnext module boilerplate line
+
+
+def test_prediction_confidence_is_unrounded_probability():
+    m = TriageModel()
+    pred = m.predict("Sales invoice total is wrong", "The grand total ignores the discount", "frappe/erpnext")
+    x = m.vectorizer.transform([pred.text_clean])
+    assert pred.confidence == float(m.model.predict_proba(x)[0].max())

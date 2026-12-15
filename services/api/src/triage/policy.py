@@ -41,7 +41,7 @@ MESSAGES = {
 
 def explanation(candidate: str, confidence: float, threshold: float, top_terms: list[dict[str, Any]], decision: dict[str, Any]) -> dict[str, Any]:
     terms = ", ".join(f"'{t['term']}'" for t in top_terms)
-    parts = [f"Model's top class is {candidate} with confidence {confidence:.2f} (threshold {threshold:.2f})."]
+    parts = [f"Model's top class is {candidate} with confidence {confidence:.4f} (threshold {threshold:.2f})."]
     parts.append(f"Terms that most support it: {terms}." if terms else "No known vocabulary terms support it; the score comes from the model's bias terms.")
     parts += [MESSAGES[r] for r in decision["review_reasons"] + decision["warnings"]]
     return {"method": "linear_term_contributions", "top_terms": top_terms, "summary": " ".join(parts)}
