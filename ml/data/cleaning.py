@@ -39,13 +39,25 @@ def strip_title_prefix(title: str) -> tuple[str, str]:
     return t.strip(), " ".join(removed)
 
 
+def strip_html_comments(text: str) -> tuple[str, int]:
+    """Linear-time equivalent of `HTML_COMMENT.subn("", text)` (the regex is quadratic on unclosed `<!--`)."""
+    out, i, n = [], 0, 0
+    while (start := text.find("<!--", i)) >= 0:
+        end = text.find("-->", start + 4)
+        if end < 0:
+            break
+        out.append(text[i:start])
+        i, n = end + 3, n + 1
+    out.append(text[i:])
+    return "".join(out), n
+
+
 def structural_clean(body: str) -> tuple[list[tuple[str, bool]], Counter]:
     """Drop template structure; return (line, inside_code_fence) pairs and counts."""
     stats: Counter = Counter()
     text = body or ""
-    n_comments = len(HTML_COMMENT.findall(text))
+    text, n_comments = strip_html_comments(text)
     stats["html_comments"] += n_comments
-    text = HTML_COMMENT.sub("", text)
     kept: list[tuple[str, bool]] = []
     fence = ""
     for line in text.replace("\r\n", "\n").split("\n"):

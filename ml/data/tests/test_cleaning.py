@@ -25,3 +25,25 @@ def test_clean_issue_matches_dataset_pipeline_steps():
 def test_clean_issue_handles_empty_input():
     assert clean_issue("", "")["text_clean"] == ""
     assert clean_issue("Title only", None)["text_clean"] == "Title only"
+
+
+def test_strip_html_comments_matches_regex():
+    import random
+
+    from cleaning import HTML_COMMENT, strip_html_comments
+
+    rng = random.Random(0)
+    cases = ["", "a<!-- x -->b", "<!---->", "<!-->", "<!--->", "<!-- a --> <!-- b", "<!-- <!-- x --> -->", "x-->y<!--z-->"]
+    cases += ["".join(rng.choice(["<!--", "-->", "-", "!", "<", ">", "a", "\n"]) for _ in range(40)) for _ in range(2000)]
+    for c in cases:
+        assert strip_html_comments(c) == HTML_COMMENT.subn("", c), c
+
+
+def test_strip_html_comments_is_linear_on_unclosed_comments():
+    import time
+
+    from cleaning import strip_html_comments
+
+    start = time.perf_counter()
+    strip_html_comments("<!--" * 16384)
+    assert time.perf_counter() - start < 0.5
