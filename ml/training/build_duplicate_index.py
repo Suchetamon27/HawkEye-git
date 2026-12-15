@@ -1,7 +1,8 @@
 """Build the duplicate-retrieval prototype index from the saved raw snapshot (offline).
 
-The index holds per-issue TF-IDF vectors derived from issue text, so like the raw
-snapshot it is gitignored. Writes docs/phase2/duplicate_prototype.json with
+The raw snapshot stays out of Git, but the built index (per-issue TF-IDF vectors,
+URLs and vocabulary) is committed so deployments can load it without the raw text.
+Rebuilding from snapshot v1 reproduces the committed index. Writes docs/phase2/duplicate_prototype.json with
 index coverage of the 14 Phase 1 candidate pairs. No retrieval metrics are
 computed: none of the pairs has been manually verified.
 

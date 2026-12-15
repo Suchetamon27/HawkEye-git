@@ -77,6 +77,7 @@ describe("Issue Analyzer", () => {
     fireEvent.click(screen.getByRole("button", { name: "Frappe docs (domain shift)" }));
     await screen.findByTestId("warning-documentation_domain_shift");
     expect(screen.getByTestId("warning-documentation_domain_shift").textContent).toMatch(/domain-shift/);
+    expect(screen.getByTestId("next-action").dataset.kind).toBe("verify_label");
   });
 
   it("lists missing information and recommends requesting it", async () => {
