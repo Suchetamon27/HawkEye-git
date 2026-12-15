@@ -21,6 +21,7 @@ jobs:
         working-directory: services/api
       - run: python -m pytest -q
         working-directory: services/api
+      - run: python -m pytest -q ml/data/tests
 
   frontend-test:
     runs-on: ubuntu-latest
