@@ -4,13 +4,13 @@ Scope as authorised by the owner on 2026-12-15. No GitHub writes, no new data co
 
 ## What `POST /triage` returns
 
-Input: `title`, `body`, `repo` (default `frappe/erpnext`) and an optional `issue_number`. The API makes no network calls. `GET /model` returns the artifact metadata, including its known limitations.
+Input: `title`, `body`, `repo` (default `frappe/erpnext`, matched case-insensitively) and an optional `issue_number`. The API makes no network calls. `GET /model` returns the artifact metadata, including its known limitations.
 
 | Part | How it works |
 | --- | --- |
 | `classification` | Calibrated LinearSVC artifact. Returns `category`, `candidate_category`, `confidence`, all four `probabilities`, `review_status`, `review_reasons`, `warnings` and an `explanation`. |
 | `urgency` | Keyword rules with points and the matched text as evidence. Gives a `score` from 0 to 100 and a `level`. |
-| `missing_information` | Per-class required and recommended fields, checked on the cleaned text, plus template sections answered `_No response_`. |
+| `missing_information` | Per-class required and recommended fields, checked on the cleaned text and on template headings that have an answer, plus template sections answered `_No response_`. |
 | `duplicates` | TF-IDF cosine top-5 within the same repository. Status `prototype_not_evaluated`. |
 
 ## 1. Versioned model artifact
