@@ -52,13 +52,18 @@ def _heading_name(line: str) -> str:
     return line.strip().lstrip("#").strip().strip("*").strip().rstrip(":").strip()
 
 
-def answered_headings(body: str) -> list[str]:
-    """Section headings followed by real content (cleaning drops headings, so checks also look here)."""
+def answered_headings(body: str, text_clean: str) -> list[str]:
+    """Section headings followed by reporter content that survived cleaning.
+
+    Cleaning drops headings, so checks also look here. A line counts as an answer only if it
+    is still in `text_clean`, so checklists, placeholders and repository boilerplate do not.
+    """
+    kept = {line.strip() for line in text_clean.splitlines() if line.strip()}
     out, heading = [], None
     for line in strip_html_comments(body or "")[0].splitlines():
         if HEADING_LINE.match(line) or BOLD_ONLY_LINE.match(line):
             heading = _heading_name(line)
-        elif heading and line.strip() and not NO_RESPONSE.match(line):
+        elif heading and line.strip() in kept:
             out.append(heading)
             heading = None
     return out
@@ -68,7 +73,7 @@ def detect_missing(title: str, body: str, text_clean: str, category: str) -> dic
     missing = []
     if len(TOKEN.findall(text_clean)) < MIN_DESCRIPTION_TOKENS:
         missing.append({"field": "description", "severity": "required", "message": f"The description has fewer than {MIN_DESCRIPTION_TOKENS} words after template text is removed."})
-    answered = answered_headings(body)
+    answered = answered_headings(body, text_clean)
     for field, severity, pattern, message in CHECKS.get(category, []):
         if not pattern.search(text_clean) and not any(pattern.search(h) for h in answered):
             missing.append({"field": field, "severity": severity, "message": message})

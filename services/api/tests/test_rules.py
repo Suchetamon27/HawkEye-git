@@ -91,3 +91,13 @@ def test_missing_info_ignores_unanswered_headings():
     body = "### Steps to reproduce\n_No response_\n\n### Expected behavior\n\n### Description\nThe sales report shows wrong totals for some customers today"
     fields = {m["field"] for m in detect_missing("", body, "The sales report shows wrong totals for some customers today", "Bug")["missing"]}
     assert {"steps_to_reproduce", "expected_vs_actual"} <= fields
+
+
+def test_missing_info_template_leftovers_do_not_answer_headings():
+    from cleaning import clean_issue
+
+    boiler = {"please describe the steps here."}
+    body = "### Steps to reproduce\n- [ ] I searched existing issues\n\n### Expected behavior\nPlease describe the steps here.\n\n### Description\nThe sales report shows wrong totals for some customers today"
+    text = clean_issue("", body, boiler)["text_clean"]
+    fields = {m["field"] for m in detect_missing("", body, text, "Bug")["missing"]}
+    assert {"steps_to_reproduce", "expected_vs_actual"} <= fields
