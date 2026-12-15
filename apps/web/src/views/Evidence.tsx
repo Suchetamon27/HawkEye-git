@@ -174,28 +174,24 @@ function EvidenceBody({ m }: { m: ModelMetrics }) {
             Documentation recall on the {docs.n} held-out Frappe Documentation issues is <span className="font-mono text-ink">{fmt(docs.recall_Documentation, 4)}</span> (95% Wilson CI{" "}
             <span className="font-mono">{ci(docs.recall_95ci_wilson)}</span>). The class was learned mostly from scikit-learn issues.
           </p>
-          <p>{m.known_limitations.documentation}</p>
         </Callout>
         <Callout icon={<ShieldAlert className="h-4 w-4" aria-hidden />} title="Question/Support: always routed to human review">
           <p>
             Test F1 is <span className="font-mono text-ink">{fmt(m.test.per_class["Question/Support"]?.f1 ?? 0, 4)}</span>. With Frappe questions held out of training, recall on {qs.n} of them was{" "}
             <span className="font-mono text-ink">{fmt(qs["recall_Question/Support"], 4)}</span> (95% CI <span className="font-mono">{ci(qs.recall_95ci_wilson)}</span>).
           </p>
-          <p>{m.known_limitations.question_support}</p>
         </Callout>
         <Callout icon={<FlaskConical className="h-4 w-4" aria-hidden />} title="Duplicate retrieval: experimental">
           <p>
             {m.duplicates.candidates.total} candidate pairs, {m.duplicates.candidates.manually_verified} manually verified. Precision@5, Recall@5 and MRR:{" "}
             {m.duplicates.metrics ? "see source file" : <span className="text-ink">not measured</span>}.
           </p>
-          <p>{m.duplicates.status}</p>
         </Callout>
         <Callout icon={<Split className="h-4 w-4" aria-hidden />} title="Repository shortcut">
           <p>
             Text alone identifies the repository with accuracy <span className="font-mono text-ink">{fmt(m.shortcut.repo_predictability_from_text.four_repo_accuracy, 4)}</span> across the four repositories, so part of the
             model's signal is repository identity. Four-class generalisation is not demonstrated.
           </p>
-          <p>{m.known_limitations.generalisation}</p>
         </Callout>
       </div>
 

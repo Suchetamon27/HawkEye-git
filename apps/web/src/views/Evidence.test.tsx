@@ -22,5 +22,6 @@ describe("Model Evidence", () => {
     expect(screen.getByText(/always routed to human review/)).toBeTruthy();
     expect(screen.getByText("not measured")).toBeTruthy();
     expect(screen.getByText("aaa111")).toBeTruthy();
+    expect(screen.queryByText("doc limit")).toBeNull();
   });
 });

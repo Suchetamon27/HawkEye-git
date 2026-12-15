@@ -1,0 +1,15 @@
+# Render Blueprint for the HawkEye API (Render Free: 512 MB RAM, spins down after 15 min idle).
+services:
+  - type: web
+    name: hawkeye-git-api
+    runtime: python
+    plan: free
+    # Python version comes from /.python-version (3.11, matching CI).
+    buildCommand: pip install -r services/api/requirements.txt
+    startCommand: cd services/api && uvicorn src.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: CORS_ORIGINS
+        sync: false # e.g. https://<your-project>.vercel.app
+      - key: GITHUB_TOKEN
+        sync: false # optional read-only fine-grained PAT; leave empty for anonymous limits
