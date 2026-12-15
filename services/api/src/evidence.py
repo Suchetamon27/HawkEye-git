@@ -13,11 +13,18 @@ MODEL_METADATA = ROOT / "artifacts" / "triage_model_v1.json"
 BASELINE_METRICS = ROOT / "docs" / "phase1" / "baseline_metrics.json"
 DUPLICATE_PROTOTYPE = ROOT / "docs" / "phase2" / "duplicate_prototype.json"
 DEMO_SNAPSHOT = ROOT / "data" / "sample" / "erpnext_open_issues_v1.json"
+DUPLICATE_INDEX = ROOT / "artifacts" / "duplicate_index_v1.joblib"
 
 
 def _read(path: Path) -> tuple[Any, dict[str, str]]:
     raw = path.read_bytes()
     return json.loads(raw), {"path": str(path.relative_to(ROOT)), "sha256": hashlib.sha256(raw).hexdigest()}
+
+
+def _file_hash(path: Path) -> list[dict[str, str]]:
+    if not path.exists():
+        return []
+    return [{"path": str(path.relative_to(ROOT)), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}]
 
 
 def _summary(m: dict[str, Any]) -> dict[str, Any]:
@@ -63,7 +70,7 @@ def model_metrics() -> dict[str, Any]:
         "shortcut": {"repo_predictability_from_text": shortcut["repo_predictability_from_text"]},
         "duplicates": dup,
         "known_limitations": meta["known_limitations"],
-        "sources": [meta_src, base_src, dup_src],
+        "sources": [meta_src, base_src, dup_src, *_file_hash(DUPLICATE_INDEX)],
     }
 
 

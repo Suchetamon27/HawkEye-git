@@ -73,6 +73,12 @@ API URL, set `VITE_API_BASE_URL` before starting Vite, for example:
 VITE_API_BASE_URL=http://localhost:8000 npm run dev
 ```
 
+## Deploy
+
+The API deploys to Render Free from `render.yaml` and the web app to Vercel Hobby
+from `apps/web` (`vercel.json`). See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+for environment variables and committed artifact hashes.
+
 ## Tests and build
 
 Run these commands from the corresponding app directory:
