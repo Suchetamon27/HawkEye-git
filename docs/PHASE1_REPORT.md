@@ -1,5 +1,7 @@
 # Phase 1 — Dataset construction and baselines
 
+**Owner review (2026-12-15): accepted.** Question/Support is kept as a separate class, but its predictions go to human review. Documentation is kept, with a domain-shift warning. The snapshot is preserved. Duplicate retrieval is limited to the 14 candidates plus a small manually verified set.
+
 Scope (owner decision, 2026-12-15): dataset construction and baseline preparation only. No frontend, production GitHub integration or model optimisation. Every number below comes from the committed evidence files:
 
 | Evidence | Content |
@@ -12,6 +14,11 @@ Scope (owner decision, 2026-12-15): dataset construction and baseline preparatio
 | `docs/phase1/duplicate_feasibility.json`, `ml/data/snapshots/v1/duplicate_candidates.csv` | duplicate references and the review sheet |
 
 Reproduce: `python ml/data/fetch_snapshot.py --max-calls 150` → `python ml/data/prepare_dataset.py` → `python ml/training/baselines.py` → `python ml/evaluation/duplicate_feasibility.py`. Issue text (`ml/data/raw/snapshot_v1/*.jsonl.gz`) stays gitignored, as the repo's `.gitignore` requires; the committed hashes detect drift on refetch. The fetch refuses to overwrite an existing raw snapshot unless `--overwrite` is passed, and the dataset gzip is written with a fixed timestamp so rebuilding gives the same hash. The dataset file hash is in `manifest.json`.
+
+**Reproducibility from saved raw records (verified):**
+- `manifest.json` → `raw_inputs` records the SHA-256 of the saved `issues.jsonl.gz` (e6faeda4…) and `comments.jsonl.gz` (c8239a15…).
+- Re-running `prepare_dataset.py` on those files rebuilds `dataset.jsonl.gz` with the same SHA-256 (e5f8f219…), including the 1,000 cap.
+- A *refetch* would not reproduce v1. The fetch cap defect (below) is fixed, so a new fetch would choose different top-up pages, and GitHub data changes over time. v1 is therefore defined by the saved raw files, which are kept off Git and must not be overwritten.
 
 ## 1. Snapshot and manifest
 
@@ -48,6 +55,22 @@ Exclusions (8,504 fetched → 7,772 kept): 707 over cap, 25 `empty_after_cleanin
 - Exact duplicates (normalised cleaned text, 7 unions) and near duplicates (TF-IDF cosine ≥ 0.85, 37 pairs) are grouped **before** splitting, plus any in-dataset `duplicate of #N` link (0 found). 7,736 groups; 35 have more than one issue. Several groups are the same issue filed in both erpnext and frappe; 1 group mixes classes.
 - **Protocol:** a single global time cutoff fails the sufficiency rule (Question/Support would have 1 validation and 5 test issues). So the split is **chronological within each class**: oldest 70% of each class's groups → train, next 15% → val, newest 15% → test. Test dates run from 2020-08-19 to 2026-12-14.
 
+Per-class boundaries (creation dates; a boundary date can appear in two splits because groups are cut by order, not by calendar day):
+
+| Class | Train | Val | Test |
+| --- | --- | --- | --- |
+| Bug | 2015-07-04 → 2024-08-05 | 2024-08-05 → 2025-10-17 | 2025-10-03 → 2026-12-14 |
+| Feature Request | 2015-07-02 → 2024-05-10 | 2024-05-10 → 2025-09-10 | 2025-09-10 → 2026-12-14 |
+| Documentation | 2015-10-26 → 2023-05-12 | 2023-05-27 → 2025-01-13 | 2025-01-13 → 2026-12-10 |
+| Question/Support | 2015-07-02 → 2020-03-20 | 2020-03-23 → 2020-08-06 | 2020-08-19 → 2026-09-14 |
+| Frappe Documentation (transfer) | — | — | 2016-04-20 → 2026-01-09 (held out) |
+
+Limitations of per-class boundaries:
+- Each class's test set covers a different period, so test metrics are not a single "train on the past, predict the future" result.
+- Class and time are confounded. Question/Support train and validation data end in 2020, while Bug and Feature Request validation data start in 2024, so era words (versions such as `v13`) can help separate classes in validation and test in a way they would not in production.
+- The Question/Support validation window is only 4.5 months (39 issues), so the abstention threshold rests on a narrow sample for that class.
+- Bug and Feature Request validation/test windows overlap by a few days because their cutoffs are per class.
+
 | Split | Bug | Feature | Docs | Question |
 | --- | --- | --- | --- | --- |
 | train | 2,323 | 2,216 | 683 | 180 |
@@ -74,6 +97,7 @@ Rules, in order: remove HTML comments; remove Markdown heading lines, bold-only 
 | Cross-split duplicates | prevented by grouping before splitting |
 
 **Limitations:**
+- The fetch overshot the cap for 3 classes because top-up pages were planned once and not re-checked (§1). The fix is in the code; v1 applies the cap at preparation time.
 - The body is the Search API's current body, which may have been edited after creation. REST does not expose the creation-time body.
 - Text written inside HTML comments is removed even when a user typed real content there.
 - Boilerplate lines are detected label-free over all kept issues of a repo, including validation/test (it must run before grouping, which needs cleaned text). No labels are used, but this step is transductive.
@@ -150,6 +174,8 @@ The 0.90 validation target is not met on test for either model. The full risk–
 - The Phase 0 count of 953 "duplicate of" issues is mostly **comment** text: 949 of the 953 hits have no reference in the title or body. Turning them into pairs needs one comments call each, which is about 950 calls and above the approved cap.
 - So far there are **14 unreviewed reference pairs** (`duplicate_candidates.csv`, verdict column blank). None has both ends in the classification dataset, so no hard negatives could be generated from it. 0 pairs have been manually reviewed.
 - **Verdict:** Precision@5, Recall@5 and MRR are **not yet feasible** on mined links alone (14 queries). They become feasible with (a) the ~100 manually curated pairs, plus (b) either an approved comments budget for the 953 phrase hits or a manually reviewed sample of them.
+
+**Owner scope decision:** do not fetch the ~950 comment candidates. Phase 2 starts from the 14 candidates and a small manually verified set. If too few pairs are verified, retrieval is reported as a prototype with no Precision@5, Recall@5 or MRR claims.
 
 ## 5. Urgency
 

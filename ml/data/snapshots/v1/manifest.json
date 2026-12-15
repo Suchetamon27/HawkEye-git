@@ -1,6 +1,6 @@
 {
  "version": "v1",
- "built_at": "2026-12-14T21:10:29+00:00",
+ "built_at": "2026-12-15T03:48:23+00:00",
  "window": [
   "2015-07-01",
   "2026-12-14"
@@ -382,6 +382,10 @@
   "original title/body kept unchanged; cleaned text stored separately"
  ],
  "feature_policy": "Model inputs: title_clean + body_clean only. Labels are targets only. Comments, assignees, closed_at, state and reactions are never inputs.",
+ "raw_inputs": {
+  "ml/data/raw/snapshot_v1/issues.jsonl.gz": "e6faeda47ea8e6325da9a7e67bf51207f5407a6897ed52dcb5cab16e14899a2c",
+  "ml/data/raw/snapshot_v1/comments.jsonl.gz": "c8239a15a62cd566aa07d2098b734923b78c8fe4ff3952e29ae50120327efb4c"
+ },
  "dataset_file": {
   "path": "ml/data/raw/snapshot_v1/dataset.jsonl.gz",
   "committed": false,

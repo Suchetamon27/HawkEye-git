@@ -372,6 +372,10 @@ def summarise(rows: list[dict[str, Any]], info: dict[str, Any], log: dict[str, A
             "original title/body kept unchanged; cleaned text stored separately",
         ],
         "feature_policy": "Model inputs: title_clean + body_clean only. Labels are targets only. Comments, assignees, closed_at, state and reactions are never inputs.",
+        "raw_inputs": {
+            str((RAW_DIR / n).relative_to(ROOT)): hashlib.sha256((RAW_DIR / n).read_bytes()).hexdigest()
+            for n in ("issues.jsonl.gz", "comments.jsonl.gz") if (RAW_DIR / n).exists()
+        },
         "dataset_file": {"path": str(DATASET.relative_to(ROOT)), "committed": False},
     }
 
