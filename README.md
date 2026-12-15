@@ -2,9 +2,12 @@
 
 HawkEye-git is an open-source foundation for explainable GitHub issue
 auto-triage, built for the DOOMSNIGHT 2026 ML Sprint. The primary demo
-repository is [`frappe/erpnext`](https://github.com/frappe/erpnext). The current
-Phase 0 scaffold contains only the web shell, API health check, project
-documentation, and smoke tests; it does not fetch issues or make predictions.
+repository is [`frappe/erpnext`](https://github.com/frappe/erpnext). It has a
+versioned triage model with human-review abstention, rules-based urgency,
+missing-information checks, an experimental duplicate search, read-only GitHub
+issue fetching, and a maintainer workspace. See
+[docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md) and
+[docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md).
 
 ## Architecture
 
@@ -47,6 +50,13 @@ uvicorn src.main:app --reload --port 8000
 ```
 
 The health endpoint is available at <http://localhost:8000/health>.
+
+Optional environment variables:
+
+| Variable | Purpose |
+| --- | --- |
+| `GITHUB_TOKEN` | Read-only fine-grained PAT for higher GitHub rate limits. Server-side only; without it, anonymous limits apply. |
+| `CORS_ORIGINS` | Comma-separated allowed frontend origins. Defaults to local Vite ports 5173, 5174 and 4173. |
 
 ### Web
 
