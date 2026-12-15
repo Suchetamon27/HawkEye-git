@@ -1,0 +1,22 @@
+{
+ "version": "dup-prototype-v1",
+ "index": {
+  "issues": 9301,
+  "per_repo": {
+   "frappe/erpnext": 2571,
+   "frappe/frappe": 2705,
+   "frappe/helpdesk": 581,
+   "scikit-learn/scikit-learn": 3444
+  },
+  "features": 100000,
+  "source": "ml/data/raw/snapshot_v1/issues.jsonl.gz (all fetched issues, deduplicated)"
+ },
+ "candidates": {
+  "total": 14,
+  "manually_verified": 0,
+  "both_ends_in_index": 0,
+  "query_end_in_index": 14
+ },
+ "metrics": null,
+ "status": "Prototype. No manually verified duplicate pairs yet, so retrieval quality (Precision@5, Recall@5, MRR) is unmeasured."
+}

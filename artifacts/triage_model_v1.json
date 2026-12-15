@@ -1,0 +1,82 @@
+{
+ "version": "triage-v1",
+ "artifact": {
+  "path": "artifacts/triage_model_v1.joblib",
+  "sha256": "4647fcd35bb36a5966f1017af06f21a331ff2a1c169513f94e19ca89cc56b638",
+  "bytes": 11733771,
+  "format": "joblib (pickle): load only after the sha256 check"
+ },
+ "training_data": {
+  "dataset_sha256": "e5f8f219aa650b60bf28f230fac4a84ac6fd41986d28a9ee45f5709a5c6a67ca",
+  "manifest_sha256": "f0ea4bec2c5bb8fd84f600f911dfaefcf00e381cc1a2b50a3fecd6d490d54003",
+  "split_sizes": {
+   "train": 5402,
+   "val": 1158,
+   "test": 1155
+  }
+ },
+ "model": {
+  "type": "CalibratedClassifierCV(LinearSVC, method=sigmoid, cv=5)",
+  "C": 1.0,
+  "class_weight": "balanced",
+  "features": 78204,
+  "classes": [
+   "Bug",
+   "Documentation",
+   "Feature Request",
+   "Question/Support"
+  ]
+ },
+ "inputs": "title_clean + body_clean only (same cleaning as Phase 1). Labels, comments, assignees, state, closed_at and reactions are never inputs.",
+ "abstention": {
+  "threshold": 0.6,
+  "source": "Phase 1 validation split (smallest grid value with validation selective accuracy >= 0.90). Not tuned on test.",
+  "val": {
+   "threshold": 0.6,
+   "coverage": 0.8713,
+   "selective_accuracy": 0.9039,
+   "selective_macro_f1": 0.6755,
+   "abstained_per_true_class": {
+    "Bug": 37,
+    "Feature Request": 68,
+    "Documentation": 25,
+    "Question/Support": 19
+   }
+  },
+  "test": {
+   "threshold": 0.6,
+   "coverage": 0.8225,
+   "selective_accuracy": 0.8789,
+   "selective_macro_f1": 0.6686,
+   "abstained_per_true_class": {
+    "Bug": 68,
+    "Feature Request": 91,
+    "Question/Support": 6,
+    "Documentation": 40
+   }
+  }
+ },
+ "test": {
+  "macro_f1": 0.6127,
+  "accuracy": 0.813,
+  "per_class_f1": {
+   "Bug": 0.8343,
+   "Feature Request": 0.8295,
+   "Documentation": 0.787,
+   "Question/Support": 0.0
+  }
+ },
+ "known_limitations": {
+  "question_support": "Not learned. Test F1 0.0; Frappe Question/Support transfer 0/141. Every Question/Support output is routed to human review.",
+  "documentation": "Domain shift. Frappe Documentation transfer recall 0.1404 (95% CI [0.0729, 0.2532]); Documentation vocabulary is dominated by scikit-learn.",
+  "generalisation": "Four-class generalisation across repositories is not demonstrated.",
+  "explanations": "Top terms come from the mean of the 5 LinearSVC fold models (linear contributions), an approximation of the calibrated ensemble."
+ },
+ "versions": {
+  "python": "3.11.18",
+  "scikit-learn": "1.6.1",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "joblib": "1.6.0"
+ }
+}
