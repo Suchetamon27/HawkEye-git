@@ -1,3 +1,4 @@
+import threading
 from functools import lru_cache
 from typing import Annotated, Any
 
@@ -25,14 +26,33 @@ app.add_middleware(
 )
 
 
+_load_lock = threading.Lock()
+
+
 @lru_cache(maxsize=1)
-def get_model() -> TriageModel:
+def _load_model() -> TriageModel:
     return TriageModel()
 
 
+def get_model() -> TriageModel:
+    with _load_lock:
+        return _load_model()
+
+
 @lru_cache(maxsize=1)
+def _load_duplicate_index() -> duplicates.DuplicateIndex:
+    index = duplicates.DuplicateIndex.load()
+    if index is None:
+        raise FileNotFoundError(duplicates.INDEX_PATH)
+    return index
+
+
 def get_duplicate_index() -> duplicates.DuplicateIndex | None:
-    return duplicates.DuplicateIndex.load()
+    with _load_lock:
+        try:
+            return _load_duplicate_index()
+        except FileNotFoundError:
+            return None
 
 
 def model_dep() -> TriageModel:
