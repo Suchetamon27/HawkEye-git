@@ -53,7 +53,7 @@ def configured_url() -> str:
 
 
 def is_postgres(url: str) -> bool:
-    return make_url(url).get_backend_name() == "postgresql"
+    return make_url(_normalise(url)).get_backend_name() == "postgresql"
 
 
 def _normalise(url: str) -> str:

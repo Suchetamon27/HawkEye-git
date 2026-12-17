@@ -6,6 +6,7 @@ read-only triage path, so a missing or unconfigured database never breaks
 `POST /triage`, `/model` or the GitHub read endpoints.
 """
 
+from . import models
 from .database import (
     get_engine,
     get_sessionmaker,
@@ -16,6 +17,7 @@ from .database import (
 )
 
 __all__ = [
+    "models",
     "get_engine",
     "get_sessionmaker",
     "init_database",

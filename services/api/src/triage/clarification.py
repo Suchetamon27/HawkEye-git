@@ -45,10 +45,8 @@ def build_questions(missing_information: dict[str, Any]) -> list[dict[str, Any]]
         if item is None:
             continue
         template = QUESTIONS.get(field, "Could you add the '{field}' information to the issue?")
-        question = template
-        if "{sections}" in template:
-            sections = _sections_from_message(str(item.get("message", "")))
-            question = template.format(sections=sections or "see the message below")
+        sections = _sections_from_message(str(item.get("message", "")))
+        question = template.format(sections=sections or "see the message below", field=field.replace("_", " "))
         out.append({"field": field, "question": question, "severity": item.get("severity", "recommended")})
     return out
 
