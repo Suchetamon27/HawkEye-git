@@ -25,7 +25,7 @@ services/api/                FastAPI service
   src/triage/                frozen calibrated LinearSVC pipeline, abstention policy, duplicates, priority, clarification
   src/automation/            webhook, processor, proposals, approvals, executor, github_app, auth, llm, audit, dashboard, api
   src/persistence/           SQLAlchemy models + database setup (SQLite default, PostgreSQL via DATABASE_URL)
-  migrations/                Alembic (0001_initial)   ·   tests/ (194 tests)
+  migrations/                Alembic (0001_initial)   ·   tests/ (196 tests)
 ml/                          dataset audit, training and evaluation scripts (37 tests)
 data/sample/                 committed 30-issue erpnext snapshot used by the demo endpoints
 artifacts/                   frozen v1 model + duplicate index (hash-checked on load)
@@ -159,7 +159,7 @@ webhook.
 
 ```bash
 # services/api
-python -m pytest -q            # 194 tests
+python -m pytest -q            # 196 tests
 
 # apps/web
 npm test                       # 46 tests

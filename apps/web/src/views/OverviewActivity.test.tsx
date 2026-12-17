@@ -122,10 +122,25 @@ describe("App shell auth gate", () => {
   });
 
   it("keeps the snapshot queue reachable without signing in", async () => {
-    vi.stubGlobal("fetch", vi.fn(routeFetch({ ...routes, "/demo/issues": () => ({ repo: "frappe/erpnext", count: 0, items: [] }) })));
+    // The real /demo/issues payload nests a `snapshot` object (see demoResponse above).
+    // A flat stub made DemoQueue crash on `snapshot.repo`; the malformed shape is only
+    // reachable once the fetch resolves, so this test waits for that resolution too.
+    const emptyDemo = {
+      snapshot: { version: "erpnext-open-v1", repo: "frappe/erpnext", fetched_at: "2026-12-15T11:11:45Z", source: "search", total_open_at_fetch: 1475, note: "" },
+      total: 0,
+      offset: 0,
+      limit: 30,
+      items: [],
+    };
+    vi.stubGlobal("fetch", vi.fn(routeFetch({ ...routes, "/demo/issues": () => emptyDemo })));
     render(<App />);
     await screen.findByRole("heading", { name: "Issue Analyzer" });
     fireEvent.click(screen.getByRole("button", { name: "Snapshot & Live Queue" }));
     expect(await screen.findByRole("heading", { name: /Snapshot|Queue|Demo/i })).toBeTruthy();
+    // Resolve the snapshot fetch and assert on the rendered payload: an empty snapshot
+    // must render its summary line, not throw.
+    expect(await screen.findByText(/0 newest open/)).toBeTruthy();
+    // An empty snapshot renders no list and no selection prompt yet — nothing throws.
+    expect(screen.queryByRole("list", { name: "Issues" })).toBeNull();
   });
 });

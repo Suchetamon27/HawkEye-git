@@ -63,7 +63,7 @@ preserved verbatim as `views/DemoQueue.tsx` and is still routed.
 | Item | State |
 | --- | --- |
 | SQLAlchemy + Alembic migrations | `0001_initial.py` creates all eight tables (+`maintainer_feedback`); SQLite default, PostgreSQL opt-in |
-| `requirements.txt` | adds `SQLAlchemy==2.1.10`, `alembic==1.20.1` (verified by the test run below); `psycopg` left optional and documented |
+| `requirements.txt` | adds `SQLAlchemy==2.1.10`, `alembic==1.20.1`, `PyJWT[crypto]==2.15.1` (verified on Python 3.11 and 3.13 by the test run below); `psycopg` left optional and documented |
 | `.env.example` | every variable, annotated, with the security notes; no secret has a `VITE_` prefix |
 | Docs | `README.md`, `PROJECT_BRIEF.md`, `DEPLOYMENT.md`, `PHASE3_REPORT.md`, `PHASE5_REPORT.md`, `APPROVED_AUTOMATION_DESIGN.md`, `API_CONTRACT.md`, `SECURITY_MODEL.md`, `GITHUB_APP_SETUP.md` |
 | `render.yaml` | keeps the existing service; the new variables are documented in `DEPLOYMENT.md` and `.env.example` rather than pre-filled, because none of them can be defaulted safely |
@@ -74,9 +74,9 @@ Run from the repository root on this branch (`feat/approved-github-triage`):
 
 ```text
 cd services/api && python -m pytest -q
-194 passed, 1 warning in 12.45s
+196 passed, 1 warning in 11.90s (Python 3.13); 196 passed in 19.36s (Python 3.11, the CI runtime)
 
-cd apps/web && npm test
+cd apps/web && npm test        # also verified on Node 24.24 (the CI runtime): 46 passed
 9 test files, 46 tests passed
 cd apps/web && npm run build
 tsc --noEmit clean; vite build ok (dist/assets/index-*.js 293 kB, gzip 86 kB)
@@ -88,7 +88,7 @@ python -m pytest ml/data/tests -q
 The single backend warning is the pre-existing scikit-learn/joblib warning emitted on model load; it
 predates this change.
 
-### Backend suites (194 tests)
+### Backend suites (196 tests)
 
 | Suite | Focus |
 | --- | --- |
@@ -99,6 +99,7 @@ predates this change.
 | `test_executor.py` | preflight order, action allowlist, payload validation, stale issue, idempotency/double execution, GitHub failure recorded, partial execution, dry run, label already present |
 | `test_intelligence.py` | priority weights, component scores, thresholds, explanations, evidence, clarification questions, `is_ml_model is False` |
 | `test_persistence.py` | table creation from the migration, uniqueness constraints, SQLite/PostgreSQL URL handling, audit ordering and redaction |
+| `test_dependencies.py` | every third-party import in `src/` is declared in `requirements.txt` (a missing `PyJWT` once passed local runs and broke CI) |
 | `test_mvp_acceptance.py` | the 15-step Definition-of-Done walkthrough end to end: webhook → triage → proposal → approval → execute → replay (`duplicate`, no second write) → audit → dashboard → `/model/metrics` unchanged |
 | pre-existing suites | `/health`, `/model`, `/triage`, GitHub read endpoints, demo snapshot, model lifecycle (unchanged, all still passing) |
 
@@ -129,6 +130,11 @@ regression tests:
 | `EXECUTOR_DRY_RUN=1` failed at the preflight GitHub re-read (needs a signed JWT) before reaching the dry-run branch | the documented demo mode did not work without credentials | dry run skips client construction and the live re-read; verified live to reach `EXECUTED` |
 | `capabilities.persistent_database` was `bool(DATABASE_URL)` | reported `false` for a working local SQLite deployment | probes whether storage is usable |
 | A refused execute left no audit row | audit trail showed no attempt | `approval.execute_refused` event with the code and unchanged state |
+| `PyJWT` was imported by `github_app.py` but never declared in `requirements.txt` | CI's clean install failed at import (`ModuleNotFoundError: No module named 'jwt'`); local runs passed only because the package happened to be installed | `PyJWT[crypto]==2.15.1` declared; `test_dependencies.py` fails on any undeclared third-party import |
+| A frontend test stubbed `/demo/issues` with a flat object while the real payload nests `snapshot` | `DemoQueue` crashed on `snapshot.repo` when the fetch resolved first (surfaced on Node 24 in CI) | stub matches the real shape, `DemoQueue` guards `data?.snapshot`, and the test now waits for the fetch and asserts on the rendered payload |
+
+Both suites were then re-run on the runtimes CI actually uses — Python 3.11 (installed via `uv`) and
+Node 24 — with the same results: 196 backend, 37 ml, 46 frontend.
 
 No ML numbers were regenerated for this report. The figures quoted in the UI come from
 `/model/metrics`, which reads the committed Phase 1/2 evidence files.

@@ -95,7 +95,7 @@ export function DemoQueue({ onRepoChange }: { onRepoChange: (repo: string) => vo
         </div>
       </div>
 
-      {mode === "snapshot" && snap.data && (
+      {mode === "snapshot" && snap.data?.snapshot && (
         <p className="text-xs text-muted">
           {snap.data.total} newest open <span className="font-mono">{snap.data.snapshot.repo}</span> issues, fetched{" "}
           <span className="font-mono">{snap.data.snapshot.fetched_at}</span>
