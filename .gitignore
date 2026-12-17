@@ -19,3 +19,8 @@ __pycache__/
 !/artifacts/.gitkeep
 !/artifacts/*.joblib
 !/artifacts/*.json
+
+# Local SQLite database used when DATABASE_URL is unset.
+services/api/.data/
+*.db
+*.sqlite3

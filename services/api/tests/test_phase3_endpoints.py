@@ -200,12 +200,27 @@ def test_startup_loads_model_once(monkeypatch):
         assert main._load_model.cache_info().misses == 1
 
 
-def test_github_client_only_issues_get_requests():
+def test_github_read_client_only_issues_get_requests():
     tree = ast.parse(Path(github_read.__file__).read_text())
     methods = {kw.value.value for n in ast.walk(tree) if isinstance(n, ast.Call) for kw in n.keywords if kw.arg == "method" and isinstance(kw.value, ast.Constant)}
     assert methods == {"GET"}
+    # The read-only client never imports the App/auth/executor layer.
+    names = {a.name.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
+    names |= {(n.module or "").split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
+    assert not names & {"jwt", "sqlalchemy", "automation", "persistence"}
+    # GitHub writes exist only behind the approval executor and the signed webhook.
     posts = sorted(r.path for r in main.app.routes if "POST" in getattr(r, "methods", set()))
-    assert posts == ["/triage"]
+    assert posts == [
+        "/approvals/{proposal_id}/approve",
+        "/approvals/{proposal_id}/execute",
+        "/approvals/{proposal_id}/feedback",
+        "/approvals/{proposal_id}/reject",
+        "/approvals/{proposal_id}/revoke",
+        "/auth/login",
+        "/auth/logout",
+        "/triage",
+        "/webhooks/github",
+    ]
 
 
 def test_startup_survives_a_corrupt_duplicate_index(monkeypatch):
