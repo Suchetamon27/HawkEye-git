@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 860" width="1180" height="860" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-label="HawkEye-git architecture: GitHub issue webhook, ML triage, proposal, maintainer approval, audited execution">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrowWarn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/>
+    </marker>
+    <style>
+      .box { fill:#111827; stroke:#334155; stroke-width:1.5; rx:10; }
+      .box-warn { fill:#1c1917; stroke:#a16207; stroke-width:1.5; }
+      .box-accent { fill:#052e2b; stroke:#0f766e; stroke-width:1.5; }
+      .box-gh { fill:#0b1220; stroke:#1f6feb; stroke-width:1.5; }
+      .t { fill:#e5e7eb; font-size:13px; }
+      .h { fill:#f9fafb; font-size:15px; font-weight:600; }
+      .s { fill:#9ca3af; font-size:11px; }
+      .mono { fill:#a7f3d0; font-size:11px; font-family:ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .warn { fill:#fde68a; font-size:11px; }
+      .line { stroke:#94a3b8; stroke-width:1.6; fill:none; marker-end:url(#arrow); }
+      .line-ok { stroke:#34d399; stroke-width:1.8; fill:none; marker-end:url(#arrowAccent); }
+      .line-warn { stroke:#fbbf24; stroke-width:1.6; fill:none; stroke-dasharray:5 4; marker-end:url(#arrowWarn); }
+      .lane { fill:#0b1120; stroke:#1e293b; stroke-width:1; rx:14; }
+      .lane-t { fill:#64748b; font-size:11px; letter-spacing:.14em; text-transform:uppercase; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1180" height="860" fill="#030712"/>
+  <text x="32" y="36" class="h" font-size="19">HawkEye-git — approved automation architecture</text>
+  <text x="32" y="56" class="s">No GitHub mutation without an explicit, unexpired, per-action maintainer approval. The classifier is never replaced by an LLM.</text>
+
+  <!-- lanes -->
+  <rect class="lane" x="24" y="76" width="1132" height="132"/>
+  <text x="40" y="96" class="lane-t">1 · ingest</text>
+
+  <rect class="lane" x="24" y="222" width="1132" height="176"/>
+  <text x="40" y="242" class="lane-t">2 · triage (existing ML, unchanged) + intelligence</text>
+
+  <rect class="lane" x="24" y="412" width="1132" height="150"/>
+  <text x="40" y="432" class="lane-t">3 · proposal and human decision</text>
+
+  <rect class="lane" x="24" y="576" width="1132" height="168"/>
+  <text x="40" y="596" class="lane-t">4 · audited execution</text>
+
+  <!-- 1 ingest -->
+  <rect class="box-gh" x="44" y="108" width="180" height="80" rx="10"/>
+  <text x="60" y="134" class="h">GitHub</text>
+  <text x="60" y="154" class="s">issue opened / edited</text>
+  <text x="60" y="170" class="s">reopened · pull_request ignored</text>
+
+  <rect class="box" x="268" y="104" width="250" height="90" rx="10"/>
+  <text x="284" y="128" class="h">POST /webhooks/github</text>
+  <text x="284" y="148" class="mono">X-Hub-Signature-256 (HMAC)</text>
+  <text x="284" y="164" class="mono">X-GitHub-Delivery (dedupe)</text>
+  <text x="284" y="180" class="warn">no secret → fail closed (401)</text>
+
+  <rect class="box" x="562" y="104" width="240" height="90" rx="10"/>
+  <text x="578" y="128" class="h">processor.py</text>
+  <text x="578" y="148" class="s">upsert issue + fingerprint</text>
+  <text x="578" y="164" class="s">private repo / installation gate</text>
+  <text x="578" y="180" class="s">delivery row: processed | ignored | duplicate</text>
+
+  <rect class="box" x="846" y="104" width="290" height="90" rx="10"/>
+  <text x="862" y="128" class="h">Rejected and audited, no work done</text>
+  <text x="862" y="148" class="mono">webhook.signature_rejected</text>
+  <text x="862" y="164" class="mono">webhook.duplicate_ignored</text>
+  <text x="862" y="180" class="mono">webhook.ignored / pull_request_ignored</text>
+
+  <path class="line" d="M 224 148 L 262 148"/>
+  <path class="line" d="M 518 148 L 556 148"/>
+  <path class="line-warn" d="M 808 148 L 840 148"/>
+  <path class="line" d="M 682 194 L 682 262"/>
+
+  <!-- 2 triage -->
+  <rect class="box" x="380" y="266" width="300" height="118" rx="10"/>
+  <text x="396" y="290" class="h">Calibrated LinearSVC · v1</text>
+  <text x="396" y="310" class="s">threshold 0.60 · abstains when unsure</text>
+  <text x="396" y="326" class="s">frozen artifact, hash-checked on load</text>
+  <text x="396" y="344" class="mono">category · confidence · probabilities</text>
+  <text x="396" y="360" class="mono">review_status · review_reasons</text>
+  <text x="396" y="376" class="warn">withheld category stays null</text>
+
+  <rect class="box" x="718" y="266" width="250" height="118" rx="10"/>
+  <text x="734" y="290" class="h">Priority (rules)</text>
+  <text x="734" y="310" class="mono">0.35 S + 0.30 I + 0.20 U + 0.15 B</text>
+  <text x="734" y="326" class="warn">weighted_rules_v1 · is_ml_model: false</text>
+  <text x="734" y="342" class="s">component scores + matched evidence</text>
+  <text x="734" y="358" class="s">≥70 critical · ≥50 high · ≥30 medium</text>
+  <text x="734" y="374" class="s">urgency reported separately (0–100)</text>
+
+  <rect class="box" x="1002" y="266" width="134" height="118" rx="10"/>
+  <text x="1018" y="290" class="h">Extras</text>
+  <text x="1018" y="310" class="s">TF-IDF cosine</text>
+  <text x="1018" y="324" class="s">top-3 per repo</text>
+  <text x="1018" y="342" class="warn">unverified hints</text>
+  <text x="1018" y="358" class="s">completeness checks</text>
+  <text x="1018" y="372" class="s">clarifying questions</text>
+
+  <path class="line" d="M 682 384 L 682 436"/>
+
+  <!-- 3 proposal -->
+  <rect class="box" x="380" y="440" width="330" height="106" rx="10"/>
+  <text x="396" y="464" class="h">action_proposals (PENDING)</text>
+  <text x="396" y="484" class="s">+ proposed_actions — the only two kinds:</text>
+  <text x="396" y="502" class="mono">add_label  ·  post_comment</text>
+  <text x="396" y="520" class="s">labels validated against the repo's real labels</text>
+  <text x="396" y="536" class="warn">Question/Support never labelled from model alone</text>
+
+  <rect class="box-accent" x="760" y="440" width="376" height="106" rx="10"/>
+  <text x="776" y="464" class="h">Maintainer reviews in the web app</text>
+  <text x="776" y="484" class="s">ticks individual actions · edits a comment · removes one</text>
+  <text x="776" y="502" class="mono">approve / reject / revoke + CSRF + allowlist</text>
+  <text x="776" y="520" class="s">state machine: PENDING → APPROVED | REJECTED | REVOKED | EXPIRED</text>
+  <text x="776" y="536" class="warn">REJECTED is terminal: never executable</text>
+
+  <path class="line" d="M 716 492 L 754 492"/>
+
+  <!-- 4 execute -->
+  <rect class="box" x="380" y="606" width="330" height="120" rx="10"/>
+  <text x="396" y="630" class="h">executor.py · preflight</text>
+  <text x="396" y="650" class="s">1 approved + unexpired + action belongs to proposal</text>
+  <text x="396" y="666" class="s">2 re-fetch issue: updated_at + fingerprint match</text>
+  <text x="396" y="682" class="s">3 allowlist re-check, repo labels, installation id</text>
+  <text x="396" y="698" class="warn">stale issue → 409, nothing written</text>
+  <text x="396" y="714" class="s">idempotency key → no double label or comment</text>
+
+  <rect class="box-gh" x="760" y="606" width="376" height="120" rx="10"/>
+  <text x="776" y="630" class="h">GitHub App write client (separate from read)</text>
+  <text x="776" y="650" class="s">App JWT → installation token → Issues: read &amp; write</text>
+  <text x="776" y="668" class="mono">POST /issues/{n}/labels · POST /issues/{n}/comments</text>
+  <text x="776" y="686" class="warn">no close · assign · duplicate · lock · merge — impossible</text>
+  <text x="776" y="704" class="s">per-action result: executed | failed | skipped</text>
+  <text x="776" y="720" class="s">proposal → EXECUTED | PARTIALLY_EXECUTED | FAILED</text>
+
+  <path class="line" d="M 710 676 L 754 676"/>
+  <path class="line-ok" d="M 948 726 C 948 780 700 800 500 796" />
+  <text x="700" y="792" class="mono">only after approval</text>
+
+  <!-- footer: audit -->
+  <rect class="box" x="24" y="762" width="330" height="78" rx="10"/>
+  <text x="40" y="786" class="h">audit_events (append-only, redacted)</text>
+  <text x="40" y="806" class="s">webhook · triage · proposal · decision · execute</text>
+  <text x="40" y="822" class="s">dashboard / queue / activity read models</text>
+
+  <rect class="box" x="380" y="762" width="330" height="78" rx="10"/>
+  <text x="396" y="786" class="h">Persistence</text>
+  <text x="396" y="806" class="s">SQLAlchemy 2 + Alembic (0001_initial)</text>
+  <text x="396" y="822" class="s">SQLite default · PostgreSQL via DATABASE_URL</text>
+
+  <rect class="box-warn" x="760" y="762" width="376" height="78" rx="10"/>
+  <text x="776" y="786" class="h">LLM (optional, off by default)</text>
+  <text x="776" y="806" class="s">summary prose only · schema-validated</text>
+  <text x="776" y="822" class="warn">never classifies · never scores · never authorises a write</text>
+</svg>

@@ -2,6 +2,14 @@
 
 Scope as authorised by the owner on 2026-12-15. No retraining, no dataset or artifact changes, no GitHub writes, no deployment.
 
+> **Superseded in part.** The owner later approved a narrow, human-approved GitHub write path
+> (Phases 1–5 of the approved-automation work). The read-only routes described below are unchanged and
+> still read-only, and the snapshot/live queue described here is still shipped (now labelled
+> "Snapshot & Live Queue"). The claim that HawkEye never mutates GitHub no longer holds: it can add a
+> category/priority label or post a triage comment **after an explicit per-action maintainer
+> approval**. See [APPROVED_AUTOMATION_DESIGN.md](APPROVED_AUTOMATION_DESIGN.md),
+> [SECURITY_MODEL.md](SECURITY_MODEL.md) and [PHASE5_REPORT.md](PHASE5_REPORT.md).
+
 ## API additions (additive; existing routes unchanged)
 
 | Route | What it does |
