@@ -452,7 +452,7 @@ analysis. It does not modify the model, the artifacts, or any label.
 
 Migrations live in `services/api/migrations/versions/` (`0001_initial.py`) and are applied with
 `alembic upgrade head` from `services/api` (`alembic.ini`). SQLite is the default
-(`services/api/data/hawkeye.db`); set `DATABASE_URL=postgresql+psycopg://…` for PostgreSQL.
+(`services/api/.data/hawkeye.db`); set `DATABASE_URL=postgresql+psycopg://…` for PostgreSQL.
 
 ## Guarantees
 

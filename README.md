@@ -97,7 +97,7 @@ uvicorn src.main:app --reload --port 8000
 ```
 
 The health endpoint is available at <http://localhost:8000/health>. The database is a
-SQLite file (`services/api/data/hawkeye.db`) unless `DATABASE_URL` is set; apply the
+SQLite file (`services/api/.data/hawkeye.db`) unless `DATABASE_URL` is set; apply the
 schema with `alembic upgrade head` (from `services/api`) before the first webhook.
 
 To use the maintainer workspace locally:
