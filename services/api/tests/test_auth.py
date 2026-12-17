@@ -6,7 +6,7 @@ import time
 
 import pytest
 
-from src.automation import auth
+from src.automation import auth, config
 from src.automation.http_client import HttpError
 
 from .automation_conftest import issue_payload, post_webhook
@@ -213,3 +213,15 @@ def test_rate_limit_blocks_repeated_login_attempts(automation_client, automation
         for _ in range(5)
     ]
     assert codes[:3] == [403, 403, 403] and codes[3] == 429
+
+
+def test_capabilities_report_a_usable_database_and_no_secrets(client, monkeypatch):
+    """`persistent_database` reflects whether storage will actually work, not just
+    whether DATABASE_URL happens to be set (SQLite default is a usable database)."""
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    caps = config.get_settings().capabilities()
+    assert caps["persistent_database"] is True  # default SQLite file
+    monkeypatch.setenv("DATABASE_URL", "sqlite:////tmp/whatever.db")
+    assert config.get_settings().capabilities()["persistent_database"] is True
+    # A probe must never leak a value: every capability is a plain bool.
+    assert all(isinstance(v, bool) for v in caps.values())

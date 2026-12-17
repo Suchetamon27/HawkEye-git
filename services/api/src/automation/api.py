@@ -553,6 +553,22 @@ def execute_approved(proposal_id: int, request: Request, session: Guarded, db: D
     try:
         outcome = executor.execute_proposal(db, proposal, maintainer=session.login, client_factory=_app_client_factory(db))
     except executor.ExecutionBlocked as exc:
+        # A refused execution attempt is still an attempt: record it so the audit trail
+        # shows who tried to execute what and why nothing happened.
+        audit.record(
+            db,
+            "approval.execute_refused",
+            f"{session.login} tried to execute proposal {proposal.id}: refused ({exc.code})",
+            actor=session.login,
+            actor_type="maintainer",
+            repository=proposal.issue.repository.full_name,
+            issue_number=proposal.issue.number,
+            proposal_id=proposal.id,
+            detail={"code": exc.code, "status": exc.status, "message": exc.message[:500], "state": proposal.state},
+            request_ip=_client_ip(request),
+            user_agent=_user_agent(request),
+        )
+        db.commit()
         raise HTTPException(status_code=exc.status, detail=exc.message, headers={"X-Error-Code": exc.code}) from None
     audit.record(
         db,
@@ -599,8 +615,12 @@ def submit_feedback(proposal_id: int, payload: FeedbackRequest, session: Guarded
 
 
 def _app_client_factory(session: Session):
-    """Builds the authenticated write client used by the executor (test seam)."""
-    return lambda installation_id: GitHubAppClient(installation_id, session)
+    """Builds the authenticated write client used by the executor (test seam).
+
+    The executor calls the factory as `factory(installation_id, session)`; this lambda
+    must accept both arguments (a one-argument lambda raised TypeError in production).
+    """
+    return lambda installation_id, _session=None: GitHubAppClient(installation_id, _session or session)
 
 
 @router.get("/automation/capabilities")

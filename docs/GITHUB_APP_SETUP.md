@@ -152,12 +152,15 @@ AUTH_DEV_LOGIN=1 ALLOWED_MAINTAINERS=maintainer SESSION_SECRET=dev-secret \
 
 - `GET /auth/me` reports `github_app_authentication: false` and `webhook_signature_verification:
   false`, so the UI tells you nothing will be written.
-- The maintainer views still work against the local SQLite database; execution is refused with
-  `409 installation_missing` because no installation id exists.
+- The maintainer views still work against the local SQLite database. Executing an approved action is
+  refused with `409 github_app_not_configured` (or `409 installation_missing` when the event carried
+  no installation id), nothing is written, and the refusal is audited as
+  `approval.execute_refused`.
 - `EXECUTOR_DRY_RUN=1` lets a demo run the whole approval → execute path **without** any GitHub
-  call: each approved action is recorded as `skipped_already_applied` with
-  `note: dry_run_executor_enabled` and the proposal still ends in `EXECUTED` (nothing failed), so the
-  audit trail shows the full flow. It is a demo/load-test switch, not a substitute for the allowlist,
+  call, and with no App id, private key or webhook secret set: the live re-read is skipped, each
+  approved action is recorded as `skipped_already_applied` with `note: dry_run_executor_enabled`, and
+  the proposal ends in `EXECUTED` (nothing failed), so the audit trail shows the full flow. You still
+  need `GITHUB_WEBHOOK_SECRET` to feed it a signed webhook. It is a demo/load-test switch, not a substitute for the allowlist,
   and must be off in production.
 - To exercise the webhook locally, sign a payload yourself with the same HMAC the tests use:
 

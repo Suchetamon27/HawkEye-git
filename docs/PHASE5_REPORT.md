@@ -74,7 +74,7 @@ Run from the repository root on this branch (`feat/approved-github-triage`):
 
 ```text
 cd services/api && python -m pytest -q
-188 passed, 1 warning in 10.90s
+194 passed, 1 warning in 12.45s
 
 cd apps/web && npm test
 9 test files, 46 tests passed
@@ -88,7 +88,7 @@ python -m pytest ml/data/tests -q
 The single backend warning is the pre-existing scikit-learn/joblib warning emitted on model load; it
 predates this change.
 
-### Backend suites (188 tests)
+### Backend suites (194 tests)
 
 | Suite | Focus |
 | --- | --- |
@@ -116,6 +116,19 @@ any test.
 
 Writing the Approvals tests found and fixed one real bug: a background list refresh used to reset the
 detail panel and wipe the execution result that only the execute response carries.
+
+### Found by running the API for real (not by the test doubles)
+
+The mocked suite could not catch these because the doubles accept any arguments. All are fixed with
+regression tests:
+
+| Defect | Symptom | Fix |
+| --- | --- | --- |
+| `_app_client_factory` returned a one-argument lambda while the executor called it with `(installation_id, session)` | `POST /approvals/{id}/execute` returned **HTTP 500** (`TypeError`) on any real execution | factory accepts both arguments; the executor's client builder tolerates one-argument doubles and `*args` |
+| No App credentials produced a 500 instead of an explanation | maintainer saw a crash, not a reason | `409 github_app_not_configured` before any client is built; proposal keeps its state |
+| `EXECUTOR_DRY_RUN=1` failed at the preflight GitHub re-read (needs a signed JWT) before reaching the dry-run branch | the documented demo mode did not work without credentials | dry run skips client construction and the live re-read; verified live to reach `EXECUTED` |
+| `capabilities.persistent_database` was `bool(DATABASE_URL)` | reported `false` for a working local SQLite deployment | probes whether storage is usable |
+| A refused execute left no audit row | audit trail showed no attempt | `approval.execute_refused` event with the code and unchanged state |
 
 No ML numbers were regenerated for this report. The figures quoted in the UI come from
 `/model/metrics`, which reads the committed Phase 1/2 evidence files.

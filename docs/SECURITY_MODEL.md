@@ -100,7 +100,9 @@ limiter process; a multi-worker deployment would need a shared store.
 
 - All secrets live in server-side environment variables (`.env.example` documents them). None has a
   `VITE_` prefix; only `VITE_API_BASE_URL` reaches the browser bundle and it is not a secret.
-- `GET /auth/me` and `GET /automation/capabilities` return booleans only (`*_configured`).
+- `GET /auth/me` and `GET /automation/capabilities` return booleans only; no secret value, length or
+  prefix is exposed. `persistent_database` reports whether storage is usable (set `DATABASE_URL` or a
+  writable default SQLite file), not whether a particular environment variable is present.
 - The audit trail has a redaction filter: any detail key matching
   `secret|token|password|passwd|authorization|cookie|api[_-]?key|private[_-]?key|signature` is
   stored as `"[redacted]"`; values are length-capped; nested dicts/lists are walked to a depth cap.

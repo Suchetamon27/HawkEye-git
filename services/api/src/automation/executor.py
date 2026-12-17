@@ -23,6 +23,8 @@ are skipped instead of re-applied.
 
 from __future__ import annotations
 
+import inspect
+
 import hashlib
 import json
 import logging
@@ -100,6 +102,31 @@ def _validate_action(action: ProposedAction) -> None:
         raise ExecutionBlocked(422, "Unsupported action kind", "action_not_allowed")
 
 
+def _build_client(client_factory: Any, installation_id: int, session: Session) -> Any:
+    """Instantiate the GitHub App write client.
+
+    The factory signature is `(installation_id, session)`. An injected factory that
+    declares only `installation_id` is tolerated so existing test doubles keep working,
+    and a factory using `*args` receives both arguments. A mismatched factory therefore
+    cannot raise a bare TypeError out of the executor (it used to: HTTP 500).
+    """
+    factory = client_factory or GitHubAppClient
+    try:
+        params = list(inspect.signature(factory).parameters.values())
+    except (TypeError, ValueError):  # builtins / C callables: just call it
+        return factory(installation_id, session)
+    if any(p.kind is inspect.Parameter.VAR_POSITIONAL for p in params):
+        return factory(installation_id, session)
+    positional = [
+        p
+        for p in params
+        if p.kind in (inspect.Parameter.POSITIONAL_ONLY, inspect.Parameter.POSITIONAL_OR_KEYWORD)
+    ]
+    if len(positional) == 1 and positional[0].default is inspect.Parameter.empty:
+        return factory(installation_id)
+    return factory(installation_id, session)
+
+
 def execute_proposal(
     session: Session,
     proposal: ActionProposal,
@@ -142,39 +169,53 @@ def execute_proposal(
         _validate_action(action)
 
     installation_id = issue.repository.installation_id or installation_for_repository(session, repo)
-    if client is None:
+    reviewed = proposal.reviewed_snapshot or {}
+
+    # In dry-run nothing is sent to GitHub, so no client and no credential is needed and
+    # the live re-read is skipped. The real path requires a configured App: without one
+    # nothing can be authenticated, so fail before any client is built or any GitHub
+    # call is attempted (the proposal keeps its state for a retry).
+    if client is None and not dry_run:
         if not installation_id:
             raise ExecutionBlocked(409, "No GitHub App installation is recorded for this repository", "installation_missing")
-        client = (client_factory or GitHubAppClient)(installation_id, session)
+        if not settings.github_app_configured:
+            raise ExecutionBlocked(
+                409,
+                "GitHub App is not configured on this server (GITHUB_APP_ID and GITHUB_PRIVATE_KEY_PATH / GITHUB_PRIVATE_KEY), so no approved action can be executed yet.",
+                "github_app_not_configured",
+            )
+        client = _build_client(client_factory, installation_id, session)
 
     # 5-6. Re-read the issue and compare against the reviewed snapshot.
-    try:
-        remote = client.get_issue(repo, issue.number)
-    except GitHubAppError as exc:
-        # Nothing was written. The proposal stays APPROVED so the maintainer can
-        # retry once GitHub is reachable again.
-        audit.record(
-            session,
-            "execution.preflight_failed",
-            f"Could not re-read {repo}#{issue.number} before executing proposal {proposal.id}: {exc.message}",
-            actor=maintainer,
-            actor_type="maintainer",
-            repository=repo,
-            issue_number=issue.number,
-            proposal_id=proposal.id,
-            detail={"error": exc.message, "status": exc.status, "stage": "preflight_read"},
-        )
-        session.commit()
-        return ExecutionOutcome(proposal.state, error=f"GitHub issue re-read failed: {exc.message}")
+    if dry_run and client is None:
+        remote_snapshot = dict(reviewed)
+    else:
+        try:
+            remote = client.get_issue(repo, issue.number)
+        except GitHubAppError as exc:
+            # Nothing was written. The proposal stays APPROVED so the maintainer can
+            # retry once GitHub is reachable again.
+            audit.record(
+                session,
+                "execution.preflight_failed",
+                f"Could not re-read {repo}#{issue.number} before executing proposal {proposal.id}: {exc.message}",
+                actor=maintainer,
+                actor_type="maintainer",
+                repository=repo,
+                issue_number=issue.number,
+                proposal_id=proposal.id,
+                detail={"error": exc.message, "status": exc.status, "stage": "preflight_read"},
+            )
+            session.commit()
+            return ExecutionOutcome(proposal.state, error=f"GitHub issue re-read failed: {exc.message}")
+        remote_snapshot = _remote_snapshot(remote)
 
-    remote_snapshot = _remote_snapshot(remote)
-    reviewed = proposal.reviewed_snapshot or {}
     stale_reasons = []
-    if remote_snapshot["content_fingerprint"] != reviewed.get("content_fingerprint"):
+    if remote_snapshot.get("content_fingerprint") != reviewed.get("content_fingerprint"):
         stale_reasons.append("content_changed")
-    if (remote_snapshot["github_updated_at"] or "") != (reviewed.get("github_updated_at") or ""):
+    if (remote_snapshot.get("github_updated_at") or "") != (reviewed.get("github_updated_at") or ""):
         stale_reasons.append("updated_at_changed")
-    if remote_snapshot["state"] != reviewed.get("state"):
+    if remote_snapshot.get("state") != reviewed.get("state"):
         stale_reasons.append("state_changed")
     if stale_reasons:
         # 7. Invalidate the approval; nothing is written to GitHub.
@@ -198,7 +239,7 @@ def execute_proposal(
     approvals.transition(session, proposal, "EXECUTING", actor=maintainer, actor_type="maintainer", detail={"dry_run": dry_run})
 
     outcome = ExecutionOutcome("EXECUTING")
-    current_labels = {lbl.lower() for lbl in remote_snapshot["labels"]}
+    current_labels = {lbl.lower() for lbl in (remote_snapshot.get("labels") or [])}
 
     for action in selected:
         key = idempotency_key(proposal.id, action, reviewed.get("content_fingerprint", ""))

@@ -385,3 +385,124 @@ def test_proposal_generation_without_a_label_list_proposes_no_labels(automation_
         assert [a.kind for a in proposal.actions] == ["post_comment"]
         events = session.query(__import__("src.persistence.models", fromlist=["AuditEvent"]).AuditEvent).filter_by(event_type="proposal.created").all()
         assert events and events[0].detail["decision_trace"]["skipped"][0]["reason"] == "repository_labels_unavailable"
+
+
+# ---- live-path regressions (found by running the API for real, not by the doubles) ----
+
+
+def test_app_client_factory_matches_the_executor_calling_convention():
+    """The real factory must accept (installation_id, session).
+
+    The earlier implementation returned `lambda installation_id: ...` while the executor
+    called `factory(installation_id, session)`. Test doubles accepted *args, so the suite
+    stayed green and production raised TypeError -> HTTP 500. This pins the contract.
+    """
+    from src.automation import api as automation_api
+
+    factory = automation_api._app_client_factory(session=None)
+    client = factory(4242, None)
+    assert isinstance(client, github_app.GitHubAppClient)
+    assert client.installation_id == 4242
+    # one-argument call still works for older callers
+    assert isinstance(factory(4242), github_app.GitHubAppClient)
+
+
+def test_execute_without_a_configured_github_app_is_refused_cleanly(automation_client, automation_env, monkeypatch):
+    """No App credentials -> a 409 explanation, never an unhandled TypeError/500."""
+    from src.automation import api as automation_api
+
+    monkeypatch.delenv("GITHUB_APP_ID", raising=False)
+    monkeypatch.delenv("GITHUB_PRIVATE_KEY", raising=False)
+    monkeypatch.delenv("GITHUB_PRIVATE_KEY_PATH", raising=False)
+    post_webhook(automation_client, issue_payload(number=501), delivery="d-noapp")
+
+    with database.session_scope() as session:
+        proposal = session.query(ActionProposal).first()
+        proposal_id = proposal.id
+        action_id = proposal.actions[0].id
+    login(automation_client, "maintainer")
+    csrf = automation_client.get("/auth/me").json()["csrf_token"]
+    r = automation_client.post(f"/approvals/{proposal_id}/approve", json={"action_ids": [action_id]}, headers={"X-CSRF-Token": csrf})
+    assert r.status_code == 200, r.text
+
+    r = automation_client.post(f"/approvals/{proposal_id}/execute", headers={"X-CSRF-Token": csrf})
+    assert r.status_code == 409, r.text
+    assert r.headers.get("x-error-code") == "github_app_not_configured"
+    assert "not configured" in r.json()["detail"]
+    # nothing was written anywhere: the approval is intact and no execution row exists
+    with database.session_scope() as session:
+        proposal = session.query(ActionProposal).filter(ActionProposal.id == proposal_id).first()
+        assert proposal.state == "APPROVED"
+        assert session.query(ActionExecution).count() == 0
+
+
+def test_build_client_tolerates_one_argument_factories(monkeypatch):
+    """A factory that only takes installation_id still works (older test doubles)."""
+    calls: list[tuple] = []
+
+    class Dummy:
+        def __init__(self, *args):
+            calls.append(args)
+
+    one_arg = lambda installation_id: Dummy("one", installation_id)  # noqa: E731
+    two_arg = lambda installation_id, session: Dummy("two", installation_id, session)  # noqa: E731
+
+    assert executor._build_client(one_arg, 99, None).__class__ is Dummy
+    assert calls[-1] == ("one", 99)
+    assert executor._build_client(two_arg, 99, "sess").__class__ is Dummy
+    assert calls[-1] == ("two", 99, "sess")
+    # a factory with *args passes both, which is what the real GitHubAppClient expects
+    star = lambda *a: Dummy(*a)  # noqa: E731
+    executor._build_client(star, 99, "sess")
+    assert calls[-1] == (99, "sess")
+
+
+def test_refused_execution_is_audited(automation_client, automation_env, monkeypatch):
+    """A blocked execute attempt leaves an audit row: who tried, on what, and why not."""
+    monkeypatch.delenv("GITHUB_APP_ID", raising=False)
+    monkeypatch.delenv("GITHUB_PRIVATE_KEY", raising=False)
+    monkeypatch.delenv("GITHUB_PRIVATE_KEY_PATH", raising=False)
+    post_webhook(automation_client, issue_payload(number=502), delivery="d-refused")
+    with database.session_scope() as session:
+        proposal = session.query(ActionProposal).first()
+        proposal_id, action_id = proposal.id, proposal.actions[0].id
+    login(automation_client, "maintainer")
+    csrf = automation_client.get("/auth/me").json()["csrf_token"]
+    automation_client.post(f"/approvals/{proposal_id}/approve", json={"action_ids": [action_id]}, headers={"X-CSRF-Token": csrf})
+    r = automation_client.post(f"/approvals/{proposal_id}/execute", headers={"X-CSRF-Token": csrf})
+    assert r.status_code == 409
+    from src.persistence.models import AuditEvent
+
+    with database.session_scope() as session:
+        row = session.query(AuditEvent).filter_by(event_type="approval.execute_refused").first()
+        assert row is not None
+        assert row.actor == "maintainer" and row.actor_type == "maintainer"
+        assert row.proposal_id == proposal_id
+        assert row.detail["code"] == "github_app_not_configured"
+
+
+def test_dry_run_executes_without_any_github_app_or_credentials(automation_client, automation_env, monkeypatch):
+    """EXECUTOR_DRY_RUN=1 must reach EXECUTED with no App, no JWT and no network.
+
+    It previously failed at the preflight GitHub re-read (which needs a signed JWT before
+    the dry-run branch is ever reached), so the documented demo mode did not work.
+    """
+    monkeypatch.delenv("GITHUB_APP_ID", raising=False)
+    monkeypatch.delenv("GITHUB_PRIVATE_KEY", raising=False)
+    monkeypatch.delenv("GITHUB_PRIVATE_KEY_PATH", raising=False)
+    monkeypatch.setenv("EXECUTOR_DRY_RUN", "1")
+    post_webhook(automation_client, issue_payload(number=503), delivery="d-dry")
+    with database.session_scope() as session:
+        proposal = session.query(ActionProposal).first()
+        proposal_id, action_id = proposal.id, proposal.actions[0].id
+    login(automation_client, "maintainer")
+    csrf = automation_client.get("/auth/me").json()["csrf_token"]
+    automation_client.post(f"/approvals/{proposal_id}/approve", json={"action_ids": [action_id]}, headers={"X-CSRF-Token": csrf})
+    r = automation_client.post(f"/approvals/{proposal_id}/execute", headers={"X-CSRF-Token": csrf})
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["state"] == "EXECUTED"
+    assert body["execution"]["executed"] == []
+    assert body["execution"]["skipped"][0]["reason"] == "dry_run_executor_enabled"
+    with database.session_scope() as session:
+        assert session.query(ActionExecution).filter_by(status="skipped_already_applied").count() == 1

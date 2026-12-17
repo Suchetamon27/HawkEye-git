@@ -138,11 +138,33 @@ class Settings:
             "allowlist_login": bool(self.allowed_maintainers),
             "llm_assistance": self.llm_enabled,
             "session_secret_configured": bool(self.session_secret),
-            "persistent_database": bool(_env("DATABASE_URL")),
+            # True when a database will actually be used: an explicit DATABASE_URL, or
+            # the default SQLite file when its directory is writable. Reporting only
+            # `bool(DATABASE_URL)` said "false" for a working local SQLite deployment.
+            "persistent_database": _database_usable(),
             "read_only_pat": self.github_read_token_present,
             "dry_run_executor": self.dry_run_executor,
         }
 
+
+
+def _database_usable() -> bool:
+    """Can the approval data be stored right now?
+
+    True if `DATABASE_URL` is set, or if the default local SQLite file is reachable
+    (its directory exists or can be created). Never raises: a probe must not be able
+    to break `/auth/me`.
+    """
+    if _env("DATABASE_URL"):
+        return True
+    try:
+        from ..persistence import database
+
+        path = database.DEFAULT_SQLITE_PATH
+        path.parent.mkdir(parents=True, exist_ok=True)
+        return os.access(path.parent, os.W_OK)
+    except Exception:  # noqa: BLE001 - report "false" rather than failing the probe
+        return False
 
 def parse_maintainers(raw: str) -> dict[str, MaintainerRule]:
     """`alice,bob:frappe/erpnext,carol:frappe/erpnext;frappe/helpdesk`.

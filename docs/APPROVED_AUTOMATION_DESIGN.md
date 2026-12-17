@@ -108,10 +108,18 @@ has a code and a test.
 | 4 | `expires_at` is in the future | `409 expired` |
 | 5 | At least one action is marked approved | `422 nothing_selected` |
 | 6 | Each approved action passes the allowlist and payload rules | `422 action_not_allowed` / `invalid_label` / `invalid_comment` |
-| 7 | The repository has a recorded installation id | `409 installation_missing` |
+| 7 | The repository has a recorded installation id, and the GitHub App is configured | `409 installation_missing` / `409 github_app_not_configured` |
 | 8 | Re-fetch the live issue; compare `updated_at` and the content fingerprint with the reviewed snapshot | `409 stale_issue` (approval invalidated, nothing written) |
 | 9 | Labels exist in the repository | skipped, `github.execution_skipped` |
 | 10 | Action not already executed (idempotency key) | skipped, no second write |
+
+`EXECUTOR_DRY_RUN=1` skips the client construction (step 7's credential requirement) and the live
+re-read (step 8) entirely: nothing is sent to GitHub, so no App, JWT or network is needed. The run
+records each approved action as `skipped_already_applied` with `note: dry_run_executor_enabled` and
+ends `EXECUTED`. It is a demo/load-test switch and must be off in production.
+
+A refusal at any of these steps writes an `approval.execute_refused` audit event carrying the
+machine code, the HTTP status and the proposal's (unchanged) state.
 
 Check 8 is the reason a stale approval cannot write: if the reporter edited the issue after the
 maintainer reviewed it, the execution is refused and the maintainer sees the new issue and can

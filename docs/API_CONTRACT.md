@@ -21,7 +21,8 @@ and the server re-derives everything else from that row.
 Machine-readable codes are also sent in a response header `X-Error-Code` so the UI can branch
 without parsing prose. Codes used: `invalid_transition`, `expired`, `revoked`, `rejected`,
 `already_executed`, `not_approved`, `nothing_selected`, `action_not_allowed`, `invalid_label`,
-`invalid_comment`, `installation_missing`, `repository_not_allowlisted`, `stale_issue`,
+`invalid_comment`, `installation_missing`, `github_app_not_configured`, `repository_not_allowlisted`,
+`stale_issue`,
 `csrf_failed`, `origin_not_allowed`, `not_a_maintainer`, `oauth_not_configured`, `rate_limited`, `duplicate_delivery`,
 `unauthorised`, `forbidden`.
 
@@ -66,7 +67,7 @@ repository.
 ### `GET /health`
 
 ```json
-{ "status": "ok" }
+{ "status": "ok", "service": "hawkeye-git-api", "version": "0.1.0" }
 ```
 
 Unchanged. The automation code never touches it, so Render's health check cannot be affected by a
@@ -156,8 +157,12 @@ Anonymous:
   "dev_login_enabled": true, "capabilities": { "…": "same booleans" } }
 ```
 
-`capabilities` reports only whether something is configured. No value, prefix or length of a secret
-is ever returned.
+`capabilities` reports only whether something is usable. No value, prefix or length of a secret is
+ever returned. `persistent_database` is `true` when an explicit `DATABASE_URL` is set **or** the
+default local SQLite file is reachable — it is not a test of `DATABASE_URL` alone.
+`github_app_authentication` is `true` only when both the App id and a private key (path or inline) are
+configured; while it is `false`, `POST /approvals/{id}/execute` refuses with
+`409 github_app_not_configured` and nothing is written.
 
 ### `POST /auth/login`
 
@@ -290,7 +295,8 @@ emitted: `webhook.signature_rejected`, `webhook.invalid_payload`, `webhook.dupli
 `issue.received`, `triage.completed`, `triage.failed`, `proposal.created`,
 `proposal.action_edited`, `proposal.action_removed`, `approval.request_received`,
 `approval.expired`, `approval.revoke`, `approval.executing`, `approval.execute_requested`,
-`approval.executed`, `approval.failed`, `approval.partially_executed`, `execution.preflight_failed`,
+`approval.executed`, `approval.failed`, `approval.partially_executed`, `approval.execute_refused`,
+`execution.preflight_failed`,
 `github.executed`, `github.execution_failed`, `github.execution_skipped`, `maintainer.feedback`,
 `auth.logout`.
 
@@ -405,7 +411,9 @@ No body. Runs the pre-execution checks in this order, refusing at the first fail
 5. There is at least one approved action, and **only approved actions are executed**.
 6. Each approved action passes the server-side allowlist: only `add_label` and `post_comment`; label
    length/format; comment non-empty and bounded.
-7. An installation id is recorded for the repository.
+7. An installation id is recorded for the repository, and the GitHub App is configured
+   (`409 github_app_not_configured` otherwise). Both checks are skipped in `EXECUTOR_DRY_RUN` mode,
+   which never contacts GitHub and needs no credentials.
 8. The issue is re-fetched from GitHub through the App write client, and the live `updated_at` **and**
    content fingerprint are compared with the values captured at review time. A mismatch invalidates
    the approval (`409 stale_issue`) and nothing is written.
@@ -413,6 +421,10 @@ No body. Runs the pre-execution checks in this order, refusing at the first fail
    is skipped (`github.execution_skipped`), never created.
 10. Already-executed actions are skipped using a per-proposal/action/snapshot idempotency key, so a
     double submit cannot add the same label or comment twice.
+
+A refusal at step 1–9 returns the error above and records `approval.execute_refused` with the code
+and the proposal's unchanged state, so the audit trail shows the attempt. The proposal keeps its
+state and can be retried once the cause is fixed.
 
 The response is `GET /approvals/{id}` plus the `execution` block shown above. Possible terminal states
 after an execute call: `EXECUTED` (all approved actions succeeded or were skipped as
