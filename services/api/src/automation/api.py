@@ -87,9 +87,26 @@ def _rate_limit(key: str, limit: int, window_s: int, request: Request) -> None:
 # ---- dependencies ------------------------------------------------------------------
 
 
+def _session_token(request: Request) -> str | None:
+    """Cookie first, then an `Authorization: Bearer` fallback.
+
+    The bearer fallback exists because third-party cookies are blocked by default
+    in some browsers (Safari ITP), which would make a Vercel-to-Render deployment
+    impossible to sign in to. It carries the same signed session value; the
+    frontend keeps it in sessionStorage only. See docs/SECURITY_MODEL.md.
+    """
+    cookie = request.cookies.get(auth.COOKIE_NAME)
+    if cookie:
+        return cookie
+    header = request.headers.get("authorization", "")
+    if header.lower().startswith("bearer "):
+        return header[7:].strip() or None
+    return None
+
+
 def current_session(request: Request) -> auth.Session:
     try:
-        return auth.require_maintainer(request.cookies.get(auth.COOKIE_NAME))
+        return auth.require_maintainer(_session_token(request))
     except auth.AuthError as exc:
         raise _http(exc) from None
 
@@ -141,6 +158,7 @@ def _me_payload(session: auth.Session) -> dict[str, Any]:
         "avatar_url": session.avatar_url,
         "via": session.via,
         "csrf_token": session.csrf,
+        "session_token": auth.encode_session(session),
         "expires_at": iso(datetime.fromtimestamp(session.expires_at, tz=timezone.utc)),
         "allowed_repositories": repos,
         "capabilities": settings.capabilities(),
@@ -152,7 +170,7 @@ def auth_me(request: Request) -> dict[str, Any]:
     """Always 200: `authenticated: false` when there is no valid session."""
     settings = config.get_settings()
     try:
-        session = auth.require_maintainer(request.cookies.get(auth.COOKIE_NAME))
+        session = auth.require_maintainer(_session_token(request))
     except auth.AuthError as exc:
         return {"authenticated": False, "reason": exc.code, "capabilities": settings.capabilities(), "oauth_configured": settings.oauth_configured, "dev_login_enabled": auth.dev_login_allowed()}
     return _me_payload(session)
@@ -232,7 +250,7 @@ def auth_github_callback(request: Request, code: str = Query(min_length=1, max_l
 def auth_logout(request: Request, response: Response) -> dict[str, Any]:
     settings = config.get_settings()
     try:
-        session = auth.require_maintainer(request.cookies.get(auth.COOKIE_NAME))
+        session = auth.require_maintainer(_session_token(request))
         auth.check_origin(request.headers.get("origin"), request.headers.get("referer"))
         auth.check_csrf(session, request.headers.get(auth.CSRF_HEADER))
     except auth.AuthError as exc:
