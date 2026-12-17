@@ -1,3 +1,5 @@
 -r requirements.txt
 httpx==0.28.1
 pytest==8.4.2
+# psycopg is only needed when DATABASE_URL points at PostgreSQL; SQLite needs nothing extra.
+# psycopg[binary]  (install a current 3.x release; not pinned because it is not installed in CI)

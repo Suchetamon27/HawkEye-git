@@ -11,6 +11,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 
 from . import evidence, github_read
+from .automation import config as automation_config
+from .automation.api import router as automation_router
 from .triage import duplicates, policy
 from .triage.missing_info import detect_missing
 from .triage.model import ArtifactError, TriageModel
@@ -38,6 +40,14 @@ async def lifespan(_: FastAPI):
         get_duplicate_index()
     except Exception:  # noqa: BLE001 - warm-up is best effort; requests surface the error as before
         logging.getLogger(__name__).exception("model or duplicate index warm-up failed")
+    try:
+        # Approval/audit tables. Best effort: the read-only triage endpoints must
+        # keep working even if the database is unreachable.
+        from .automation.api import ensure_database
+
+        ensure_database()
+    except Exception:  # noqa: BLE001
+        logging.getLogger(__name__).exception("database schema check failed; approval endpoints will report the error")
     yield
 
 
@@ -45,10 +55,18 @@ app = FastAPI(title="HawkEye-git API", version="0.1.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=cors_origins(os.environ.get("CORS_ORIGINS")),
-    allow_methods=["GET", "POST"],
+    allow_origins=automation_config.get_settings().cors_origins,
+    # GET/POST plus the two methods the approval editor needs (PATCH, DELETE).
+    allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
     allow_headers=["*"],
+    # Session cookies are required for the approval endpoints when the web app is
+    # served from a different origin. Credentials are only granted to the listed origins.
+    allow_credentials=True,
 )
+
+# Approval, webhook and audit routes (see docs/API_CONTRACT.md). Additive only:
+# every pre-existing route above keeps its path, method and response shape.
+app.include_router(automation_router)
 
 
 _load_lock = threading.Lock()

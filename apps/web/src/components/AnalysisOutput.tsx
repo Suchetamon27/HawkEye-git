@@ -1,7 +1,7 @@
 import { CircleCheck, CircleDashed, CircleMinus, CircleX, ExternalLink, Info, ShieldAlert, ShieldCheck, TriangleAlert } from "lucide-react";
 import { fieldLabel, reasonLabel, ruleLabel, warningLabel } from "../labels";
 import { nextAction } from "../nextAction";
-import type { CompletenessCheck, GithubIssue, TriageResponse } from "../types";
+import type { ClarificationQuestion, CompletenessCheck, EnrichedTriageResponse, GithubIssue, TriageResponse } from "../types";
 import { Card, Pill, URGENCY_TONE, fmt } from "./ui";
 
 export function AnalysisOutput({ result, issue }: { result: TriageResponse; issue?: GithubIssue | null }) {
@@ -13,9 +13,11 @@ export function AnalysisOutput({ result, issue }: { result: TriageResponse; issu
       <div className="grid gap-4 xl:grid-cols-2">
         <ClassificationCard result={result} />
         <UrgencyCard result={result} />
+        <PriorityCard result={result} />
         <CompletenessCard result={result} />
         <DuplicatesCard result={result} />
       </div>
+      <AdvisoryActionsPanel result={result} />
     </div>
   );
 }
@@ -229,6 +231,116 @@ function DuplicatesCard({ result }: { result: TriageResponse }) {
         </p>
       )}
       <p className="mt-3 text-xs text-muted">{d.note}</p>
+    </Card>
+  );
+}
+
+export function PriorityCard({ result }: { result: TriageResponse }) {
+  const p = (result as EnrichedTriageResponse).priority;
+  if (!p) return null;
+  return (
+    <Card
+      title="Priority recommendation"
+      badge={
+        <span className="flex items-center gap-2">
+          <Pill tone={URGENCY_TONE[p.recommended_priority] ?? "neutral"}>{p.recommended_priority}</Pill>
+          {p.is_ml_model ? <Pill tone="accent">model</Pill> : <Pill tone="amber">heuristic</Pill>}
+        </span>
+      }
+    >
+      <p className="font-mono text-2xl">
+        {p.score.toFixed(1)}
+        <span className="text-sm text-muted"> / 100</span>
+      </p>
+      <ul className="mt-3 space-y-1.5" data-testid="priority-components">
+        {Object.entries(p.components).map(([name, value]) => (
+          <li key={name} className="grid grid-cols-[6.5rem_1fr_3rem] items-center gap-2 text-xs">
+            <span className="text-muted capitalize">
+              {name} <span className="text-[10px]">x{p.weights[name]}</span>
+            </span>
+            <div className="h-1.5 rounded bg-raised">
+              <div className="h-1.5 rounded bg-sky-400/70" style={{ width: `${value * 100}%` }} />
+            </div>
+            <span className="text-right font-mono">{value.toFixed(2)}</span>
+          </li>
+        ))}
+      </ul>
+      {p.evidence.length > 0 && (
+        <ul className="mt-3 space-y-1 text-xs" data-testid="priority-evidence">
+          {p.evidence.slice(0, 6).map((e, i) => (
+            <li key={`${e.component}-${e.rule}-${i}`} className="flex items-center justify-between gap-2">
+              <span className="text-muted">
+                {e.component}: {e.rule.replace(/_/g, " ")}
+              </span>
+              <span className="truncate font-mono text-accent" title={e.match}>
+                {e.match}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="mt-3 text-xs leading-relaxed text-muted">{p.explanation}</p>
+      <p className="mt-2 text-[11px] text-muted">{p.note}</p>
+    </Card>
+  );
+}
+
+/** What the automation engine *would* propose. It is never an executed action. */
+export function AdvisoryActionsPanel({ result }: { result: TriageResponse }) {
+  const questions = (result.missing_information as { clarification_questions?: ClarificationQuestion[] }).clarification_questions ?? [];
+  const llm = (result as EnrichedTriageResponse).llm;
+  const c = result.classification;
+  const proposed: { kind: string; detail: string; reason: string }[] = [];
+  if (c.category && c.review_status === "auto_triaged") {
+    proposed.push({ kind: "add_label", detail: `category label for ${c.category}`, reason: "checked against the repository's real labels before it is proposed" });
+  }
+  if ((result as EnrichedTriageResponse).priority?.recommended_priority) {
+    proposed.push({ kind: "add_label", detail: `priority label for ${(result as EnrichedTriageResponse).priority!.recommended_priority}`, reason: "only when the repository defines matching priority labels" });
+  }
+  proposed.push({ kind: "post_comment", detail: "triage summary comment", reason: "always marked as an advisory HawkEye result" });
+  if (questions.some((q) => q.severity === "required")) {
+    proposed.push({ kind: "post_comment", detail: "request for the missing information", reason: "required fields are missing from the issue" });
+  }
+  if (!proposed.length && !questions.length && !llm?.used) return null;
+  return (
+    <Card title="Proposed GitHub actions" badge={<Pill tone="amber">recommendation only · requires maintainer approval</Pill>}>
+      <ul className="space-y-1.5 text-sm" data-testid="proposed-actions-preview">
+        {proposed.map((a) => (
+          <li key={a.kind + a.detail} className="flex flex-wrap items-center gap-2">
+            <Pill>{a.kind === "add_label" ? "label" : "comment"}</Pill>
+            <span>{a.detail}</span>
+            <span className="text-xs text-muted">— {a.reason}</span>
+          </li>
+        ))}
+      </ul>
+      {questions.length > 0 && (
+        <>
+          <p className="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-muted">Recommended clarification questions</p>
+          <ul className="mt-2 space-y-1.5 text-sm" data-testid="clarification-questions">
+            {questions.map((q) => (
+              <li key={q.field} className="rounded border border-line bg-raised p-2">
+                <p className="text-xs text-muted">
+                  {fieldLabel(q.field)} <span className="text-[11px]">({q.severity})</span>
+                </p>
+                <p>{q.question}</p>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {llm?.used && (
+        <div className="mt-4 rounded border border-line bg-raised p-3 text-sm">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">LLM-assisted summary</p>
+          <p className="mt-1">{llm.summary}</p>
+          <p className="mt-1 text-xs text-muted">Generated by {llm.enabled ? "the configured LLM endpoint" : "an LLM"}; it never sets the category or any GitHub action.</p>
+        </div>
+      )}
+      {llm && !llm.used && llm.enabled && <p className="mt-2 text-xs text-muted">LLM assistance was attempted but unavailable ({llm.error}); deterministic output is shown.</p>}
+      {!llm?.enabled && <p className="mt-2 text-xs text-muted">LLM assistance is not configured on this server; everything above comes from the ML model and deterministic rules.</p>}
+      <p className="mt-3 text-xs text-muted">
+        Nothing here has been applied to GitHub. In the automation flow these become a proposal in the Approvals page, where a maintainer selects and approves
+        each action individually.
+      </p>
     </Card>
   );
 }

@@ -118,17 +118,54 @@ def test_duplicates_come_from_index_and_exclude_self(client):
     assert d["candidates"] == []
 
 
-def test_api_exposes_no_github_mutation_or_network_calls():
+# Routes that may mutate GitHub state. Anything not listed here must stay read-only.
+# Adding an entry is a deliberate, reviewed change to the security model.
+APPROVED_WRITE_ROUTES = {
+    "/triage",  # advisory analysis only; makes no GitHub call
+    "/webhooks/github",  # signature-verified; only ever creates a PENDING proposal
+    "/auth/login",  # local dev login (AUTH_DEV_LOGIN=1)
+    "/auth/logout",
+    "/approvals/{proposal_id}/approve",
+    "/approvals/{proposal_id}/reject",
+    "/approvals/{proposal_id}/revoke",
+    "/approvals/{proposal_id}/execute",  # the single approved-action executor
+    "/approvals/{proposal_id}/feedback",
+}
+APPROVED_MUTATING_METHODS = {"GET", "HEAD", "POST", "PATCH", "DELETE"}
+
+
+def test_only_allowlisted_routes_can_write():
     methods = {m for r in main.app.routes if hasattr(r, "methods") for m in r.methods}
-    assert methods <= {"GET", "HEAD", "POST"}
-    posts = [r.path for r in main.app.routes if "POST" in getattr(r, "methods", set())]
-    assert posts == ["/triage"]
+    assert methods <= APPROVED_MUTATING_METHODS
+    posts = {r.path for r in main.app.routes if "POST" in getattr(r, "methods", set())}
+    assert posts <= APPROVED_WRITE_ROUTES, posts - APPROVED_WRITE_ROUTES
+    # `main.py` itself never imports the write client or the executor: the
+    # automation router is its only link to the mutation layer.
+    tree = ast.parse(Path(main.__file__).read_text())
+    imported = {a.name.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
+    imported |= {(n.module or "").split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
+    imported |= {a.name for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) for a in n.names}
+    assert not imported & {"github_app", "executor", "GitHubAppClient", "execute_proposal"}
+
+
+def test_ml_and_triage_modules_import_no_network_clients():
+    """The triage engine stays free of network clients and of the automation layer."""
     src = Path(main.__file__).parent
     for f in [src / "main.py", *sorted((src / "triage").glob("*.py"))]:
         tree = ast.parse(f.read_text())
         names = {a.name.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
         names |= {(n.module or "").split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
         assert not names & {"urllib", "requests", "httpx", "http", "socket", "aiohttp"}, f
+    # `main.py` reaches the automation layer only through its router module.
+    allowed_automation = {"automation", "config", "api", "router", "ensure_database"}
+    tree = ast.parse((src / "main.py").read_text())
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and (node.module or "").startswith("automation"):
+            assert {a.name for a in node.names} <= allowed_automation, [a.name for a in node.names]
+    for f in sorted((src / "triage").glob("*.py")):
+        tree = ast.parse(f.read_text())
+        names = {(n.module or "").split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
+        assert "automation" not in names, f
 
 
 def test_confidence_just_below_threshold_is_reviewed_not_rounded_up(client):

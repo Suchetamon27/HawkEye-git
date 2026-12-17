@@ -184,3 +184,282 @@ export interface ModelMetrics {
   known_limitations: Record<string, string>;
   sources: { path: string; sha256: string }[];
 }
+
+// ---- automation, approvals, audit ------------------------------------------------
+
+export type PriorityLevel = "critical" | "high" | "medium" | "low";
+
+export interface PriorityComponent {
+  rule: string;
+  points: number;
+  match: string;
+  component?: string;
+}
+
+export interface PriorityRecommendation {
+  method: string;
+  is_ml_model: boolean;
+  weights: Record<string, number>;
+  scale: string;
+  score: number;
+  recommended_priority: PriorityLevel;
+  components: Record<string, number>;
+  contributions: Record<string, number>;
+  category_used: string;
+  evidence: PriorityComponent[];
+  explanation: string;
+  note: string;
+}
+
+export interface ClarificationQuestion {
+  field: string;
+  question: string;
+  severity: string;
+}
+
+export interface Capabilities {
+  webhook_signature_verification: boolean;
+  github_app_authentication: boolean;
+  github_oauth_login: boolean;
+  allowlist_login: boolean;
+  llm_assistance: boolean;
+  session_secret_configured: boolean;
+  persistent_database: boolean;
+  read_only_pat: boolean;
+  dry_run_executor: boolean;
+}
+
+export interface AuthMe {
+  authenticated: boolean;
+  login?: string;
+  name?: string | null;
+  avatar_url?: string | null;
+  via?: string;
+  csrf_token?: string;
+  session_token?: string;
+  expires_at?: string;
+  allowed_repositories?: string[] | "*";
+  reason?: string;
+  capabilities: Capabilities;
+  oauth_configured?: boolean;
+  dev_login_enabled?: boolean;
+}
+
+export type ProposalState = "PENDING" | "APPROVED" | "REJECTED" | "EXECUTING" | "EXECUTED" | "FAILED" | "PARTIALLY_EXECUTED" | "EXPIRED" | "REVOKED";
+
+export interface ActionExecution {
+  id: number;
+  status: string;
+  attempt: number;
+  response_status: number | null;
+  response_body: Record<string, unknown> | null;
+  error: string | null;
+  github_object_url: string | null;
+  executed_by: string;
+  created_at: string | null;
+  completed_at: string | null;
+}
+
+export interface ProposedAction {
+  id: number;
+  kind: "add_label" | "post_comment";
+  payload: { label?: string; body?: string; purpose?: string };
+  rationale: string;
+  approved: boolean;
+  status: string;
+  execution: ActionExecution | null;
+}
+
+export interface ProposalPrediction {
+  model_version: string;
+  category: string | null;
+  candidate_category: string;
+  confidence: number;
+  threshold: number;
+  review_status: string;
+  review_reasons: string[];
+  priority_score: number | null;
+  priority_level: string | null;
+  urgency_score: number | null;
+  duplicate_candidates: DuplicateCandidate[];
+  completeness_complete: boolean;
+}
+
+export interface ProposalIssue {
+  id: number;
+  repository: string;
+  number: number;
+  title: string;
+  html_url: string;
+  state: string;
+  labels: string[];
+  author_login: string | null;
+  content_fingerprint: string;
+  github_updated_at: string | null;
+}
+
+export interface ApprovalDetail {
+  id: number;
+  state: ProposalState;
+  issue: ProposalIssue;
+  prediction: ProposalPrediction;
+  reviewed_snapshot: Record<string, unknown>;
+  actions: ProposedAction[];
+  expires_at: string;
+  decided_by: string | null;
+  decided_at: string | null;
+  decision_note: string | null;
+  created_at: string;
+  updated_at: string;
+  execution_started_at: string | null;
+  execution_finished_at: string | null;
+  history?: AuditEventItem[];
+  executable?: boolean;
+  execution?: {
+    proposal_state: string;
+    executed: { action_id: number; kind: string; payload: Record<string, unknown>; object_url?: string | null }[];
+    failed: { action_id: number; kind: string; error: string; status: number }[];
+    skipped: { action_id?: number; reason: string; execution_id?: number }[];
+    error: string | null;
+  };
+}
+
+export interface ApprovalsResponse {
+  total: number;
+  limit: number;
+  offset: number;
+  counts: Record<string, number>;
+  viewer: string;
+  items: ApprovalDetail[];
+}
+
+export interface AuditEventItem {
+  id: number;
+  at: string | null;
+  event_type: string;
+  actor: string | null;
+  actor_type: string;
+  repository: string | null;
+  issue_number: number | null;
+  proposal_id: number | null;
+  delivery_id: string | null;
+  summary: string;
+  detail: Record<string, unknown>;
+}
+
+export interface ActivityResponse {
+  total: number;
+  limit: number;
+  offset: number;
+  event_types: Record<string, number>;
+  items: AuditEventItem[];
+}
+
+export interface DashboardSummary {
+  totals: {
+    repositories: number;
+    issues: number;
+    issues_analysed: number;
+    triage_runs: number;
+    proposals: number;
+    pending_approvals: number;
+    awaiting_execution: number;
+    successful_actions: number;
+    failed_actions: number;
+    skipped_actions: number;
+    needs_human_review: number;
+    critical_or_high_priority: number;
+    incomplete_issues: number;
+    issues_with_duplicate_hint: number;
+  };
+  proposal_states: Record<string, number>;
+  category_distribution: Record<string, number>;
+  priority_distribution: Record<string, number>;
+  model_versions: Record<string, number>;
+  recent_activity: AuditEventItem[];
+  viewer?: string;
+}
+
+export interface QueueItemView {
+  issue: {
+    id: number;
+    repository: string;
+    number: number;
+    title: string;
+    html_url: string;
+    state: string;
+    labels: string[];
+    author_login: string | null;
+    github_updated_at: string | null;
+    content_fingerprint: string;
+  };
+  triage: {
+    run_id: number;
+    created_at: string | null;
+    model_version: string;
+    category: string | null;
+    candidate_category: string;
+    confidence: number;
+    threshold: number;
+    review_status: string;
+    review_reasons: string[];
+    warnings: string[];
+    priority_score: number | null;
+    priority_level: PriorityLevel | null;
+    priority_explanation: string | null;
+    urgency_score: number | null;
+    complete: boolean;
+    missing_required: string[];
+    clarification_questions: ClarificationQuestion[];
+    duplicate_count: number;
+    top_duplicate: DuplicateCandidate | null;
+    duplicate_threshold_hint: number;
+    analysis: Record<string, unknown>;
+    explanation_summary: string | null;
+  };
+  approval: {
+    proposal_id: number | null;
+    state: ProposalState | null;
+    action_count: number;
+    approved_count: number;
+    expires_at: string | null;
+  };
+}
+
+export interface QueueResponse {
+  total: number;
+  limit: number;
+  offset: number;
+  items: QueueItemView[];
+  viewer?: string;
+}
+
+export interface WebhookDeliveriesResponse {
+  items: {
+    id: number;
+    delivery_id: string;
+    event: string;
+    action: string | null;
+    repository: string | null;
+    issue_number: number | null;
+    status: string;
+    outcome_detail: string | null;
+    signature_verified: boolean;
+    received_at: string | null;
+    processed_at: string | null;
+    sender_login: string | null;
+  }[];
+}
+
+export interface FeedbackInput {
+  field: string;
+  corrected?: string | null;
+  predicted?: string | null;
+  note?: string | null;
+}
+
+// The automation engine adds these keys to the triage payload without changing the old ones.
+export interface EnrichedTriageResponse extends TriageResponse {
+  priority?: PriorityRecommendation;
+  llm?: { enabled: boolean; used: boolean; summary: string | null; clarification_message: string | null; error?: string | null };
+}

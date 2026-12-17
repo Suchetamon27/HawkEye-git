@@ -1,18 +1,18 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { demoResponse, json, routeFetch } from "../test/fixtures";
-import { Queue } from "./Queue";
+import { DemoQueue } from "./DemoQueue";
 
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
 });
 
-describe("Triage Queue", () => {
+describe("Snapshot & Live Queue (unchanged read-only view)", () => {
   it("loads the snapshot, filters with real counts and opens an issue", async () => {
     const fetchMock = vi.fn(routeFetch({ "/demo/issues": () => demoResponse }));
     vi.stubGlobal("fetch", fetchMock);
-    render(<Queue onRepoChange={() => {}} />);
+    render(<DemoQueue onRepoChange={() => {}} />);
     await screen.findByText("Stock ledger crash");
     expect(String(fetchMock.mock.calls[0][0])).toContain("/demo/issues?limit=30&triage=true");
     expect(screen.getByRole("button", { name: "All (2)" })).toBeTruthy();
@@ -34,7 +34,7 @@ describe("Triage Queue", () => {
     const fetchMock = vi.fn(routeFetch({ "/demo/issues": () => demoResponse, "/github/repo-issues": () => json({ detail: "Repository not found on GitHub, or not public." }, 404) }));
     vi.stubGlobal("fetch", fetchMock);
     const onRepoChange = vi.fn();
-    render(<Queue onRepoChange={onRepoChange} />);
+    render(<DemoQueue onRepoChange={onRepoChange} />);
     await screen.findByText("Stock ledger crash");
     fireEvent.click(screen.getByRole("tab", { name: /Live repository/ }));
     fireEvent.change(screen.getByLabelText("Public repository"), { target: { value: "bad" } });

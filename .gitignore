@@ -1,6 +1,8 @@
 .env
 .env.*
 *.env
+# The annotated template is meant to be committed; only real env files are ignored.
+!.env.example
 .venv/
 venv/
 __pycache__/
@@ -19,3 +21,8 @@ __pycache__/
 !/artifacts/.gitkeep
 !/artifacts/*.joblib
 !/artifacts/*.json
+
+# Local SQLite database used when DATABASE_URL is unset.
+services/api/.data/
+*.db
+*.sqlite3

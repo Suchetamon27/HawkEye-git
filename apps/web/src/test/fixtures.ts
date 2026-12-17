@@ -160,3 +160,171 @@ export function routeFetch(routes: Record<string, Handler>) {
     return out instanceof Response ? out : json(out);
   };
 }
+
+// ---- automation fixtures (shapes mirror services/api; values are test doubles) ----
+import type { ActivityResponse, ApprovalDetail, AuthMe, DashboardSummary, QueueResponse } from "../types";
+
+export const authMe: AuthMe = {
+  authenticated: true,
+  login: "maintainer",
+  name: "Maintainer",
+  via: "dev",
+  csrf_token: "csrf-test-token",
+  session_token: "signed.session.token",
+  allowed_repositories: "*",
+  capabilities: {
+    webhook_signature_verification: true,
+    github_app_authentication: true,
+    github_oauth_login: false,
+    allowlist_login: true,
+    llm_assistance: false,
+    session_secret_configured: true,
+    persistent_database: true,
+    read_only_pat: false,
+    dry_run_executor: false,
+  },
+};
+
+export const authAnonymous: AuthMe = {
+  authenticated: false,
+  reason: "no_session",
+  oauth_configured: false,
+  dev_login_enabled: true,
+  capabilities: authMe.capabilities,
+};
+
+export const approvalPending: ApprovalDetail = {
+  id: 7,
+  state: "PENDING",
+  issue: {
+    id: 3,
+    repository: "frappe/erpnext",
+    number: 42,
+    title: "Sales Invoice submit fails with ValidationError",
+    html_url: "https://github.com/frappe/erpnext/issues/42",
+    state: "open",
+    labels: [],
+    author_login: "reporter",
+    content_fingerprint: "fp-1",
+    github_updated_at: "2026-12-18T10:00:00Z",
+  },
+  prediction: {
+    model_version: "triage-v1",
+    category: "Bug",
+    candidate_category: "Bug",
+    confidence: 0.9101,
+    threshold: 0.6,
+    review_status: "auto_triaged",
+    review_reasons: [],
+    priority_score: 24.2,
+    priority_level: "low",
+    urgency_score: 10,
+    duplicate_candidates: [{ repo: "frappe/erpnext", number: 42209, url: "https://github.com/frappe/erpnext/issues/42209", created_at: "2024-07-01T00:00:00Z", similarity: 0.2704 }],
+    completeness_complete: true,
+  },
+  reviewed_snapshot: { content_fingerprint: "fp-1" },
+  actions: [
+    { id: 11, kind: "add_label", payload: { label: "bug", purpose: "category" }, rationale: "Model classified the issue as Bug with confidence 0.9101.", approved: false, status: "proposed", execution: null },
+    { id: 12, kind: "post_comment", payload: { body: "### HawkEye triage summary", purpose: "triage_summary" }, rationale: "Advisory triage summary.", approved: false, status: "proposed", execution: null },
+  ],
+  expires_at: "2026-12-18T11:00:00Z",
+  decided_by: null,
+  decided_at: null,
+  decision_note: null,
+  created_at: "2026-12-18T10:00:00Z",
+  updated_at: "2026-12-18T10:00:00Z",
+  execution_started_at: null,
+  execution_finished_at: null,
+  history: [{ id: 1, at: "2026-12-18T10:00:00Z", event_type: "proposal.created", actor: "system", actor_type: "system", repository: "frappe/erpnext", issue_number: 42, proposal_id: 7, delivery_id: "d-1", summary: "Proposed 2 actions", detail: {} }],
+};
+
+export const approvalApproved: ApprovalDetail = {
+  ...approvalPending,
+  state: "APPROVED",
+  decided_by: "maintainer",
+  decided_at: "2026-12-18T10:05:00Z",
+  decision_note: "category label is correct",
+  actions: approvalPending.actions.map((a) => ({ ...a, approved: a.id === 11, status: a.id === 11 ? "approved" : "proposed" })),
+};
+
+export const approvalExecuted: ApprovalDetail = {
+  ...approvalApproved,
+  state: "EXECUTED",
+  actions: approvalApproved.actions.map((a) =>
+    a.id === 11
+      ? { ...a, status: "executed", execution: { id: 4, status: "executed", attempt: 1, response_status: 200, response_body: { name: "bug" }, error: null, github_object_url: "https://github.com/frappe/erpnext/issues/42", executed_by: "maintainer", created_at: "2026-12-18T10:06:00Z", completed_at: "2026-12-18T10:06:01Z" } }
+      : a,
+  ),
+};
+
+export const approvalsResponse = { total: 1, limit: 50, offset: 0, counts: { PENDING: 1 }, viewer: "maintainer", items: [approvalPending] };
+
+export const dashboardSummary: DashboardSummary = {
+  totals: {
+    repositories: 1,
+    issues: 3,
+    issues_analysed: 3,
+    triage_runs: 4,
+    proposals: 3,
+    pending_approvals: 2,
+    awaiting_execution: 1,
+    successful_actions: 5,
+    failed_actions: 1,
+    skipped_actions: 0,
+    needs_human_review: 1,
+    critical_or_high_priority: 2,
+    incomplete_issues: 1,
+    issues_with_duplicate_hint: 2,
+  },
+  proposal_states: { PENDING: 2, EXECUTED: 1 },
+  category_distribution: { Bug: 2, "Feature Request": 0, Documentation: 0, "Question/Support": 0, withheld: 1 },
+  priority_distribution: { critical: 1, high: 1, medium: 1, low: 0, unknown: 0 },
+  model_versions: { "triage-v1": 4 },
+  recent_activity: [{ id: 9, at: "2026-12-18T10:06:00Z", event_type: "github.executed", actor: "maintainer", actor_type: "maintainer", repository: "frappe/erpnext", issue_number: 42, proposal_id: 7, delivery_id: null, summary: "Approved add_label on frappe/erpnext#42: executed (bug)", detail: {} }],
+  viewer: "maintainer",
+};
+
+export const queueItem = (over: Partial<QueueResponse["items"][number]["triage"]> = {}, issue: Partial<QueueResponse["items"][number]["issue"]> = {}) => ({
+  issue: { id: 1, repository: "frappe/erpnext", number: 101, title: "Stock ledger crash", html_url: "https://github.com/frappe/erpnext/issues/101", state: "open", labels: [], author_login: "reporter", github_updated_at: null, content_fingerprint: "fp", ...issue },
+  triage: {
+    run_id: 1,
+    created_at: "2026-12-18T10:00:00Z",
+    model_version: "triage-v1",
+    category: "Bug" as string | null,
+    candidate_category: "Bug",
+    confidence: 0.9,
+    threshold: 0.6,
+    review_status: "auto_triaged",
+    review_reasons: [] as string[],
+    warnings: [] as string[],
+    priority_score: 61,
+    priority_level: "high" as const,
+    priority_explanation: "Priority score 61.0/100 -> recommended 'high'.",
+    urgency_score: 25,
+    complete: true,
+    missing_required: [] as string[],
+    clarification_questions: [] as { field: string; question: string; severity: string }[],
+    duplicate_count: 1,
+    top_duplicate: { repo: "frappe/erpnext", number: 42209, url: "https://github.com/frappe/erpnext/issues/42209", created_at: "2024-07-01T00:00:00Z", similarity: 0.3 },
+    duplicate_threshold_hint: 0.5,
+    analysis: {
+      classification: { explanation: { top_terms: [{ term: "frappe", weight: 0.31 }], summary: "Model's top class is Bug." } },
+      priority: { evidence: [{ component: "severity", rule: "outage_or_crash", match: "crash", points: 0.3 }] },
+      duplicates: { candidates: [{ repo: "frappe/erpnext", number: 42209, url: "https://github.com/frappe/erpnext/issues/42209", similarity: 0.3 }] },
+    },
+    explanation_summary: "Model's top class is Bug.",
+    ...over,
+  },
+  approval: { proposal_id: 7, state: "PENDING" as const, action_count: 2, approved_count: 0, expires_at: "2026-12-18T11:00:00Z", ...{} },
+});
+
+export const activityResponse: ActivityResponse = {
+  total: 2,
+  limit: 100,
+  offset: 0,
+  event_types: { "github.executed": 1, "proposal.created": 1 },
+  items: [
+    { id: 9, at: "2026-12-18T10:06:00Z", event_type: "github.executed", actor: "maintainer", actor_type: "maintainer", repository: "frappe/erpnext", issue_number: 42, proposal_id: 7, delivery_id: null, summary: "Approved add_label on frappe/erpnext#42: executed (bug)", detail: { payload: { label: "bug" } } },
+    { id: 8, at: "2026-12-18T10:00:00Z", event_type: "proposal.created", actor: "system", actor_type: "system", repository: "frappe/erpnext", issue_number: 42, proposal_id: 7, delivery_id: "d-1", summary: "Proposed 2 actions for frappe/erpnext#42", detail: {} },
+  ],
+};

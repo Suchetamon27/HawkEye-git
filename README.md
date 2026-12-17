@@ -1,38 +1,85 @@
 # HawkEye-git
 
-HawkEye-git is an open-source foundation for explainable GitHub issue
-auto-triage, built for the DOOMSNIGHT 2026 ML Sprint. The primary demo
-repository is [`frappe/erpnext`](https://github.com/frappe/erpnext). It has a
-versioned triage model with human-review abstention, rules-based urgency,
-missing-information checks, an experimental duplicate search, read-only GitHub
-issue fetching, and a maintainer workspace. See
-[docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md) and
-[docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md).
+HawkEye-git is an explainable GitHub issue auto-triage platform built for the
+DOOMSNIGHT 2026 ML Sprint. The primary demo repository is
+[`frappe/erpnext`](https://github.com/frappe/erpnext). A GitHub issue arrives by
+webhook, the versioned triage model classifies it (with human-review abstention),
+the intelligence layer adds a weighted priority recommendation and missing-information
+checks, duplicate candidates are retrieved for the maintainer, and a **proposal** of
+concrete GitHub actions is stored. **Nothing is written to GitHub until a maintainer
+approves a specific action** — then an audited executor applies only that.
+
+See [docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md),
+[docs/PHASE3_REPORT.md](docs/PHASE3_REPORT.md) and, for the approval-gated
+automation, [docs/APPROVED_AUTOMATION_DESIGN.md](docs/APPROVED_AUTOMATION_DESIGN.md),
+[docs/API_CONTRACT.md](docs/API_CONTRACT.md),
+[docs/SECURITY_MODEL.md](docs/SECURITY_MODEL.md),
+[docs/GITHUB_APP_SETUP.md](docs/GITHUB_APP_SETUP.md).
 
 ## Architecture
 
 ```text
-apps/web/             React, TypeScript, Vite, Tailwind CSS, Vitest
-services/api/         FastAPI health endpoint and Pytest smoke test
-ml/data/              Dataset preparation package placeholder
-ml/training/          Model training package placeholder
-ml/evaluation/        Model evaluation package placeholder
-data/sample/           Curated small sample data (when added)
-artifacts/             Versioned joblib models (when added)
-tests/                 Test layout documentation
-docs/PROJECT_BRIEF.md  Scope, evaluation rules, and phased plan
+apps/web/                    React + TypeScript + Vite + Tailwind, Vitest (46 tests)
+services/api/                FastAPI service
+  src/main.py                pre-existing routes: /health /model /model/metrics /triage /github/* /demo/issues
+  src/triage/                frozen calibrated LinearSVC pipeline, abstention policy, duplicates, priority, clarification
+  src/automation/            webhook, processor, proposals, approvals, executor, github_app, auth, llm, audit, dashboard, api
+  src/persistence/           SQLAlchemy models + database setup (SQLite default, PostgreSQL via DATABASE_URL)
+  migrations/                Alembic (0001_initial)   ·   tests/ (196 tests)
+ml/                          dataset audit, training and evaluation scripts (37 tests)
+data/sample/                 committed 30-issue erpnext snapshot used by the demo endpoints
+artifacts/                   frozen v1 model + duplicate index (hash-checked on load)
+docs/                        phase reports, MODEL_CARD, APPROVED_AUTOMATION_DESIGN, SECURITY_MODEL,
+                             API_CONTRACT, GITHUB_APP_SETUP, DEPLOYMENT
 ```
 
-See [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md) for the architecture and
-planned phases.
+## Architecture diagram
+
+![Architecture](docs/architecture.svg)
+
+(Inline in-app previews may not render the SVG; open [docs/architecture.svg](docs/architecture.svg) directly.)
+
+## How a request flows
+
+```text
+GitHub issue event ──▶ POST /webhooks/github        (HMAC-SHA256 verified, deduped on delivery id)
+                            │
+                            ▼
+                     existing ML pipeline  ──▶ calibrated LinearSVC (threshold 0.60, abstains)
+                            │                  priority = 0.35S + 0.30I + 0.20U + 0.15B (rules, not ML-trained)
+                            │                  category-specific completeness + clarification questions
+                            ▼
+                     action_proposals(PENDING) + proposed_actions   ← only add_label / post_comment
+                            │
+                            ▼
+                     maintainer reviews in the web app, ticks individual actions, approves (CSRF + allowlist)
+                            │
+                            ▼
+                     POST /approvals/{id}/execute → preflight → GitHub App write client → action_executions
+                            │                     (re-fetches the issue, refuses stale approvals,
+                            │                      re-checks the allowlist and the repository's real labels, idempotent)
+                            ▼
+                     audit_events: every webhook, triage, decision, execute attempt and GitHub response
+```
+
+Prohibited by the server-side allowlist and by the App's own permissions: closing,
+reopening, assigning, marking duplicate, locking, merging, deleting comments. An LLM,
+if enabled, may only write summary prose; it never classifies and never authorises a
+write. The priority score is a documented weighted heuristic — it is not claimed to be
+a trained model, and duplicate retrieval quality is not claimed at all (see
+[docs/PHASE2_REPORT.md](docs/PHASE2_REPORT.md)).
 
 ## Zero-cost stack
 
 | Layer | Technology | Target hosting |
 | --- | --- | --- |
 | Frontend | React, TypeScript, Vite, Tailwind CSS, lucide-react | Vercel Hobby |
-| API | Python 3.11+, FastAPI, scikit-learn (planned) | Render Free (512 MB RAM) |
-| Modeling (planned) | TF-IDF, Logistic Regression/calibrated LinearSVC, cosine similarity | CPU only |
+| API | Python 3.11+, FastAPI, scikit-learn, SQLAlchemy, Alembic | Render Free (512 MB RAM) |
+| Storage | SQLite by default (local/tests), PostgreSQL opt-in via `DATABASE_URL` | Render Postgres (optional, not provisioned) |
+| Modeling | TF-IDF + calibrated LinearSVC, TF-IDF cosine duplicate index | CPU only |
+
+The model and duplicate index are frozen v1 artifacts (hashes in
+[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)) and are never regenerated by the API.
 
 ## Run locally
 
@@ -49,14 +96,25 @@ pip install -r requirements-dev.txt  # runtime-only: requirements.txt
 uvicorn src.main:app --reload --port 8000
 ```
 
-The health endpoint is available at <http://localhost:8000/health>.
+The health endpoint is available at <http://localhost:8000/health>. The database is a
+SQLite file (`services/api/.data/hawkeye.db`) unless `DATABASE_URL` is set; apply the
+schema with `alembic upgrade head` (from `services/api`) before the first webhook.
 
-Optional environment variables:
+To use the maintainer workspace locally:
 
-| Variable | Purpose |
-| --- | --- |
-| `GITHUB_TOKEN` | Read-only fine-grained PAT for higher GitHub rate limits. Server-side only; without it, anonymous limits apply. |
-| `CORS_ORIGINS` | Comma-separated allowed frontend origins. Defaults to local Vite ports 5173, 5174 and 4173. |
+```bash
+export AUTH_DEV_LOGIN=1
+export ALLOWED_MAINTAINERS=your-github-login
+export SESSION_SECRET=$(python -c "import secrets;print(secrets.token_urlsafe(48))")
+uvicorn src.main:app --reload --port 8000
+```
+
+Configuration lives in environment variables — see [`.env.example`](.env.example) for
+the complete annotated list (`DATABASE_URL`, `GITHUB_APP_ID`,
+`GITHUB_PRIVATE_KEY_PATH`, `GITHUB_WEBHOOK_SECRET`, `GITHUB_CLIENT_ID`,
+`GITHUB_CLIENT_SECRET`, `SESSION_SECRET`, `ALLOWED_MAINTAINERS`, `LLM_API_KEY`,
+`LLM_BASE_URL`, `LLM_MODEL`, `FRONTEND_ORIGIN`, plus the optional tuning values).
+No secret ever has a `VITE_` prefix.
 
 ### Web
 
@@ -73,21 +131,44 @@ API URL, set `VITE_API_BASE_URL` before starting Vite, for example:
 VITE_API_BASE_URL=http://localhost:8000 npm run dev
 ```
 
+## What the web app shows
+
+| Page | What it is for |
+| --- | --- |
+| **Overview** | Counts computed live from the database: issues analysed, pending approvals, successful GitHub actions, priority mix, proposal states, recent activity. |
+| **Issue Analyzer** | Paste a title/body or a GitHub issue URL. Shows the model's category with confidence and abstention reasons, priority with its component evidence, urgency separately, completeness and clarification questions, duplicate candidates, and the advisory actions. Nothing here writes to GitHub. |
+| **Triage Queue** | Every issue received by webhook, with server-side search and category / priority / needs-review / duplicate / approval-state filters, and a detail panel that keeps ML prediction, priority, evidence, duplicates and the proposal visibly separate. |
+| **Snapshot & Live Queue** | The original Phase 3 view: score the committed 30-issue snapshot or fetch and score live issues from a public repository. |
+| **Approvals** | Per-action review: tick exactly the actions you approve (or edit a comment, or remove an action), approve, reject, revoke, then execute. Shows the execution result and records your correction as feedback. Rejected proposals can never be executed. |
+| **Activity** | The audit trail (newest first, filterable, with payload detail) and webhook deliveries with signature-verification status. |
+| **Model Evidence** | The research evidence from `/model/metrics`: test macro-F1 0.6127, coverage 0.823 at selective accuracy 0.879, the Question/Support failure (F1 0.0, 0/141 recall), the Frappe Documentation transfer recall (0.14 [0.07, 0.25]), and `metrics: null` for duplicates. Test performance is shown separately from selective accuracy; no number is hard-coded. |
+
+The maintainer pages need a session (GitHub OAuth in production, `AUTH_DEV_LOGIN=1`
+locally) and the server enforces that on every request. The Analyzer, Snapshot queue
+and Model Evidence stay open.
+
 ## Deploy
 
 The API deploys to Render Free from `render.yaml` and the web app to Vercel Hobby
-from `apps/web` (`vercel.json`). See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
-for environment variables and committed artifact hashes.
+from `apps/web` (`vercel.json`). See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for
+environment variables, the database choice and committed artifact hashes, and
+[docs/GITHUB_APP_SETUP.md](docs/GITHUB_APP_SETUP.md) for creating the App and the
+webhook.
 
 ## Tests and build
 
-Run these commands from the corresponding app directory:
-
 ```bash
 # services/api
-python -m pytest -q
+python -m pytest -q            # 196 tests
 
 # apps/web
-npm test
-npm run build
+npm test                       # 46 tests
+npm run build                  # tsc --noEmit && vite build
+
+# ml/
+python -m pytest ml/data/tests -q   # 37 tests
 ```
+
+Backend tests mock the GitHub API entirely; no test needs real credentials or writes
+to GitHub. See [docs/SECURITY_MODEL.md](docs/SECURITY_MODEL.md#test-map) for which
+suite covers which control.
