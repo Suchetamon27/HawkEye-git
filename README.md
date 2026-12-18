@@ -173,5 +173,5 @@ Backend tests mock the GitHub API entirely; no test needs real credentials or wr
 to GitHub. See [docs/SECURITY_MODEL.md](docs/SECURITY_MODEL.md#test-map) for which
 suite covers which control.
 
- ```
+
 Made by Team - Code blenders for Doomsnight hackathon 2026.
