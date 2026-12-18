@@ -47,13 +47,31 @@ async function errorDetail(res: Response): Promise<string> {
   return `HTTP ${res.status}`;
 }
 
+/** Session token kept in memory only (third-party cookies are blocked by some browsers). */
+let sessionToken: string | null = null;
+
+export function setSessionToken(token: string | null): void {
+  sessionToken = token;
+}
+
+export function getSessionToken(): string | null {
+  return sessionToken;
+}
+
+function withSession(init: RequestInit = {}): RequestInit {
+  if (!sessionToken) return init;
+  const headers = new Headers(init.headers);
+  if (!headers.has("Authorization")) headers.set("Authorization", `Bearer ${sessionToken}`);
+  return { ...init, headers };
+}
+
 export async function apiFetch<T>(path: string, init: RequestInit = {}, timeoutMs = REQUEST_TIMEOUT_MS): Promise<T> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     let res: Response;
     try {
-      res = await fetch(`${API_BASE}${path}`, { ...init, credentials: "include", signal: controller.signal });
+      res = await fetch(`${API_BASE}${path}`, { ...withSession(init), credentials: "include", signal: controller.signal });
     } catch {
       if (controller.signal.aborted) throw new ApiError("timeout", `The API did not respond within ${timeoutMs / 1000} seconds.`);
       throw new ApiError("offline", "Cannot reach the HawkEye API. It may be offline or still starting.");
@@ -85,17 +103,6 @@ export const fetchDemoIssues = (limit = 30) =>
 export const fetchMetrics = () => apiFetch<ModelMetrics>("/model/metrics");
 
 // ---- automation / approvals -------------------------------------------------------
-
-/** Session token kept in memory only (third-party cookies are blocked by some browsers). */
-let sessionToken: string | null = null;
-
-export function setSessionToken(token: string | null): void {
-  sessionToken = token;
-}
-
-export function getSessionToken(): string | null {
-  return sessionToken;
-}
 
 function authHeaders(csrf: string | null): Record<string, string> {
   const headers: Record<string, string> = { "Content-Type": "application/json" };

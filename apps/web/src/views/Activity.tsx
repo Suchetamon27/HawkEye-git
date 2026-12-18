@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { getActivity, getWebhookDeliveries } from "../api";
 import { RequestStatus } from "../components/RequestStatus";
-import { Card, Pill } from "../components/ui";
+import { Card, EmptyState, PageHeader, Pill } from "../components/ui";
+import { useMinWidth } from "../hooks/useMinWidth";
 import { eventLabel } from "../labels";
 import type { ActivityResponse, WebhookDeliveriesResponse } from "../types";
 import { useSingleFlight } from "../useSingleFlight";
@@ -17,6 +18,7 @@ export function Activity() {
   const [eventType, setEventType] = useState<string>("");
   const events = useSingleFlight<ActivityResponse>();
   const deliveries = useSingleFlight<WebhookDeliveriesResponse>();
+  const desktop = useMinWidth(768);
   const runEvents = events.run;
   const runDeliveries = deliveries.run;
 
@@ -29,12 +31,11 @@ export function Activity() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 className="text-lg font-semibold">Activity</h2>
-          <p className="text-sm text-muted">Every webhook, triage run, proposal, maintainer decision and GitHub execution is recorded.</p>
-        </div>
-        <div role="tablist" className="inline-flex rounded-lg border border-line bg-panel p-1">
+      <PageHeader
+        title="Activity"
+        description="Every webhook, triage run, proposal, maintainer decision and GitHub execution is recorded."
+        actions={
+        <div role="tablist" className="glass-panel inline-flex rounded-xl p-1">
           {TABS.map((t) => (
             <button
               key={t.id}
@@ -42,13 +43,14 @@ export function Activity() {
               role="tab"
               aria-selected={tab === t.id}
               onClick={() => setTab(t.id)}
-              className={`rounded-md px-3 py-1.5 text-xs ${tab === t.id ? "bg-raised text-ink" : "text-muted hover:text-ink"}`}
+              className={`rounded-lg px-3 py-1.5 text-xs ${tab === t.id ? "bg-raised text-ink" : "text-muted hover:text-ink"}`}
             >
               {t.label}
             </button>
           ))}
         </div>
-      </div>
+        }
+      />
 
       {tab === "events" ? (
         <>
@@ -56,7 +58,7 @@ export function Activity() {
             <label htmlFor="event-filter" className="text-xs text-muted">
               Event type
             </label>
-            <select id="event-filter" value={eventType} onChange={(e) => setEventType(e.target.value)} className="rounded-md border border-line bg-canvas px-2 py-1.5 text-xs">
+            <select id="event-filter" value={eventType} onChange={(e) => setEventType(e.target.value)} className="rounded-xl border border-line bg-canvas/70 px-2 py-1.5 text-xs">
               <option value="">All events</option>
               {Object.entries(events.data?.event_types ?? {})
                 .sort((a, b) => b[1] - a[1])
@@ -66,18 +68,18 @@ export function Activity() {
                   </option>
                 ))}
             </select>
-            <button type="button" onClick={() => void runEvents(() => getActivity(100, eventType || undefined))} className="rounded-md border border-line bg-panel px-3 py-1.5 text-xs text-muted hover:text-accent">
+            <button type="button" onClick={() => void runEvents(() => getActivity(100, eventType || undefined))} className="rounded-xl border border-line bg-panel/70 px-3 py-1.5 text-xs text-muted hover:text-accent">
               Refresh
             </button>
           </div>
           <RequestStatus loading={events.loading} slow={events.slow} error={events.error} onRetry={() => void runEvents(() => getActivity(100, eventType || undefined))} label="Loading activity" />
           {events.data && events.data.items.length === 0 && (
-            <div className="rounded-lg border border-dashed border-line p-8 text-center text-sm text-muted">No events recorded yet.</div>
+            <EmptyState>No events recorded yet.</EmptyState>
           )}
           {events.data && events.data.items.length > 0 && (
             <ol className="space-y-2" data-testid="activity-list">
               {events.data.items.map((e) => (
-                <li key={e.id} className="rounded-lg border border-line bg-panel p-3">
+                <li key={e.id} className="glass-panel rounded-2xl p-3">
                   <div className="flex flex-wrap items-start gap-3">
                     <EventIcon type={e.event_type} />
                     <div className="min-w-0 flex-1">
@@ -121,7 +123,7 @@ export function Activity() {
             <Card title="Webhook deliveries">
               {deliveries.data.items.length === 0 ? (
                 <p className="text-sm text-muted">No webhook deliveries recorded.</p>
-              ) : (
+              ) : desktop ? (
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[46rem] text-left text-xs" aria-label="Webhook deliveries">
                     <thead className="text-muted">
@@ -151,6 +153,24 @@ export function Activity() {
                     </tbody>
                   </table>
                 </div>
+              ) : (
+                <ul className="space-y-2" aria-label="Webhook deliveries">
+                  {deliveries.data.items.map((d) => (
+                    <li key={d.id} className="glass-raised rounded-xl p-3 text-xs">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono">{d.delivery_id}</span>
+                        {d.signature_verified ? <Pill tone="accent">verified</Pill> : <Pill tone="red">failed</Pill>}
+                      </div>
+                      <p className="mt-1 font-mono text-muted">
+                        {d.event}
+                        {d.action ? `.${d.action}` : ""} · {d.repository ? `${d.repository}#${d.issue_number}` : "—"}
+                      </p>
+                      <p className="mt-1 text-muted">
+                        {d.status} · {d.received_at?.replace("T", " ").slice(0, 19)}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
               )}
             </Card>
           )}

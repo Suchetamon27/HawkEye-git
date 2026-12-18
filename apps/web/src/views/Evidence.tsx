@@ -2,7 +2,7 @@ import { FlaskConical, ShieldAlert, Split, TriangleAlert } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
 import { fetchMetrics } from "../api";
 import { RequestStatus } from "../components/RequestStatus";
-import { Card, Pill, fmt, pct } from "../components/ui";
+import { Card, PageHeader, Pill, StatCard, fmt, pct, tableCls, thCls, tdCls } from "../components/ui";
 import type { ModelMetrics } from "../types";
 import { useSingleFlight } from "../useSingleFlight";
 
@@ -17,10 +17,7 @@ export function Evidence() {
   const m = req.data;
   return (
     <div className="space-y-4">
-      <div>
-        <h2 className="text-lg font-semibold">Model Evidence</h2>
-        <p className="text-sm text-muted">Read-only. Every number is loaded from the committed evaluation files via /model/metrics.</p>
-      </div>
+      <PageHeader title="Model Evidence" description="Read-only. Every number is loaded from the committed evaluation files via /model/metrics." />
       <RequestStatus loading={req.loading} slow={req.slow} error={req.error} onRetry={() => void run(fetchMetrics)} label="Loading evaluation evidence" />
       {m && <EvidenceBody m={m} />}
     </div>
@@ -29,8 +26,8 @@ export function Evidence() {
 
 function Callout({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
   return (
-    <div className="rounded-lg border border-amber-400/30 bg-panel p-4">
-      <p className="flex items-center gap-2 text-sm font-semibold text-amber-200">
+    <div className="glass-panel rounded-2xl border-warn/30 p-4">
+      <p className="flex items-center gap-2 text-sm font-semibold text-warn">
         {icon} {title}
       </p>
       <div className="mt-2 space-y-1 text-sm text-muted">{children}</div>
@@ -47,10 +44,10 @@ function EvidenceBody({ m }: { m: ModelMetrics }) {
     <div className="space-y-4">
       <Card title="Selected model" badge={<span className="font-mono text-[11px] text-muted">{m.model.version}</span>}>
         <div className="grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-4">
-          <Stat label="Test Macro-F1" value={svc ? fmt(svc.macro_f1, 4) : "—"} sub={svc ? `95% CI ${ci(svc.macro_f1_95ci)}` : undefined} />
-          <Stat label="Test accuracy" value={svc ? fmt(svc.accuracy, 4) : "—"} sub={svc ? `n = ${svc.n}` : undefined} />
-          <Stat label="Review threshold" value={fmt(m.abstention.val.threshold, 2)} sub="chosen on validation" />
-          <Stat label="Splits (train / val / test)" value={`${m.split_sizes.train} / ${m.split_sizes.val} / ${m.split_sizes.test}`} />
+          <StatCard label="Test Macro-F1" value={svc ? fmt(svc.macro_f1, 4) : "—"} sub={svc ? `95% CI ${ci(svc.macro_f1_95ci)}` : undefined} />
+          <StatCard label="Test accuracy" value={svc ? fmt(svc.accuracy, 4) : "—"} sub={svc ? `n = ${svc.n}` : undefined} />
+          <StatCard label="Review threshold" value={fmt(m.abstention.val.threshold, 2)} sub="chosen on validation" />
+          <StatCard label="Splits (train / val / test)" value={`${m.split_sizes.train} / ${m.split_sizes.val} / ${m.split_sizes.test}`} />
         </div>
         <p className="mt-3 text-xs text-muted">{m.model.type}</p>
         <p className="mt-1 text-xs text-muted">Inputs: {m.model.inputs}</p>
@@ -58,30 +55,30 @@ function EvidenceBody({ m }: { m: ModelMetrics }) {
 
       <Card title="Model comparison (held-out test split)">
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[40rem] text-sm">
-            <thead className="text-left text-xs text-muted">
+          <table className={tableCls}>
+            <thead>
               <tr className="border-b border-line">
-                <th className="py-2 pr-3 font-normal">Model</th>
-                <th className="py-2 pr-3 font-normal">Macro-F1 [95% CI]</th>
-                <th className="py-2 pr-3 font-normal">Accuracy</th>
-                <th className="py-2 pr-3 font-normal">ECE</th>
-                <th className="py-2 pr-3 font-normal">Brier</th>
-                <th className="py-2 font-normal">Log loss</th>
+                <th className={thCls}>Model</th>
+                <th className={thCls}>Macro-F1 [95% CI]</th>
+                <th className={thCls}>Accuracy</th>
+                <th className={thCls}>ECE</th>
+                <th className={thCls}>Brier</th>
+                <th className={thCls}>Log loss</th>
               </tr>
             </thead>
             <tbody className="font-mono text-xs">
               {m.comparison.map((c) => (
                 <tr key={c.id} className={`border-b border-line/60 ${c.id === m.selected_model ? "text-accent" : ""}`}>
-                  <td className="py-2 pr-3 font-sans text-sm">
+                  <td className={`${tdCls} font-sans text-sm`}>
                     {c.name} {c.id === m.selected_model && <Pill tone="accent">deployed</Pill>}
                   </td>
-                  <td className="py-2 pr-3">
+                  <td className={tdCls}>
                     {fmt(c.macro_f1, 4)} <span className="text-muted">{ci(c.macro_f1_95ci)}</span>
                   </td>
-                  <td className="py-2 pr-3">{fmt(c.accuracy, 4)}</td>
-                  <td className="py-2 pr-3">{c.calibration ? fmt(c.calibration.ece_top1, 4) : "—"}</td>
-                  <td className="py-2 pr-3">{c.calibration ? fmt(c.calibration.brier_multiclass, 4) : "—"}</td>
-                  <td className="py-2">{c.calibration ? fmt(c.calibration.log_loss, 4) : "—"}</td>
+                  <td className={tdCls}>{fmt(c.accuracy, 4)}</td>
+                  <td className={tdCls}>{c.calibration ? fmt(c.calibration.ece_top1, 4) : "—"}</td>
+                  <td className={tdCls}>{c.calibration ? fmt(c.calibration.brier_multiclass, 4) : "—"}</td>
+                  <td className={tdCls}>{c.calibration ? fmt(c.calibration.log_loss, 4) : "—"}</td>
                 </tr>
               ))}
             </tbody>
@@ -107,7 +104,7 @@ function EvidenceBody({ m }: { m: ModelMetrics }) {
                   <td className="py-2 font-sans text-sm">{cls}</td>
                   <td className="py-2 text-right">{fmt(v.precision, 4)}</td>
                   <td className="py-2 text-right">{fmt(v.recall, 4)}</td>
-                  <td className={`py-2 text-right ${v.f1 === 0 ? "text-red-300" : ""}`}>{fmt(v.f1, 4)}</td>
+                  <td className={`py-2 text-right ${v.f1 === 0 ? "text-danger" : ""}`}>{fmt(v.f1, 4)}</td>
                   <td className="py-2 text-right text-muted">{v.support}</td>
                 </tr>
               ))}
@@ -139,7 +136,7 @@ function EvidenceBody({ m }: { m: ModelMetrics }) {
                           key={j}
                           title={`${pct(v / total)} of true ${cm.labels[i]}`}
                           className={`h-12 rounded text-center font-mono ${i === j ? "outline outline-1 outline-accent/40" : ""}`}
-                          style={{ backgroundColor: `rgba(190, 242, 100, ${(0.06 + 0.7 * (v / total)).toFixed(3)})`, color: v / total > 0.5 ? "#0b0c0e" : undefined }}
+                          style={{ backgroundColor: `rgba(183, 243, 107, ${(0.06 + 0.7 * (v / total)).toFixed(3)})`, color: v / total > 0.5 ? "#090e18" : undefined }}
                         >
                           {v}
                         </td>
@@ -158,7 +155,7 @@ function EvidenceBody({ m }: { m: ModelMetrics }) {
         <p className="text-sm text-muted">{m.abstention.rule}</p>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           {(["val", "test"] as const).map((s) => (
-            <div key={s} className="rounded border border-line bg-raised p-3 text-sm">
+            <div key={s} className="glass-raised rounded-xl p-3 text-sm">
               <p className="text-xs uppercase tracking-wider text-muted">{s === "val" ? "Validation" : "Test"}</p>
               <p className="mt-1 font-mono text-xs">
                 coverage {fmt(m.abstention[s].coverage, 4)} · selective accuracy {fmt(m.abstention[s].selective_accuracy, 4)} · selective macro-F1 {fmt(m.abstention[s].selective_macro_f1, 4)}
@@ -198,7 +195,7 @@ function EvidenceBody({ m }: { m: ModelMetrics }) {
       <Card title="Test accuracy per repository">
         <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {Object.entries(m.per_repo).map(([repo, r]) => (
-            <li key={repo} className="rounded border border-line bg-raised p-3">
+            <li key={repo} className="glass-raised rounded-xl p-3">
               <p className="font-mono text-xs">{repo}</p>
               <p className="mt-1 font-mono text-lg">{fmt(r.accuracy, 4)}</p>
               <p className="text-xs text-muted">
@@ -231,12 +228,3 @@ function EvidenceBody({ m }: { m: ModelMetrics }) {
   );
 }
 
-function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
-  return (
-    <div>
-      <p className="text-xs text-muted">{label}</p>
-      <p className="font-mono text-xl">{value}</p>
-      {sub && <p className="font-mono text-[11px] text-muted">{sub}</p>}
-    </div>
-  );
-}
