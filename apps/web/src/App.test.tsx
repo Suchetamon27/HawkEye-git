@@ -7,6 +7,7 @@ describe("App", () => {
   afterEach(() => {
     cleanup();
     vi.unstubAllGlobals();
+    localStorage.removeItem("hawkeye.sidebar.collapsed");
   });
 
   it("shows the project name and reports a healthy API", async () => {
@@ -30,6 +31,30 @@ describe("App", () => {
       "http://localhost:8000/health",
       expect.objectContaining({ signal: expect.any(AbortSignal) }),
     );
+  });
+
+  it("collapses the desktop sidebar and persists the preference", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({ status: "ok" }) }));
+    localStorage.removeItem("hawkeye.sidebar.collapsed");
+    render(<App />);
+    const sidebar = screen.getByTestId("desktop-sidebar");
+    expect(sidebar.getAttribute("data-collapsed")).toBe("false");
+    fireEvent.click(screen.getByRole("button", { name: "Collapse sidebar" }));
+    expect(sidebar.getAttribute("data-collapsed")).toBe("true");
+    expect(localStorage.getItem("hawkeye.sidebar.collapsed")).toBe("1");
+    expect(screen.getByRole("button", { name: "Model Evidence" })).toBeTruthy();
+  });
+
+  it("opens the mobile drawer and closes it with Escape or the backdrop", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, json: async () => ({ status: "ok" }) }));
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "Open navigation" }));
+    expect(screen.getByRole("dialog", { name: "Navigation" })).toBeTruthy();
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("dialog", { name: "Navigation" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Open navigation" }));
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss navigation" }));
+    expect(screen.queryByRole("dialog", { name: "Navigation" })).toBeNull();
   });
 
   it("offers a retry when the API is down and switches views", async () => {
