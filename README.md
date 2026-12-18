@@ -172,3 +172,6 @@ python -m pytest ml/data/tests -q   # 37 tests
 Backend tests mock the GitHub API entirely; no test needs real credentials or writes
 to GitHub. See [docs/SECURITY_MODEL.md](docs/SECURITY_MODEL.md#test-map) for which
 suite covers which control.
+
+ ```
+Made by Team - Code blenders for Doomsnight hackathon 2026.
