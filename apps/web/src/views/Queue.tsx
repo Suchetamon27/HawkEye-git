@@ -2,7 +2,8 @@ import { ExternalLink, RefreshCw, Search } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { getQueue } from "../api";
 import { RequestStatus } from "../components/RequestStatus";
-import { Card, Pill, URGENCY_TONE, fmt } from "../components/ui";
+import { Card, EmptyState, PageHeader, Pill, URGENCY_TONE, fmt, tableCls, tableWrapCls, tdCls, thCls } from "../components/ui";
+import { useMinWidth } from "../hooks/useMinWidth";
 import { fieldLabel, reasonLabel, stateTone } from "../labels";
 import type { QueueItemView, QueueResponse } from "../types";
 import { useSingleFlight } from "../useSingleFlight";
@@ -23,6 +24,7 @@ export function Queue({ onOpenProposal }: { onOpenProposal?: (proposalId: number
   const [duplicatesOnly, setDuplicatesOnly] = useState(false);
   const [approval, setApproval] = useState("all");
   const [selected, setSelected] = useState<number | null>(null);
+  const desktop = useMinWidth(768);
 
   const load = useCallback(
     (overrides?: Partial<{ search: string; category: string; priority: string; review: boolean; duplicates: boolean; approval: string }>) => {
@@ -57,7 +59,7 @@ export function Queue({ onOpenProposal }: { onOpenProposal?: (proposalId: number
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`rounded-full border px-3 py-1 text-xs ${active ? "border-accent/60 bg-accent/10 text-accent" : "border-line bg-panel text-muted hover:text-ink"}`}
+      className={`rounded-full border px-3 py-1 text-xs ${active ? "border-accent/60 bg-accent/10 text-accent" : "border-line bg-panel/70 text-muted hover:text-ink"}`}
     >
       {label}
     </button>
@@ -65,17 +67,15 @@ export function Queue({ onOpenProposal }: { onOpenProposal?: (proposalId: number
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 className="text-lg font-semibold">Triage Queue</h2>
-          <p className="text-sm text-muted">
-            Issues received through the GitHub webhook, scored by the calibrated model and stored with their approval state.
-          </p>
-        </div>
-        <button type="button" onClick={() => load()} className="inline-flex items-center gap-1.5 rounded-md border border-line bg-panel px-3 py-1.5 text-xs text-muted hover:border-accent/60 hover:text-ink">
-          <RefreshCw className="h-3.5 w-3.5" aria-hidden /> Refresh
-        </button>
-      </div>
+      <PageHeader
+        title="Triage Queue"
+        description="Issues received through the GitHub webhook, scored by the calibrated model and stored with their approval state."
+        actions={
+          <button type="button" onClick={() => load()} className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-panel/70 px-3 py-1.5 text-xs text-muted hover:border-accent/60 hover:text-ink">
+            <RefreshCw className="h-3.5 w-3.5" aria-hidden /> Refresh
+          </button>
+        }
+      />
 
       <form
         className="flex flex-wrap items-end gap-2"
@@ -88,7 +88,7 @@ export function Queue({ onOpenProposal }: { onOpenProposal?: (proposalId: number
           <label htmlFor="queue-search" className="mb-1 block text-xs text-muted">
             Search issues
           </label>
-          <div className="flex items-center gap-2 rounded-md border border-line bg-canvas px-2">
+          <div className="flex items-center gap-2 rounded-xl border border-line bg-canvas/70 px-2">
             <Search className="h-3.5 w-3.5 text-muted" aria-hidden />
             <input
               id="queue-search"
@@ -99,7 +99,7 @@ export function Queue({ onOpenProposal }: { onOpenProposal?: (proposalId: number
             />
           </div>
         </div>
-        <button type="submit" className="rounded-md bg-accent px-3 py-2 text-sm font-medium text-canvas hover:bg-accent-strong">
+        <button type="submit" className="rounded-xl bg-accent px-3 py-2 text-sm font-medium text-canvas hover:bg-accent-strong">
           Search
         </button>
       </form>
@@ -121,11 +121,11 @@ export function Queue({ onOpenProposal }: { onOpenProposal?: (proposalId: number
       <RequestStatus loading={queue.loading} slow={queue.slow} error={queue.error} onRetry={() => load()} label="Loading the triage queue" />
 
       {queue.data && items.length === 0 && (
-        <div className="rounded-lg border border-dashed border-line p-8 text-center text-sm text-muted">
+        <EmptyState>
           {queue.data.total === 0 && !search && category === "all" && priority === "all" && !reviewOnly && !duplicatesOnly && approval === "all"
             ? "No issues have arrived through the webhook yet."
             : "No issues match these filters."}
-        </div>
+        </EmptyState>
       )}
 
       {items.length > 0 && (
@@ -135,40 +135,79 @@ export function Queue({ onOpenProposal }: { onOpenProposal?: (proposalId: number
       )}
 
       {items.length > 0 && (
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
-          <ul className="space-y-2" aria-label="Issues">
-            {items.map((item) => (
-              <li key={`${item.issue.repository}#${item.issue.number}`}>
-                <button
-                  type="button"
-                  onClick={() => setSelected(item.issue.id)}
-                  aria-current={selected === item.issue.id ? "true" : undefined}
-                  className={`w-full rounded-lg border p-3 text-left ${selected === item.issue.id ? "border-accent/60 bg-raised" : "border-line bg-panel hover:border-muted/50"}`}
-                >
-                  <div className="flex items-center justify-between gap-2 text-xs text-muted">
-                    <span className="font-mono">
-                      {item.issue.repository}#{item.issue.number}
-                    </span>
-                    {item.approval.state && <Pill tone={stateTone(item.approval.state)}>{item.approval.state.replace(/_/g, " ")}</Pill>}
-                  </div>
-                  <p className="mt-1 line-clamp-2 text-sm">{item.issue.title}</p>
-                  <div className="mt-2 flex flex-wrap gap-1.5">
-                    {item.triage.category ? <Pill tone="accent">{item.triage.category}</Pill> : <Pill tone="amber">Review · {item.triage.candidate_category}?</Pill>}
-                    {item.triage.priority_level && <Pill tone={URGENCY_TONE[item.triage.priority_level] ?? "neutral"}>{item.triage.priority_level} priority</Pill>}
-                    {!item.triage.complete && <Pill tone="red">missing info</Pill>}
-                    {item.triage.duplicate_count > 0 && <Pill title="TF-IDF cosine candidates, unverified">dup hint</Pill>}
-                    {item.triage.warnings.includes("documentation_domain_shift") && <Pill tone="amber">domain shift</Pill>}
-                  </div>
-                </button>
-              </li>
-            ))}
-          </ul>
+        <div className="grid gap-4 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+          {desktop ? (
+            <div className={tableWrapCls}>
+              <table className={tableCls} aria-label="Issues">
+                <thead>
+                  <tr className="border-b border-line/70">
+                    <th className={thCls}>Issue</th>
+                    <th className={thCls}>Title</th>
+                    <th className={thCls}>Category</th>
+                    <th className={thCls}>Priority</th>
+                    <th className={thCls}>Approval</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {items.map((item) => (
+                    <tr key={`${item.issue.repository}#${item.issue.number}`} className={`border-b border-line/50 ${selected === item.issue.id ? "bg-raised/70" : "hover:bg-raised/40"}`}>
+                      <td className={tdCls} colSpan={5}>
+                        <button
+                          type="button"
+                          onClick={() => setSelected(item.issue.id)}
+                          aria-current={selected === item.issue.id ? "true" : undefined}
+                          className="grid w-full grid-cols-[9rem_minmax(0,1.4fr)_9rem_7rem_7rem] items-start gap-3 text-left"
+                        >
+                          <span className="font-mono text-xs text-muted">
+                            {item.issue.repository}#{item.issue.number}
+                          </span>
+                          <span className="line-clamp-2 text-sm">{item.issue.title}</span>
+                          <span>{item.triage.category ? <Pill tone="accent">{item.triage.category}</Pill> : <Pill tone="amber">Review · {item.triage.candidate_category}?</Pill>}</span>
+                          <span>{item.triage.priority_level ? <Pill tone={URGENCY_TONE[item.triage.priority_level] ?? "neutral"}>{item.triage.priority_level} priority</Pill> : "—"}</span>
+                          <span className="flex flex-wrap gap-1">
+                            {item.approval.state && <Pill tone={stateTone(item.approval.state)}>{item.approval.state.replace(/_/g, " ")}</Pill>}
+                            {!item.triage.complete && <Pill tone="red">missing info</Pill>}
+                            {item.triage.duplicate_count > 0 && <Pill title="TF-IDF cosine candidates, unverified">dup hint</Pill>}
+                            {item.triage.warnings.includes("documentation_domain_shift") && <Pill tone="amber">domain shift</Pill>}
+                          </span>
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <ul className="space-y-2" aria-label="Issues">
+              {items.map((item) => (
+                <li key={`${item.issue.repository}#${item.issue.number}`}>
+                  <button
+                    type="button"
+                    onClick={() => setSelected(item.issue.id)}
+                    aria-current={selected === item.issue.id ? "true" : undefined}
+                    className={`w-full rounded-2xl border p-3 text-left ${selected === item.issue.id ? "border-accent/60 bg-raised/80" : "border-line/80 bg-panel/70 hover:border-muted/50"}`}
+                  >
+                    <div className="flex items-center justify-between gap-2 text-xs text-muted">
+                      <span className="font-mono">
+                        {item.issue.repository}#{item.issue.number}
+                      </span>
+                      {item.approval.state && <Pill tone={stateTone(item.approval.state)}>{item.approval.state.replace(/_/g, " ")}</Pill>}
+                    </div>
+                    <p className="mt-1 line-clamp-2 text-sm">{item.issue.title}</p>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {item.triage.category ? <Pill tone="accent">{item.triage.category}</Pill> : <Pill tone="amber">Review · {item.triage.candidate_category}?</Pill>}
+                      {item.triage.priority_level && <Pill tone={URGENCY_TONE[item.triage.priority_level] ?? "neutral"}>{item.triage.priority_level} priority</Pill>}
+                      {!item.triage.complete && <Pill tone="red">missing info</Pill>}
+                      {item.triage.duplicate_count > 0 && <Pill title="TF-IDF cosine candidates, unverified">dup hint</Pill>}
+                      {item.triage.warnings.includes("documentation_domain_shift") && <Pill tone="amber">domain shift</Pill>}
+                    </div>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
           <div className="min-w-0">
-            {current ? (
-              <QueueDetail item={current} onOpenProposal={onOpenProposal} />
-            ) : (
-              <div className="rounded-lg border border-dashed border-line p-8 text-center text-sm text-muted">Select an issue to see its full triage breakdown.</div>
-            )}
+            {current ? <QueueDetail item={current} onOpenProposal={onOpenProposal} /> : <EmptyState>Select an issue to see its full triage breakdown.</EmptyState>}
           </div>
         </div>
       )}
@@ -238,7 +277,7 @@ export function QueueDetail({ item, onOpenProposal }: { item: QueueItemView; onO
           <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
             <div>
               <p className="text-xs text-muted">Assigned category</p>
-              <p className="text-xl font-semibold">{t.category ?? <span className="text-amber-200">Withheld</span>}</p>
+              <p className="text-xl font-semibold">{t.category ?? <span className="text-warn">Withheld</span>}</p>
             </div>
             <div>
               <p className="text-xs text-muted">Top candidate</p>
@@ -252,7 +291,7 @@ export function QueueDetail({ item, onOpenProposal }: { item: QueueItemView; onO
             </div>
           </div>
           {modelPrediction.review_reasons.length > 0 && (
-            <ul className="mt-3 list-disc space-y-0.5 pl-4 text-xs text-amber-100/80">
+            <ul className="mt-3 list-disc space-y-0.5 pl-4 text-xs text-warn/90">
               {modelPrediction.review_reasons.map((r) => (
                 <li key={r}>{reasonLabel(r)}</li>
               ))}

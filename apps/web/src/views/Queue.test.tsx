@@ -21,11 +21,11 @@ describe("Snapshot & Live Queue (unchanged read-only view)", () => {
     expect(screen.getByRole("button", { name: "Needs review (1)" })).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "Needs review (1)" }));
-    const list = screen.getByRole("list", { name: "Issues" });
-    expect(within(list).queryByText("Stock ledger crash")).toBeNull();
-    expect(within(list).getByText("Review · Question/Support?")).toBeTruthy();
+    const issues = screen.queryByRole("table", { name: "Issues" }) ?? screen.getByRole("list", { name: "Issues" });
+    expect(within(issues).queryByText("Stock ledger crash")).toBeNull();
+    expect(within(issues).getByText("Review · Question/Support?")).toBeTruthy();
 
-    fireEvent.click(within(list).getByText("How to print?"));
+    fireEvent.click(within(issues).getByText("How to print?"));
     expect(screen.getByText("Human review required — category withheld")).toBeTruthy();
     expect(screen.getByRole("link", { name: /frappe\/erpnext#102/ })).toBeTruthy();
   });

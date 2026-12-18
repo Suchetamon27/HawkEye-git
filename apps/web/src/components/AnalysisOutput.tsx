@@ -42,11 +42,11 @@ export function ReviewBanner({ result }: { result: TriageResponse }) {
       <div
         role="status"
         data-testid="review-banner"
-        className={`flex items-start gap-3 rounded-lg border p-4 ${auto ? "border-accent/40 bg-accent/5" : "border-amber-400/50 bg-amber-400/10"}`}
+        className={`glass-panel flex items-start gap-3 rounded-2xl border p-4 ${auto ? "border-accent/40 bg-accent/5" : "border-warn/50 bg-warn/10"}`}
       >
-        {auto ? <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden /> : <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" aria-hidden />}
+        {auto ? <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden /> : <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-warn" aria-hidden />}
         <div className="min-w-0">
-          <p className={`font-semibold ${auto ? "text-accent" : "text-amber-200"}`}>
+          <p className={`font-semibold ${auto ? "text-accent" : "text-warn"}`}>
             {auto ? `Model classification: ${c.category}` : "Human review required — category withheld"}
           </p>
           {auto ? (
@@ -54,7 +54,7 @@ export function ReviewBanner({ result }: { result: TriageResponse }) {
               Confidence <span className="font-mono text-ink">{fmt(c.confidence, 4)}</span> is at or above the threshold <span className="font-mono text-ink">{fmt(c.threshold, 2)}</span>.
             </p>
           ) : (
-            <ul className="mt-1 list-disc space-y-0.5 pl-4 text-sm text-amber-100/80">
+            <ul className="mt-1 list-disc space-y-0.5 pl-4 text-sm text-warn/90">
               {c.review_reasons.map((r) => (
                 <li key={r}>{reasonLabel(r)}</li>
               ))}
@@ -63,8 +63,8 @@ export function ReviewBanner({ result }: { result: TriageResponse }) {
         </div>
       </div>
       {c.warnings.map((w) => (
-        <div key={w} role="note" data-testid={`warning-${w}`} className="flex items-start gap-3 rounded-lg border border-amber-400/30 bg-panel p-3 text-sm text-amber-100/90">
-          <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden />
+        <div key={w} role="note" data-testid={`warning-${w}`} className="glass-panel flex items-start gap-3 rounded-2xl border-warn/30 p-3 text-sm text-warn/90">
+          <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-warn" aria-hidden />
           <span>{warningLabel(w)}</span>
         </div>
       ))}
@@ -75,7 +75,7 @@ export function ReviewBanner({ result }: { result: TriageResponse }) {
 function NextActionBox({ result }: { result: TriageResponse }) {
   const a = nextAction(result);
   return (
-    <div data-testid="next-action" data-kind={a.kind} className="rounded-lg border border-line bg-raised p-3 text-sm">
+    <div data-testid="next-action" data-kind={a.kind} className="glass-raised rounded-2xl p-3 text-sm">
       <span className="mr-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">Advisory next action</span>
       <span>{a.text}</span>
       <span className="ml-2 text-xs text-muted">Read-only: HawkEye never labels, comments, assigns or closes on GitHub.</span>
@@ -91,7 +91,7 @@ function ClassificationCard({ result }: { result: TriageResponse }) {
       <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
         <div>
           <p className="text-xs text-muted">Assigned category</p>
-          <p className="text-xl font-semibold">{c.category ?? <span className="text-amber-200">Withheld</span>}</p>
+          <p className="text-xl font-semibold">{c.category ?? <span className="text-warn">Withheld</span>}</p>
         </div>
         <div>
           <p className="text-xs text-muted">Model's top candidate</p>
@@ -162,7 +162,7 @@ function UrgencyCard({ result }: { result: TriageResponse }) {
 
 const CHECK_STATUS = {
   present: { label: "Present", Icon: CircleCheck, cls: "text-accent" },
-  missing: { label: "Missing", Icon: CircleX, cls: "text-red-300" },
+  missing: { label: "Missing", Icon: CircleX, cls: "text-danger" },
   not_applicable: { label: "Not checked / not applicable", Icon: CircleMinus, cls: "text-muted" },
 } as const;
 
@@ -194,7 +194,7 @@ function CompletenessCard({ result }: { result: TriageResponse }) {
         {extra.map((x) => (
           <li key={x.field} data-status="missing" className="text-sm">
             <div className="flex items-center gap-2">
-              <CircleDashed className="h-4 w-4 shrink-0 text-amber-300" aria-hidden />
+              <CircleDashed className="h-4 w-4 shrink-0 text-warn" aria-hidden />
               <span>{fieldLabel(x.field)}</span>
               <span className="text-[11px] text-muted">({x.severity})</span>
             </div>
@@ -259,7 +259,7 @@ export function PriorityCard({ result }: { result: TriageResponse }) {
               {name} <span className="text-[10px]">x{p.weights[name]}</span>
             </span>
             <div className="h-1.5 rounded bg-raised">
-              <div className="h-1.5 rounded bg-sky-400/70" style={{ width: `${value * 100}%` }} />
+              <div className="h-1.5 rounded bg-info/70" style={{ width: `${value * 100}%` }} />
             </div>
             <span className="text-right font-mono">{value.toFixed(2)}</span>
           </li>

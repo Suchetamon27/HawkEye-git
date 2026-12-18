@@ -2,7 +2,7 @@ import { CircleCheck, CircleX, Clock, ExternalLink, GitPullRequestArrow, ListChe
 import { useEffect } from "react";
 import { getDashboardSummary } from "../api";
 import { RequestStatus } from "../components/RequestStatus";
-import { Card, Pill, fmt } from "../components/ui";
+import { Card, PageHeader, Pill, StatCard, fmt } from "../components/ui";
 import { eventLabel } from "../labels";
 import type { DashboardSummary } from "../types";
 import { useSingleFlight } from "../useSingleFlight";
@@ -21,32 +21,32 @@ export function Overview({ onOpenApprovals, onOpenActivity }: { onOpenApprovals:
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 className="text-lg font-semibold">Overview</h2>
-          <p className="text-sm text-muted">Every number below is computed from the approval database, not hard-coded.</p>
-        </div>
-        <button type="button" onClick={() => void run(getDashboardSummary)} className="rounded-md border border-line bg-panel px-3 py-1.5 text-xs text-muted hover:border-accent/60 hover:text-ink">
-          Refresh
-        </button>
-      </div>
+      <PageHeader
+        title="Overview"
+        description="Every number below is computed from the approval database, not hard-coded."
+        actions={
+          <button type="button" onClick={() => void run(getDashboardSummary)} className="rounded-xl border border-line bg-panel/70 px-3 py-1.5 text-xs text-muted hover:border-accent/60 hover:text-ink">
+            Refresh
+          </button>
+        }
+      />
 
       <RequestStatus loading={summary.loading} slow={summary.slow} error={summary.error} onRetry={() => void run(getDashboardSummary)} label="Loading dashboard" />
 
       {data && (
         <>
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" data-testid="overview-totals">
-            <Stat label="Issues analysed" value={data.totals.issues_analysed} sub={`${data.totals.triage_runs} triage runs · ${data.totals.issues} issues stored`} />
-            <Stat label="Pending approvals" value={data.totals.pending_approvals} sub={`${data.totals.awaiting_execution} approved, awaiting execution`} tone={data.totals.pending_approvals > 0 ? "amber" : undefined} onClick={onOpenApprovals} />
-            <Stat label="Successful GitHub actions" value={data.totals.successful_actions} sub={`${data.totals.failed_actions} failed · ${data.totals.skipped_actions} skipped`} tone="accent" />
-            <Stat label="Critical or high priority" value={data.totals.critical_or_high_priority} sub="weighted heuristic recommendation" tone="red" />
+            <StatCard label="Issues analysed" value={data.totals.issues_analysed} sub={`${data.totals.triage_runs} triage runs · ${data.totals.issues} issues stored`} />
+            <StatCard label="Pending approvals" value={data.totals.pending_approvals} sub={`${data.totals.awaiting_execution} approved, awaiting execution`} tone={data.totals.pending_approvals > 0 ? "amber" : undefined} onClick={onOpenApprovals} />
+            <StatCard label="Successful GitHub actions" value={data.totals.successful_actions} sub={`${data.totals.failed_actions} failed · ${data.totals.skipped_actions} skipped`} tone="accent" />
+            <StatCard label="Critical or high priority" value={data.totals.critical_or_high_priority} sub="weighted heuristic recommendation" tone="red" />
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <Stat label="Needs human review" value={data.totals.needs_human_review} sub="withheld classification" />
-            <Stat label="Incomplete issues" value={data.totals.incomplete_issues} sub="required fields missing" />
-            <Stat label="Duplicate hints" value={data.totals.issues_with_duplicate_hint} sub="TF-IDF cosine candidates (unverified)" />
-            <Stat label="Repositories" value={data.totals.repositories} sub={`${data.totals.proposals} proposals total`} />
+            <StatCard label="Needs human review" value={data.totals.needs_human_review} sub="withheld classification" />
+            <StatCard label="Incomplete issues" value={data.totals.incomplete_issues} sub="required fields missing" />
+            <StatCard label="Duplicate hints" value={data.totals.issues_with_duplicate_hint} sub="TF-IDF cosine candidates (unverified)" />
+            <StatCard label="Repositories" value={data.totals.repositories} sub={`${data.totals.proposals} proposals total`} />
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
@@ -112,24 +112,6 @@ export function Overview({ onOpenApprovals, onOpenActivity }: { onOpenApprovals:
   );
 }
 
-function Stat({ label, value, sub, tone, onClick }: { label: string; value: number; sub?: string; tone?: "accent" | "amber" | "red"; onClick?: () => void }) {
-  const colour = tone === "accent" ? "text-accent" : tone === "amber" ? "text-amber-300" : tone === "red" ? "text-red-300" : "";
-  const inner = (
-    <>
-      <p className="text-xs text-muted">{label}</p>
-      <p className={`font-mono text-2xl ${colour}`}>{value}</p>
-      {sub && <p className="text-[11px] text-muted">{sub}</p>}
-    </>
-  );
-  return onClick ? (
-    <button type="button" onClick={onClick} className="rounded-lg border border-line bg-panel p-4 text-left hover:border-accent/60">
-      {inner}
-    </button>
-  ) : (
-    <div className="rounded-lg border border-line bg-panel p-4">{inner}</div>
-  );
-}
-
 function Distribution({ data, order, testId }: { data: Record<string, number>; order: string[]; testId: string }) {
   const keys = [...order.filter((k) => k in data), ...Object.keys(data).filter((k) => !order.includes(k))];
   const total = Object.values(data).reduce((a, b) => a + b, 0);
@@ -140,7 +122,7 @@ function Distribution({ data, order, testId }: { data: Record<string, number>; o
         <li key={key} className="grid grid-cols-[9rem_1fr_3rem] items-center gap-2 text-xs">
           <span className="truncate text-muted">{key === "withheld" ? "withheld (review)" : key}</span>
           <div className="h-2 rounded bg-raised">
-            <div className="h-2 rounded bg-accent/70" style={{ width: `${(data[key] / total) * 100}%` }} />
+            <div className={`h-2 rounded ${key === "withheld" ? "bg-warn/80" : "bg-accent/70"}`} style={{ width: `${(data[key] / total) * 100}%` }} />
           </div>
           <span className="text-right font-mono">{data[key]}</span>
         </li>
@@ -150,11 +132,11 @@ function Distribution({ data, order, testId }: { data: Record<string, number>; o
 }
 
 export function EventIcon({ type }: { type: string }) {
-  if (type.startsWith("github.execution_failed") || type.includes("failed") || type.includes("rejected")) return <CircleX className="mt-0.5 h-4 w-4 shrink-0 text-red-300" aria-hidden />;
+  if (type.startsWith("github.execution_failed") || type.includes("failed") || type.includes("rejected")) return <CircleX className="mt-0.5 h-4 w-4 shrink-0 text-danger" aria-hidden />;
   if (type === "github.executed" || type === "approval.executed") return <CircleCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />;
-  if (type.startsWith("approval.")) return <ListChecks className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" aria-hidden />;
+  if (type.startsWith("approval.")) return <ListChecks className="mt-0.5 h-4 w-4 shrink-0 text-info" aria-hidden />;
   if (type.startsWith("webhook.")) return <GitPullRequestArrow className="mt-0.5 h-4 w-4 shrink-0 text-muted" aria-hidden />;
-  if (type.startsWith("proposal.")) return <Clock className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden />;
+  if (type.startsWith("proposal.")) return <Clock className="mt-0.5 h-4 w-4 shrink-0 text-warn" aria-hidden />;
   return <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-muted" aria-hidden />;
 }
 

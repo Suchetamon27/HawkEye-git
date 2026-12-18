@@ -12,7 +12,8 @@ import {
   sendFeedback,
 } from "../api";
 import { RequestStatus } from "../components/RequestStatus";
-import { Card, Pill, fmt } from "../components/ui";
+import { Card, EmptyState, PageHeader, Pill, fmt, tableCls, tableWrapCls, tdCls, thCls } from "../components/ui";
+import { useMinWidth } from "../hooks/useMinWidth";
 import { actionKindLabel, purposeLabel, reasonLabel, stateTone, warningLabel } from "../labels";
 import type { ApprovalDetail, ApprovalsResponse, ProposedAction } from "../types";
 import { useSingleFlight } from "../useSingleFlight";
@@ -30,6 +31,7 @@ export function Approvals({ csrf, onExecuted, initialProposalId }: Props) {
   const list = useSingleFlight<ApprovalsResponse>();
   const [stateFilter, setStateFilter] = useState<string>("PENDING");
   const [selectedId, setSelectedId] = useState<number | null>(null);
+  const desktop = useMinWidth(768);
   const runList = list.run;
 
   const load = useCallback(() => {
@@ -54,17 +56,15 @@ export function Approvals({ csrf, onExecuted, initialProposalId }: Props) {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 className="text-lg font-semibold">Approvals</h2>
-          <p className="text-sm text-muted">
-            HawkEye never writes to GitHub on its own. Choose exactly which proposed actions to approve, then execute them.
-          </p>
-        </div>
-        <button type="button" onClick={load} className="inline-flex items-center gap-1.5 rounded-md border border-line bg-panel px-3 py-1.5 text-xs text-muted hover:border-accent/60 hover:text-ink">
-          <RotateCcw className="h-3.5 w-3.5" aria-hidden /> Refresh
-        </button>
-      </div>
+      <PageHeader
+        title="Approvals"
+        description="HawkEye never writes to GitHub on its own. Choose exactly which proposed actions to approve, then execute them."
+        actions={
+          <button type="button" onClick={load} className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-panel/70 px-3 py-1.5 text-xs text-muted hover:border-accent/60 hover:text-ink">
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden /> Refresh
+          </button>
+        }
+      />
 
       <div className="flex flex-wrap gap-2" aria-label="Filter by proposal state">
         {["ALL", ...STATE_FILTERS].map((s) => {
@@ -78,7 +78,7 @@ export function Approvals({ csrf, onExecuted, initialProposalId }: Props) {
                 setStateFilter(s);
                 setSelectedId(null);
               }}
-              className={`rounded-full border px-3 py-1 text-xs ${stateFilter === s ? "border-accent/60 bg-accent/10 text-accent" : "border-line bg-panel text-muted hover:text-ink"}`}
+              className={`rounded-full border px-3 py-1 text-xs ${stateFilter === s ? "border-accent/60 bg-accent/10 text-accent" : "border-line bg-panel/70 text-muted hover:text-ink"}`}
             >
               {s === "ALL" ? "All" : s.replace(/_/g, " ")}
               {count !== undefined ? ` (${count})` : ""}
@@ -90,41 +90,82 @@ export function Approvals({ csrf, onExecuted, initialProposalId }: Props) {
       <RequestStatus loading={list.loading} slow={list.slow} error={list.error} onRetry={load} label="Loading proposals" />
 
       {!list.loading && !list.error && items.length === 0 && (
-        <div className="rounded-lg border border-dashed border-line p-8 text-center text-sm text-muted">
+        <EmptyState>
           No proposals in this state. Proposals are created when an <span className="font-mono">issues</span> webhook is processed.
-        </div>
+        </EmptyState>
       )}
 
       {items.length > 0 && (
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
-          <ul className="space-y-2" aria-label="Proposals">
-            {items.map((p) => (
-              <li key={p.id}>
-                <button
-                  type="button"
-                  onClick={() => setSelectedId(p.id)}
-                  aria-current={selectedId === p.id ? "true" : undefined}
-                  className={`w-full rounded-lg border p-3 text-left ${selectedId === p.id ? "border-accent/60 bg-raised" : "border-line bg-panel hover:border-muted/50"}`}
-                >
-                  <div className="flex items-center justify-between gap-2 text-xs text-muted">
-                    <span className="font-mono">
-                      {p.issue.repository}#{p.issue.number}
-                    </span>
-                    <Pill tone={stateTone(p.state)}>{p.state.replace(/_/g, " ")}</Pill>
-                  </div>
-                  <p className="mt-1 line-clamp-2 text-sm">{p.issue.title}</p>
-                  <p className="mt-1 text-[11px] text-muted">
-                    {p.actions.length} proposed · {p.prediction.candidate_category} ({fmt(p.prediction.confidence, 3)}) · {p.prediction.priority_level ?? "—"} priority
-                  </p>
-                </button>
-              </li>
-            ))}
-          </ul>
+        <div className="grid gap-4 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+          {desktop ? (
+            <div className={tableWrapCls}>
+              <table className={tableCls} aria-label="Proposals">
+                <thead>
+                  <tr className="border-b border-line/70">
+                    <th className={thCls}>Issue</th>
+                    <th className={thCls}>Title</th>
+                    <th className={thCls}>Prediction</th>
+                    <th className={thCls}>State</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {items.map((p) => (
+                    <tr key={p.id} className={`border-b border-line/50 ${selectedId === p.id ? "bg-raised/70" : "hover:bg-raised/40"}`}>
+                      <td className={tdCls} colSpan={4}>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedId(p.id)}
+                          aria-current={selectedId === p.id ? "true" : undefined}
+                          className="grid w-full grid-cols-[9rem_minmax(0,1.4fr)_10rem_7rem] items-start gap-3 text-left"
+                        >
+                          <span className="font-mono text-xs text-muted">
+                            {p.issue.repository}#{p.issue.number}
+                          </span>
+                          <span className="min-w-0">
+                            <span className="line-clamp-2 text-sm">{p.issue.title}</span>
+                            <span className="mt-1 block text-[11px] text-muted">
+                              {p.actions.length} proposed · {p.prediction.candidate_category} ({fmt(p.prediction.confidence, 3)}) · {p.prediction.priority_level ?? "—"} priority
+                            </span>
+                          </span>
+                          <span className="text-xs text-muted">{p.prediction.candidate_category}</span>
+                          <Pill tone={stateTone(p.state)}>{p.state.replace(/_/g, " ")}</Pill>
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <ul className="space-y-2" aria-label="Proposals">
+              {items.map((p) => (
+                <li key={p.id}>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedId(p.id)}
+                    aria-current={selectedId === p.id ? "true" : undefined}
+                    className={`w-full rounded-2xl border p-3 text-left ${selectedId === p.id ? "border-accent/60 bg-raised/80" : "border-line/80 bg-panel/70 hover:border-muted/50"}`}
+                  >
+                    <div className="flex items-center justify-between gap-2 text-xs text-muted">
+                      <span className="font-mono">
+                        {p.issue.repository}#{p.issue.number}
+                      </span>
+                      <Pill tone={stateTone(p.state)}>{p.state.replace(/_/g, " ")}</Pill>
+                    </div>
+                    <p className="mt-1 line-clamp-2 text-sm">{p.issue.title}</p>
+                    <p className="mt-1 text-[11px] text-muted">
+                      {p.actions.length} proposed · {p.prediction.candidate_category} ({fmt(p.prediction.confidence, 3)}) · {p.prediction.priority_level ?? "—"} priority
+                    </p>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
           <div className="min-w-0">
             {current ? (
               <ApprovalDetailPanel key={current.id} initial={current} csrf={csrf} onChanged={load} onExecuted={onExecuted} />
             ) : (
-              <div className="rounded-lg border border-dashed border-line p-8 text-center text-sm text-muted">Select a proposal to review its prediction and actions.</div>
+              <EmptyState>Select a proposal to review its prediction and actions.</EmptyState>
             )}
           </div>
         </div>
@@ -248,7 +289,7 @@ export function ApprovalDetailPanel({ initial, csrf, onChanged, onExecuted }: De
           <div className="flex flex-wrap gap-x-6 gap-y-2">
             <div>
               <p className="text-xs text-muted">Assigned category</p>
-              <p className="text-base font-semibold">{detail.prediction.category ?? <span className="text-amber-200">Withheld</span>}</p>
+              <p className="text-base font-semibold">{detail.prediction.category ?? <span className="text-warn">Withheld</span>}</p>
             </div>
             <div>
               <p className="text-xs text-muted">Top candidate</p>
@@ -262,7 +303,7 @@ export function ApprovalDetailPanel({ initial, csrf, onChanged, onExecuted }: De
             </div>
           </div>
           {detail.prediction.review_reasons.length > 0 && (
-            <ul className="mt-2 list-disc space-y-0.5 pl-4 text-xs text-amber-100/80">
+            <ul className="mt-2 list-disc space-y-0.5 pl-4 text-xs text-warn/90">
               {detail.prediction.review_reasons.map((r) => (
                 <li key={r}>{reasonLabel(r)}</li>
               ))}
@@ -340,7 +381,7 @@ export function ApprovalDetailPanel({ initial, csrf, onChanged, onExecuted }: De
             <label className="block text-xs text-muted" htmlFor="decision-note">
               Optional note for the audit trail
             </label>
-            <input id="decision-note" value={note} onChange={(e) => setNote(e.target.value)} className="w-full rounded-md border border-line bg-canvas px-3 py-2 text-sm focus:border-accent/60 focus:outline-none" />
+            <input id="decision-note" value={note} onChange={(e) => setNote(e.target.value)} className="w-full rounded-xl border border-line bg-canvas/70 px-3 py-2 text-sm focus:border-accent/60 focus:outline-none" />
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
@@ -351,7 +392,7 @@ export function ApprovalDetailPanel({ initial, csrf, onChanged, onExecuted }: De
                     setOutcome("Approved. Execute the approved actions when you are ready.");
                   })
                 }
-                className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-2 text-sm font-medium text-canvas hover:bg-accent-strong disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-3 py-2 text-sm font-medium text-canvas hover:bg-accent-strong disabled:opacity-50"
               >
                 <Check className="h-4 w-4" aria-hidden /> Approve {selected.size} selected
               </button>
@@ -359,7 +400,7 @@ export function ApprovalDetailPanel({ initial, csrf, onChanged, onExecuted }: De
                 type="button"
                 disabled={busy !== null}
                 onClick={() => call("reject", () => rejectProposal(detail.id, note || null, csrf!), () => setOutcome("Rejected. This proposal can never be executed."))}
-                className="inline-flex items-center gap-1.5 rounded-md border border-red-400/50 bg-red-400/10 px-3 py-2 text-sm text-red-200 hover:border-red-300 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-danger/50 bg-danger/10 px-3 py-2 text-sm text-danger hover:border-danger disabled:opacity-50"
               >
                 <X className="h-4 w-4" aria-hidden /> Reject proposal
               </button>
@@ -380,7 +421,7 @@ export function ApprovalDetailPanel({ initial, csrf, onChanged, onExecuted }: De
                 type="button"
                 disabled={busy !== null || !csrf}
                 onClick={runExecute}
-                className="inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-2 text-sm font-medium text-canvas hover:bg-accent-strong disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-3 py-2 text-sm font-medium text-canvas hover:bg-accent-strong disabled:opacity-50"
               >
                 <Play className="h-4 w-4" aria-hidden /> Execute approved actions
               </button>
@@ -388,7 +429,7 @@ export function ApprovalDetailPanel({ initial, csrf, onChanged, onExecuted }: De
                 type="button"
                 disabled={busy !== null || !csrf}
                 onClick={() => call("revoke", () => revokeProposal(detail.id, note || null, csrf!), () => setOutcome("Approval revoked."))}
-                className="inline-flex items-center gap-1.5 rounded-md border border-line bg-raised px-3 py-2 text-sm text-muted hover:text-ink disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-raised px-3 py-2 text-sm text-muted hover:text-ink disabled:opacity-50"
               >
                 Revoke approval
               </button>
@@ -396,7 +437,7 @@ export function ApprovalDetailPanel({ initial, csrf, onChanged, onExecuted }: De
           </div>
         )}
 
-        {state === "APPROVED" && approvedCount === 0 && <p className="mt-3 text-xs text-amber-200">No action is marked approved on this proposal.</p>}
+        {state === "APPROVED" && approvedCount === 0 && <p className="mt-3 text-xs text-warn">No action is marked approved on this proposal.</p>}
       </Card>
 
       {busy && (
@@ -405,12 +446,12 @@ export function ApprovalDetailPanel({ initial, csrf, onChanged, onExecuted }: De
         </p>
       )}
       {error && (
-        <div role="alert" className="rounded-lg border border-red-400/40 bg-red-400/10 p-3 text-sm text-red-200">
+        <div role="alert" className="rounded-2xl border border-danger/40 bg-danger/10 p-3 text-sm text-danger">
           {error}
         </div>
       )}
       {outcome && !error && (
-        <div role="status" className="rounded-lg border border-accent/40 bg-accent/5 p-3 text-sm text-accent">
+        <div role="status" className="rounded-2xl border border-accent/40 bg-accent/5 p-3 text-sm text-accent">
           {outcome}
         </div>
       )}
@@ -463,7 +504,7 @@ function ActionRow({ action, selectable, selected, onToggle, editable, editing, 
   const Icon = action.kind === "add_label" ? Tag : MessageSquare;
   const exec = action.execution;
   return (
-    <li className="rounded-lg border border-line bg-raised p-3" data-testid={`action-${action.id}`}>
+    <li className="glass-raised rounded-2xl p-3" data-testid={`action-${action.id}`}>
       <div className="flex items-start gap-3">
         {selectable ? (
           <input
@@ -510,7 +551,7 @@ function ActionRow({ action, selectable, selected, onToggle, editable, editing, 
               <button type="button" onClick={onStartEdit} className="inline-flex items-center gap-1 rounded border border-line px-2 py-0.5 text-[11px] text-muted hover:text-ink">
                 <PenLine className="h-3 w-3" aria-hidden /> Edit
               </button>
-              <button type="button" onClick={onRemove} className="inline-flex items-center gap-1 rounded border border-line px-2 py-0.5 text-[11px] text-muted hover:text-red-300">
+              <button type="button" onClick={onRemove} className="inline-flex items-center gap-1 rounded border border-line px-2 py-0.5 text-[11px] text-muted hover:text-danger">
                 <Trash2 className="h-3 w-3" aria-hidden /> Remove
               </button>
             </div>
@@ -524,7 +565,7 @@ function ActionRow({ action, selectable, selected, onToggle, editable, editing, 
                 </dd>
               </div>
               {exec.error && (
-                <div className="text-red-300">
+                <div className="text-danger">
                   <dt className="inline">Error: </dt>
                   <dd className="inline">{exec.error}</dd>
                 </div>
@@ -548,7 +589,7 @@ export function ExecutionResult({ execution }: { execution: NonNullable<Approval
   return (
     <Card title="Execution result" badge={<Pill tone={execution.proposal_state === "EXECUTED" ? "accent" : execution.proposal_state === "FAILED" ? "red" : "amber"}>{execution.proposal_state.replace(/_/g, " ")}</Pill>}>
       {execution.error && (
-        <p role="alert" className="mb-3 flex items-start gap-2 rounded border border-amber-400/40 bg-amber-400/10 p-2 text-xs text-amber-100">
+        <p role="alert" className="mb-3 flex items-start gap-2 rounded-xl border border-warn/40 bg-warn/10 p-2 text-xs text-warn">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           {execution.error}
         </p>
@@ -560,7 +601,7 @@ export function ExecutionResult({ execution }: { execution: NonNullable<Approval
           </li>
         ))}
         {execution.failed.map((e) => (
-          <li key={`f-${e.action_id}`} className="flex items-center gap-2 text-red-300">
+          <li key={`f-${e.action_id}`} className="flex items-center gap-2 text-danger">
             <AlertTriangle className="h-3.5 w-3.5" aria-hidden /> {e.kind} failed: {e.error}
           </li>
         ))}
